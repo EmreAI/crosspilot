@@ -67,7 +67,7 @@ The results are in the dashboard under `http://localhost:8000/#model` (hidden fr
 
 What this does **not** show: real conversion. "I will try" unfolds three short talking points
 for the client (`app/points.js`, hand-written, untested on real calls) and logs the result: worked, didn't work or
-new appointment (`/api/feedback`, `data/feedback.jsonl`).
+new reminder (callback or contract end), plus a note (`/api/feedback`, `data/feedback.jsonl`).
 
 ## Structure
 

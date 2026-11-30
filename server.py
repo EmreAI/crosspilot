@@ -5,7 +5,8 @@
 GET  /                      dashboard (client table)
 GET  /customer.html?id=123  client widget, embeddable as iframe
 GET  /api/feedback          latest entry per client and product
-POST /api/feedback          {"client_id": 123, "lob": "Life", "action": ACTIONS, "when": only for appointments}
+POST /api/feedback          {"client_id": 123, "lob": "Life", "action": ACTIONS, "note"?: text,
+                             "when" + "kind": only for reminders}
 Decisions are appended to data/feedback.jsonl: that log is the training signal
 for the next model version (recommended -> sold yes/no).
 """
@@ -21,7 +22,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 APP = ROOT / "app"
 LOG = ROOT / "data" / "feedback.jsonl"
-ACTIONS = ("accept", "reject", "won", "lost", "appointment", "reset")
+ACTIONS = ("accept", "reject", "won", "lost", "reminder", "note", "reset")
+KINDS = ("callback", "contract_end")  # why the reminder was set
 
 
 def current_state() -> dict:
@@ -35,7 +37,13 @@ def current_state() -> dict:
             if e["action"] == "reset":
                 state.pop(key, None)
             else:
-                state[key] = {k: e[k] for k in ("action", "when", "ts") if k in e}
+                if e["action"] == "appointment":  # older log entries
+                    e = {**e, "action": "reminder", "kind": "callback"}
+                old = state.get(key, {})
+                if e["action"] == "note":  # changes the note, keeps the result
+                    e = {**old, "note": e.get("note", ""), "ts": e["ts"]}
+                state[key] = {"note": old.get("note", ""),
+                              **{k: e[k] for k in ("action", "when", "kind", "note", "ts") if k in e}}
     return state
 
 
@@ -67,10 +75,15 @@ class Handler(SimpleHTTPRequestHandler):
         try:
             e = json.loads(self.rfile.read(n))
             assert e["action"] in ACTIONS
-            when = dt.datetime.strptime(e["when"], "%Y-%m-%dT%H:%M") if e["action"] == "appointment" else None
-            e = {"client_id": int(e["client_id"]), "lob": str(e["lob"]), "action": e["action"], "ts": time.time()}
-            if when:
-                e["when"] = when.strftime("%Y-%m-%dT%H:%M")
+            out = {"client_id": int(e["client_id"]), "lob": str(e["lob"]), "action": e["action"], "ts": time.time()}
+            if e["action"] == "reminder":
+                assert e["kind"] in KINDS
+                out["kind"] = e["kind"]
+                out["when"] = dt.datetime.strptime(e["when"], "%Y-%m-%dT%H:%M").strftime("%Y-%m-%dT%H:%M")
+            if "note" in e:
+                assert isinstance(e["note"], str) and len(e["note"]) <= 500
+                out["note"] = e["note"].strip()
+            e = out
         except Exception:
             return self._json({"error": "bad request"}, 400)
         LOG.parent.mkdir(parents=True, exist_ok=True)

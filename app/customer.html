@@ -16,7 +16,10 @@ const EDUC = {1: "Basic", 2: "High school", 3: "BSc/MSc", 4: "PhD"};
 const id = Number(new URLSearchParams(location.search).get("id"));
 let C, STATE = {};
 const OPEN = new Set();    // suggestions unfolded right now
-let PICK = null, ERR = null;  // suggestion with the date picker / with a save error
+const NOTE = {};           // notes being typed, kept across re-renders
+const KIND = {callback: "Callback", contract_end: "Contract ends"};
+let PICK = null, ERR = null;  // suggestion with the reminder form / with a save error
+let REM = {};              // reminder being filled in: {kind, when}
 
 async function load() {
   const [clients, state] = await Promise.all([
@@ -25,22 +28,29 @@ async function load() {
   ]);
   STATE = state;
   C = clients.find(c => c.id === id) || clients[0];
-  C.recommendations.forEach(r => { if (["accept", "appointment"].includes(stateOf(r.lob).action)) OPEN.add(r.lob); });
+  C.recommendations.forEach(r => { if (["accept", "reminder"].includes(stateOf(r.lob).action)) OPEN.add(r.lob); });
   render();
 }
 
 const stateOf = lob => STATE[`${C.id}:${lob}`] || {};
 const two = n => String(n).padStart(2, "0");
 const localNow = () => { const d = new Date(); return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}T${two(d.getHours())}:${two(d.getMinutes())}`; };
-const fmtWhen = s => new Date(s).toLocaleString("en-GB", {weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"});
+const fmtWhen = s => new Date(s).toLocaleString("en-GB", {day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit"});
 
-async function save(lob, action, when) {
+const esc = t => String(t).replace(/[&<>"']/g, x => `&#${x.charCodeAt(0)};`);
+const noteOf = lob => NOTE[lob] ?? stateOf(lob).note ?? "";
+
+async function save(lob, action, extra = {}) {
+  const body = {client_id: C.id, lob, action, ...extra}, sent = NOTE[lob];
+  if (action !== "reset" && sent !== undefined) body.note = sent;  // a typed note is saved with any click
   try {
-    const r = await fetch("/api/feedback", {method: "POST", headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({client_id: C.id, lob, action, when})});
+    const r = await fetch("/api/feedback", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
     if (!r.ok) throw new Error();
     STATE = await r.json();
-    ERR = PICK = null;
+    if (NOTE[lob] === sent || action === "reset") delete NOTE[lob];
+    ERR = null;
+    if (action !== "note") PICK = null;
+    if (action === "reset") OPEN.delete(lob);
   } catch (e) { ERR = lob; }
   render();
 }
@@ -52,11 +62,16 @@ function tryIt(lob) {
   if (!a || a === "reject") save(lob, "accept"); else render();
 }
 
-function pick(lob) { PICK = PICK === lob ? null : lob; render(); }
+function pick(lob) {
+  PICK = PICK === lob ? null : lob;
+  const st = stateOf(lob);
+  REM = {kind: st.kind || "callback", when: st.when || ""};
+  render();
+}
 
 function tryBlock(r) {
   const st = stateOf(r.lob), open = OPEN.has(r.lob);
-  const status = {won: "Worked", lost: "Didn't work", appointment: st.when && `Appointment ${fmtWhen(st.when)}`}[st.action];
+  const status = {won: "Worked", lost: "Didn't work", reminder: st.when && `${KIND[st.kind]} · ${fmtWhen(st.when)}`}[st.action];
   const res = (a, label, click) => `<button class="${st.action === a ? "on " + a : ""}" aria-pressed="${st.action === a}" onclick="${click}">${label}</button>`;
   return `<div class="try">
     <div class="try-head"><button class="${open || status ? "" : "primary"}" aria-expanded="${open}" onclick="tryIt('${r.lob}')">${open ? "Hide" : status ? "Show points" : "I will try"}</button>
@@ -65,10 +80,16 @@ function tryBlock(r) {
       <div class="results">
         ${res("won", "Worked", `save('${r.lob}','won')`)}
         ${res("lost", "Didn't work", `save('${r.lob}','lost')`)}
-        ${res("appointment", "New appointment", `pick('${r.lob}')`)}
+        ${res("reminder", "New reminder", `pick('${r.lob}')`)}
+        <button class="reset" onclick="save('${r.lob}','reset')">Reset</button>
       </div>
-      ${PICK === r.lob ? `<form class="results" onsubmit="event.preventDefault(); save('${r.lob}', 'appointment', this.when.value)">
-        <input type="datetime-local" name="when" aria-label="Appointment" min="${localNow()}" value="${st.when || ""}" required><button class="primary">Save</button></form>` : ""}` : ""}
+      ${PICK === r.lob ? `<form class="reminder" onsubmit="event.preventDefault(); save('${r.lob}', 'reminder', {...REM})">
+        <div class="results" role="group" aria-label="Reason">${Object.entries(KIND).map(([k, label]) =>
+          `<label class="kind"><input type="radio" name="kind" value="${k}" ${REM.kind === k ? "checked" : ""} onchange="REM.kind = this.value">${label}</label>`).join("")}</div>
+        <div class="results"><input type="datetime-local" name="when" aria-label="Reminder date" min="${localNow()}" value="${REM.when}" oninput="REM.when = this.value" required>
+          <button class="primary">Save reminder</button></div></form>` : ""}
+      <div class="note"><textarea rows="2" maxlength="500" aria-label="Note" placeholder="Note" oninput="NOTE['${r.lob}'] = this.value; this.nextElementSibling.hidden = false">${esc(noteOf(r.lob))}</textarea>
+        <button ${NOTE[r.lob] === undefined ? "hidden" : ""} onclick="save('${r.lob}','note')">Save note</button></div>` : ""}
     ${ERR === r.lob ? `<div class="small err" role="alert">Not saved. Is the server running?</div>` : ""}
   </div>`;
 }
