@@ -13,8 +13,8 @@ import pandas as pd
 from src.backtest import run_all
 from src.data import LOB_LABEL, LOBS, load
 from src.model import CrossSellModel
-from src.products import load_catalog, match
-from src.rules import applicable, apply_rules, suggest_level
+from src.products import load_catalog
+from src.recommend import blank_unknown, missing, recommend
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "app" / "data"
@@ -26,6 +26,16 @@ FIRST = ["Ana", "João", "Maria", "Pedro", "Inês", "Tiago", "Sofia", "Miguel", 
 LAST = ["Silva", "Santos", "Ferreira", "Pereira", "Oliveira", "Costa", "Rodrigues", "Martins", "Sousa",
         "Fernandes", "Gonçalves", "Gomes", "Lopes", "Marques", "Alves", "Almeida", "Ribeiro", "Pinto",
         "Carvalho", "Teixeira", "Moreira", "Correia", "Mendes", "Nunes", "Soares", "Vieira"]
+
+
+def model_params(model: CrossSellModel, med_prem: dict) -> dict:
+    """Scales are the same for every line, because all lines are fitted on the same clients."""
+    mu, sd, w = {}, {}, {}
+    for l, m in model.models.items():
+        mu.update(zip(m["names"], map(float, m["mu"])))
+        sd.update(zip(m["names"], map(float, m["sd"])))
+        w[l] = dict(zip(m["names"], map(float, m["w"][1:])))
+    return {"w0": {l: float(m["w"][0]) for l, m in model.models.items()}, "w": w, "mu": mu, "sd": sd, "median_premium": med_prem}
 
 
 def main() -> None:
@@ -48,6 +58,8 @@ def main() -> None:
     book = pool.sample(n=min(N_CLIENTS, len(pool)), random_state=11).reset_index(drop=True)
     probs = model.predict_proba(book)
     catalog = load_catalog()
+    params = model_params(model, med_prem)
+    (ROOT / "data" / "model.json").write_text(json.dumps(params, indent=1))  # server.py recalculates with it
 
     clients = []
     for i, row in book.iterrows():
@@ -67,35 +79,10 @@ def main() -> None:
             {"lob": l, "label": LOB_LABEL[l], "premium": round(float(row[f"prem_{l}"]), 2)}
             for l in LOBS if row[f"own_{l}"] == 1
         ]
-        recs = []
-        for l in LOBS:
-            if row[f"own_{l}"] == 1 or not applicable(c, l):
-                continue
-            p = float(probs.loc[i, l])
-            boost, rule_texts = apply_rules(c, l)
-            score = 1 - (1 - p) * (1 - boost)
-            # better than the average client = net push of all drivers is positive
-            profile_fits = bool(np.log(p / (1 - p)) > model.models[l]["w"][0])
-            products = match(c, l, catalog)
-            sellable = bool(products["best"]) or not products["has_catalog"]
-            level = suggest_level(score, profile_fits, bool(rule_texts), sellable)
-            if not level:
-                continue
-            drivers = [d for d in model.explain(row, l, top=99)
-                       if d["contribution"] >= 0.03 and not d["label"].startswith("Does not have")]
-            recs.append({
-                "lob": l, "label": LOB_LABEL[l],
-                "ml_prob": round(p, 3), "rule_boost": round(boost, 3), "score": round(score, 3), "fit": level,
-                "expected_premium": round(med_prem[l], 0),
-                "drivers": drivers[:4] if profile_fits else [],
-                "rules": rule_texts,
-                "products": products,
-            })
-        recs.sort(key=lambda r: -r["score"])
-        c["recommendations"] = recs
-        c["n_products"] = len(c["products"])
-        c["premium_total"] = round(sum(p["premium"] for p in c["products"]), 2)
-        c["potential"] = round(sum(r["score"] * r["expected_premium"] for r in recs), 0)
+        c["ml"] = {l: round(float(probs.loc[i, l]), 6) for l in LOBS if row[f"own_{l}"] != 1}
+        recommend(c, params, catalog)
+        blank_unknown(c)
+        c["missing"] = missing(c, params, catalog, c)
         clients.append(c)
     clients.sort(key=lambda c: -c["potential"])
 

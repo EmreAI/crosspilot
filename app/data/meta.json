@@ -161,11 +161,11 @@
   }
  },
  "lob_labels": {
-  "Motor": "Motor",
-  "Household": "Household (Multirriscos Habitação)",
-  "Health": "Health (Saúde)",
-  "Life": "Life (Vida)",
-  "Work": "Work Compensation (Acidentes de Trabalho)"
+  "Motor": "Motor Insurance",
+  "Household": "Home Insurance",
+  "Health": "Health Insurance",
+  "Life": "Life Insurance",
+  "Work": "Work Accident Insurance"
  },
  "median_premium": {
   "Motor": 332.95,

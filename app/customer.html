@@ -3,162 +3,210 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Client · Upsell potential</title>
+<title>Crosspilot</title>
+<link rel="icon" href="logo.svg">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div style="padding:14px" id="root">Loading…</div>
+<main class="widget" id="root"></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="ui.js"></script>
 <script src="points.js"></script>
+<script src="checks.js"></script>
 <script>
-const eur = v => "€" + Math.round(v).toLocaleString("en-US");
 const FIT = {3: "Possible fit", 4: "Good fit", 5: "Very good fit"};
-const EDUC = {1: "Basic", 2: "High school", 3: "BSc/MSc", 4: "PhD"};
 const id = Number(new URLSearchParams(location.search).get("id"));
-let C, STATE = {};
-const OPEN = new Set();    // suggestions unfolded right now
-const NOTE = {};           // notes being typed, kept across re-renders
-const KIND = {callback: "Callback", contract_end: "Contract ends"};
-let PICK = null, ERR = null;  // suggestion with the reminder form / with a save error
-let REM = {};              // reminder being filled in: {kind, when}
-
-async function load() {
-  const [clients, state] = await Promise.all([
-    fetch("data/clients.json").then(r => r.json()),
-    fetch("/api/feedback").then(r => r.ok ? r.json() : {}).catch(() => ({})),
-  ]);
-  STATE = state;
-  C = clients.find(c => c.id === id) || clients[0];
-  C.recommendations.forEach(r => { if (["accept", "reminder"].includes(stateOf(r.lob).action)) OPEN.add(r.lob); });
-  render();
-}
+let C, STATE = {}, ERR = null, BUSY = false, FORM = false, PERR = false;
+const EDIT = {};          // lob -> draft while the form is open: {action, kind, when, note}
+const OPENED = new Set(); // unfolded insurers, kept across re-renders
 
 const stateOf = lob => STATE[`${C.id}:${lob}`] || {};
-const two = n => String(n).padStart(2, "0");
-const localNow = () => { const d = new Date(); return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}T${two(d.getHours())}:${two(d.getMinutes())}`; };
-const fmtWhen = s => new Date(s).toLocaleString("en-GB", {day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit"});
+const localNow = () => { const d = new Date(); return `${dayOf(d)}T${two(d.getHours())}:${two(d.getMinutes())}`; };
+const DONE = {won: "Sold", lost: "Not sold", reminder: "Reminder set"};
+const isDone = st => !!DONE[st.action];
 
-const esc = t => String(t).replace(/[&<>"']/g, x => `&#${x.charCodeAt(0)};`);
-const noteOf = lob => NOTE[lob] ?? stateOf(lob).note ?? "";
-
-async function save(lob, action, extra = {}) {
-  const body = {client_id: C.id, lob, action, ...extra}, sent = NOTE[lob];
-  if (action !== "reset" && sent !== undefined) body.note = sent;  // a typed note is saved with any click
+async function load() {
   try {
-    const r = await fetch("/api/feedback", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+    const [clients, state] = await Promise.all([
+      getClients(),
+      fetch("/api/feedback").then(r => r.ok ? r.json() : {}).catch(() => ({})),
+    ]);
+    STATE = state;
+    C = clients.find(c => c.id === id);
+  } catch (e) { C = null; }
+  if (!C) { document.getElementById("root").innerHTML = `<div class="card pad muted">Client not found.</div>`; return; }
+  C.recommendations.forEach(r => { if (stateOf(r.lob).action === "accept") edit(r.lob); });
+  render();
+}
+
+function edit(lob) {
+  const st = stateOf(lob);
+  EDIT[lob] = {action: isDone(st) ? st.action : "", kind: st.kind || "callback", when: st.when || "", note: st.note || ""};
+}
+
+async function send(lob, action, extra = {}) {
+  if (BUSY) return false;
+  BUSY = true;
+  try {
+    const r = await fetch("/api/feedback", {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({client_id: C.id, lob, action, ...extra})});
     if (!r.ok) throw new Error();
     STATE = await r.json();
-    if (NOTE[lob] === sent || action === "reset") delete NOTE[lob];
     ERR = null;
-    if (window.parent !== window) window.parent.postMessage({type: "feedback"}, "*");  // refreshes the calendar
-    if (action !== "note") PICK = null;
-    if (action === "reset") OPEN.delete(lob);
-  } catch (e) { ERR = lob; }
+    if (window.parent !== window) window.parent.postMessage({type: "feedback"}, "*");  // refreshes list and calendar
+    return true;
+  } catch (e) { ERR = lob; return false; }
+  finally { BUSY = false; }
+}
+
+async function tryIt(lob) {
+  edit(lob); render();
+  await send(lob, "accept");
+  render();
+}
+function choose(lob, action) { EDIT[lob].action = action; render(); }
+
+async function done(lob) {
+  const d = EDIT[lob];
+  if (!await send(lob, d.action, {note: d.note, ...(d.action === "reminder" ? {kind: d.kind, when: d.when} : {})})) return render();
+  delete EDIT[lob];
+  render();
+  toast(DONE[d.action]);
+  document.getElementById(`rec-${lob}`).scrollIntoView({block: "nearest", behavior: "smooth"});
+}
+async function reset(lob) {
+  if (await send(lob, "reset")) { delete EDIT[lob]; toast("Reset"); }
   render();
 }
 
-function tryIt(lob) {
-  if (OPEN.delete(lob)) return render();
-  OPEN.add(lob);
-  const a = stateOf(lob).action;
-  if (!a || a === "reject") save(lob, "accept"); else render();
-}
-
-function pick(lob) {
-  PICK = PICK === lob ? null : lob;
-  const st = stateOf(lob);
-  REM = {kind: st.kind || "callback", when: st.when || ""};
+const EDUC = {1: "Basic", 2: "High school", 3: "BSc/MSc", 4: "PhD"};
+async function saveProfile(changes) {
+  if (BUSY) return;
+  BUSY = true;
+  const before = Object.fromEntries(C.recommendations.map(r => [r.lob, r.fit]));
+  let ok = false;
+  try {
+    const r = await fetch("/api/profile", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({client_id: C.id, changes})});
+    if (!r.ok) throw new Error();
+    C = await r.json();
+    ok = true; FORM = PERR = false;
+  } catch (e) { PERR = true; }
+  BUSY = false;
+  if (!ok && FORM) { document.getElementById("perr").hidden = false; return; }  // keep what was typed
+  const added = C.recommendations.filter(r => !before[r.lob]), up = C.recommendations.filter(r => before[r.lob] && r.fit > before[r.lob]);
   render();
+  if (!ok) return;
+  if (window.parent !== window) window.parent.postMessage({type: "profile"}, "*");
+  toast(added.length ? `New: ${added.map(r => r.label).join(", ")}` : up.length ? `Better fit: ${up.map(r => r.label).join(", ")}` : "Saved");
+  [...added, ...up].forEach(r => document.getElementById(`rec-${r.lob}`).classList.add("fresh"));
 }
 
-function tryBlock(r) {
-  const st = stateOf(r.lob), open = OPEN.has(r.lob);
-  const status = {won: "Worked", lost: "Didn't work", reminder: st.when && `${KIND[st.kind]} · ${fmtWhen(st.when)}`}[st.action];
-  const res = (a, label, click) => `<button class="${st.action === a ? "on " + a : ""}" aria-pressed="${st.action === a}" onclick="${click}">${label}</button>`;
-  return `<div class="try">
-    <div class="try-head"><button class="${open || status ? "" : "primary"}" aria-expanded="${open}" onclick="tryIt('${r.lob}')">${open ? "Hide" : status ? "Show points" : "I will try"}</button>
-      ${status ? `<span class="small status ${st.action}">${status}</span>` : ""}</div>
-    ${open ? `<ul class="points">${pointsFor(C, r).map(([lead, say]) => `<li><b>${lead}</b><span>${say}</span></li>`).join("")}</ul>
-      <div class="results">
-        ${res("won", "Worked", `save('${r.lob}','won')`)}
-        ${res("lost", "Didn't work", `save('${r.lob}','lost')`)}
-        ${res("reminder", "New reminder", `pick('${r.lob}')`)}
-        <button class="reset" onclick="save('${r.lob}','reset')">Reset</button>
-      </div>
-      ${PICK === r.lob ? `<form class="reminder" onsubmit="event.preventDefault(); save('${r.lob}', 'reminder', {...REM})">
-        <div class="results" role="group" aria-label="Reason">${Object.entries(KIND).map(([k, label]) =>
-          `<label class="kind"><input type="radio" name="kind" value="${k}" ${REM.kind === k ? "checked" : ""} onchange="REM.kind = this.value">${label}</label>`).join("")}</div>
-        <div class="results"><input type="datetime-local" name="when" aria-label="Reminder date" min="${localNow()}" value="${REM.when}" oninput="REM.when = this.value" required>
-          <button class="primary">Save reminder</button></div></form>` : ""}
-      <div class="note"><textarea rows="2" maxlength="500" aria-label="Note" placeholder="Note" oninput="NOTE['${r.lob}'] = this.value; this.nextElementSibling.hidden = false">${esc(noteOf(r.lob))}</textarea>
-        <button ${NOTE[r.lob] === undefined ? "hidden" : ""} onclick="save('${r.lob}','note')">Save note</button></div>` : ""}
-    ${ERR === r.lob ? `<div class="small err" role="alert">Not saved. Is the server running?</div>` : ""}
-  </div>`;
+function saveForm(f) {
+  const v = {name: f.name.value.trim(), age: Number(f.age.value), salary: Number(f.salary.value), educ: Number(f.educ.value), children: Number(f.children.value)};
+  for (const k in CRM) v[k] = {yes: true, no: false, "": null}[f[k].value];
+  const changes = Object.fromEntries(Object.entries(v).filter(([k, x]) => x !== C[k]));
+  if (!Object.keys(changes).length) { FORM = false; return render(); }
+  saveProfile(changes);
 }
 
-const ageLimit = p => p.min_age == null && p.max_age == null ? "" : p.max_age == null ? `from ${p.min_age}, no upper joining limit` : `joining ${p.min_age}–${p.max_age}`;
-const priceTxt = p => p.price == null ? "price on request" : `${p.price_approx ? "≈ " : ""}${eur(p.price)} / yr`;
-
-function productRow(p) {
-  return `<div class="prow">
-    <div><b>${p.insurer}</b><br>${p.product}<br>
-      <span class="small muted">${[ageLimit(p), p.note, `<a href="${p.url}" target="_blank" rel="noopener">${p.source}</a>`].filter(Boolean).join(" · ")}</span></div>
-    <div class="price">${priceTxt(p)}</div>
-  </div>`;
+function profile() {
+  const c = C, tags = [...Object.keys(CRM).filter(k => c[k]).map(k => CRM[k]), c.children && "Children"].filter(Boolean);
+  const sel = (k, label, opts, cur) => `<label class="${cur === "" ? "gapfield" : ""}">${label}<select class="input" name="${k}">${opts.map(([v, t]) => `<option value="${v}" ${String(cur) === String(v) ? "selected" : ""}>${t}</option>`).join("")}</select></label>`;
+  const yn = v => v == null ? "" : v ? "yes" : "no";
+  if (FORM) return `<form class="pform" onsubmit="event.preventDefault(); saveForm(this)">
+      <label>Name<input class="input" name="name" maxlength="80" value="${esc(c.name)}" required></label>
+      <label>Age<input class="input" name="age" type="number" min="18" max="110" step="1" value="${c.age}" required></label>
+      <label>Income / month (€)<input class="input" name="salary" type="number" min="0" max="1000000" step="any" value="${c.salary}" required></label>
+      ${sel("educ", "Education", Object.entries(EDUC), c.educ)}${sel("children", "Children", [[1, "Yes"], [0, "No"]], c.children)}
+      ${Object.entries(CRM).map(([k, l]) => sel(k, l, [["", "Unknown"], ["yes", "Yes"], ["no", "No"]], yn(c[k]))).join("")}
+      <div class="error" id="perr" role="alert" hidden>Not saved. Please try again.</div>
+      <div class="foot"><button type="button" class="btn ghost" onclick="FORM = false; render()">Cancel</button><button class="btn primary">Save</button></div></form>`;
+  return `<div class="who"><span class="avatar">${esc(initials(c.name))}</span><div><h1>${esc(c.name)}</h1><span class="muted">${c.age} years · client for ${c.tenure} · ${eur(c.salary)} / month</span></div>
+      <button class="btn ghost" onclick="FORM = true; render()" aria-label="Edit details">${icon("edit")}Edit</button></div>
+    ${tags.length ? `<div class="chips">${tags.map(t => `<span class="badge gray">${t}</span>`).join("")}</div>` : ""}
+    ${c.missing.map(m => `<div class="ask ${m.improves.length ? "" : "minor"}"><span><b>${CRM[m.field]}?</b>${m.improves.length ? ` Can improve ${m.improves.map(l => SHORT[l]).join(", ")}` : ""}</span>
+      <button class="btn" onclick="saveProfile({${m.field}: true})">Yes</button><button class="btn" onclick="saveProfile({${m.field}: false})">No</button></div>`).join("")}
+    ${PERR ? `<div class="error" role="alert">Not saved. Please try again.</div>` : ""}`;
 }
 
-function productBlock(r) {
-  const m = r.products;
-  if (!m.has_catalog)
-    return `<div class="prod muted small">No products stored for this line yet.</div>`;
-  const more = m.eligible.slice(3);
-  return `<div class="prod">
-    <div class="small muted">AVAILABLE FROM</div>
-    ${m.eligible.slice(0, 3).map(productRow).join("")}
-    ${more.length ? `<details class="small"><summary class="muted">${more.length} more</summary>${more.map(productRow).join("")}</details>` : ""}
-    ${m.excluded.length ? `<details class="small"><summary class="muted">${m.excluded.length} not available for this client</summary>
-      ${m.excluded.map(p => `<div class="muted">${p.insurer}, ${p.product}: ${p.reason}</div>`).join("")}</details>` : ""}
-  </div>`;
+let timer;
+function toast(text) {
+  const t = document.getElementById("toast");
+  t.innerHTML = `<span class="tick">${icon("check")}</span>${esc(text)}`;
+  t.classList.add("show");
+  clearTimeout(timer); timer = setTimeout(() => t.classList.remove("show"), 2600);
 }
 
-function fitBadge(n) {
-  return `<div class="fit" role="img" aria-label="${FIT[n]}, score ${n} of 5">${FIT[n]}
-    <span class="dots">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= n ? "on" : ""}"></i>`).join("")}</span></div>`;
+const logo = p => { const f = logoOf(p); return f ? `<img class="ins-logo" src="logos/${f}.png" alt="" loading="lazy">` : `<span class="ins-logo mono">${esc(initials(p.insurer))}</span>`; };
+const price = p => p.price == null ? "" : `${p.price_approx ? "≈ " : ""}${eur(p.price)} / yr`;
+
+function insurer(r, p) {
+  const key = `${r.lob}:${p.id}`, {info, checks} = checksFor(C, p, r.lob);
+  const ok = checks.filter(x => x.s === "ok").length, open = checks.filter(x => x.s === "open").length, no = checks.filter(x => x.s === "no").length;
+  return `<details class="ins" data-key="${key}" ${OPENED.has(key) ? "open" : ""}>
+    <summary>${logo(p)}<span class="ins-name"><b>${esc(p.insurer)}</b><span>${esc(p.product)}</span></span>
+      ${price(p) ? `<b class="ins-price">${price(p)}</b>` : ""}
+      ${p.reason ? `<span class="badge red">Not eligible</span>` : `<span class="counts" role="img" aria-label="${ok} met, ${no} not met, ${open} open">
+        ${ok ? `<span class="badge green">${icon("check")}${ok}</span>` : ""}${no ? `<span class="badge gray">${no} limit</span>` : ""}${open ? `<span class="badge yellow">${open} open</span>` : ""}</span>`}
+      <span class="chev">${icon("chevron")}</span></summary>
+    <div class="ins-body">
+      ${info.length ? `<div class="chips">${info.map(t => `<span class="badge gray">${esc(t)}</span>`).join("")}</div>` : ""}
+      <ul class="checks">${checks.map(x => `<li class="${x.s}"><i>${x.s === "ok" ? icon("check") : x.s === "no" ? icon("x") : ""}</i>
+        <span>${esc(x.t)}</span><em>${x.d ? esc(x.d) : {ok: "Met", no: "Not met", open: "Open"}[x.s]}</em></li>`).join("")}</ul>
+      <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.source)}</a>
+    </div></details>`;
 }
 
-function why(r) {
-  return `<div class="why"><b class="small muted">WHY IT COULD FIT</b>
-    ${r.rules.map(t => `<div>${t}</div>`).join("")}
-    ${r.drivers.length ? `<div>Clients with a similar profile hold this cover more often than average:</div>
-      <div>${r.drivers.map(d => `<span class="chip">${d.label}</span>`).join("")}</div>` : ""}
-  </div>`;
+function insurers(r) {
+  const m = r.products, more = m.eligible.slice(3), fold = (k, label, list) => list.length
+    ? `<details class="more" data-key="${r.lob}:${k}" ${OPENED.has(`${r.lob}:${k}`) ? "open" : ""}><summary>${label}</summary>${list.map(p => insurer(r, p)).join("")}</details>` : "";
+  return `<div class="insurers">${m.eligible.slice(0, 3).map(p => insurer(r, p)).join("")}
+    ${fold("more", `${more.length} more`, more)}${fold("excluded", `${m.excluded.length} not eligible`, m.excluded)}</div>`;
+}
+
+function action(r) {
+  const lob = r.lob, st = stateOf(lob), d = EDIT[lob];
+  const err = ERR === lob ? `<div class="error" role="alert">Not saved. Please try again.</div>` : "";
+  if (!d && isDone(st)) return `<div class="result ${st.action}"><span class="tick">${icon(st.action === "lost" ? "x" : st.action === "reminder" ? "calendar" : "check")}</span>
+    <div><b>${DONE[st.action]}</b>${st.action === "reminder" ? `<span>${KIND[st.kind]} · ${fmtWhen(st.when)}</span>` : ""}${st.note ? `<span class="note">${esc(st.note)}</span>` : ""}</div>
+    <button class="btn ghost" onclick="edit('${lob}'); render()">Edit</button><button class="btn ghost" onclick="reset('${lob}')">Reset</button></div>${err}`;
+  if (!d) return `<button class="btn primary wide" onclick="tryIt('${lob}')">I will try</button>${err}`;
+  const opt = (a, label, ic) => `<button type="button" class="opt ${a} ${d.action === a ? "on" : ""}" aria-pressed="${d.action === a}" onclick="choose('${lob}','${a}')">${icon(ic)}${label}</button>`;
+  return `<form class="try" onsubmit="event.preventDefault(); done('${lob}')">
+    <ul class="points">${pointsFor(C, r).map(([lead, say]) => `<li><b>${esc(lead)}</b><span>${esc(say)}</span></li>`).join("")}</ul>
+    <div class="opts">${opt("won", "Worked", "check")}${opt("lost", "Didn't work", "x")}${opt("reminder", "Reminder", "calendar")}</div>
+    ${d.action === "reminder" ? `<div class="when">${Object.entries(KIND).map(([k, label]) => `<label><input type="radio" name="kind" ${d.kind === k ? "checked" : ""} onchange="EDIT['${lob}'].kind = '${k}'">${label}</label>`).join("")}
+      <input class="input" type="datetime-local" name="when" aria-label="Date and time" min="${localNow()}" value="${esc(d.when)}" oninput="EDIT['${lob}'].when = this.value" required></div>` : ""}
+    <textarea class="input" rows="1" maxlength="500" aria-label="Note" placeholder="Note" oninput="EDIT['${lob}'].note = this.value">${esc(d.note)}</textarea>
+    ${err}
+    <div class="foot"><button type="button" class="btn ghost" onclick="reset('${lob}')">Reset</button><button class="btn primary" ${d.action ? "" : "disabled"}>Done</button></div>
+  </form>`;
 }
 
 function render() {
-  const c = C;
-  const recs = c.recommendations;
+  const old = document.querySelector(".pform"), keep = FORM && old ? [...old.elements].filter(e => e.name).map(e => [e.name, e.value]) : [];
+  const c = C, recs = c.recommendations;
   document.getElementById("root").innerHTML = `
-    <div class="card" style="margin-bottom:12px">
-      <div style="display:flex;justify-content:space-between;align-items:baseline">
-        <h2 style="margin:0">${c.name}</h2><span class="muted small">Client #${c.id}</span></div>
-      <div class="profile" style="margin-top:10px">
-        <div><b>Age</b>${c.age}</div><div><b>Region</b>Region ${c.area}</div><div><b>Children</b>${c.children ? "Yes" : "No"}</div>
-        <div><b>Monthly income</b>${eur(c.salary)}</div><div><b>Client since</b>${c.tenure} years</div><div><b>Education</b>${EDUC[c.educ] || "-"}</div>
-        <div><b>Mortgage</b>${c.has_mortgage ? "Yes" : "No"}</div><div><b>Self-employed</b>${c.self_employed ? "Yes" : "No"}</div><div><b>Home owner</b>${c.owns_home ? "Yes" : "No"}</div>
-      </div>
-      <div style="margin-top:12px"><b class="small muted">CURRENT POLICIES · ${eur(c.premium_total)} / yr</b><br>
-        ${c.products.map(p => `<span class="chip">${p.label} · ${eur(p.premium)}</span>`).join("") || '<span class="muted">none</span>'}</div>
-    </div>
-
-    <h3 style="margin:4px 2px 10px">Worth discussing</h3>
-    ${recs.length ? "" : '<div class="card muted">Nothing to suggest for this client at the moment.</div>'}
-    ${recs.map(r => `<div class="rec-card">
-        <div class="rec-head"><b>${r.label}</b>${fitBadge(r.fit)}</div>
-        ${productBlock(r)}
-        ${why(r)}
-        ${tryBlock(r)}
-      </div>`).join("")}
-    ${recs.some(r => r.products.has_catalog) ? '<p class="muted small">Prices are indicative. Check them with the insurer before quoting.</p>' : ""}`;
+    <section class="card pad client">
+      ${profile()}
+      <dl class="policies">${c.products.map(p => `<div><dt>${icon(p.lob)}${esc(p.label)}</dt><dd>${eur(p.premium)}</dd></div>`).join("")}
+        <div class="sum"><dt>Total / year</dt><dd>${eur(c.premium_total)}</dd></div></dl>
+    </section>
+    <h2>Crosspilot Recommendation${recs.length > 1 ? "s" : ""}</h2>
+    ${recs.length ? "" : `<div class="card pad muted">No recommendation.</div>`}
+    ${recs.map(r => `<section class="card rec" id="rec-${r.lob}">
+      <div class="rec-head"><span class="lob">${icon(r.lob)}</span><h3>${esc(r.label)}</h3><span class="badge ${r.fit === 5 ? "green" : r.fit === 4 ? "blue" : "gray"}">${FIT[r.fit]}</span></div>
+      <ul class="why">${r.rules.map(t => `<li>${esc(t)}</li>`).join("")}${r.drivers.length ? `<li title="Clients with a similar profile hold this cover more often than average">Similar clients: ${r.drivers.map(d => esc(d.label)).join(", ")}</li>` : ""}</ul>
+      ${insurers(r)}
+      <div class="rec-action">${action(r)}</div>
+    </section>`).join("")}
+    ${recs.length ? `<p class="fine">Indicative prices.</p>` : ""}`;
+  keep.forEach(([n, v]) => { document.querySelector(".pform").elements[n].value = v; });
 }
+document.getElementById("root").addEventListener("toggle", e => {
+  const k = e.target.dataset?.key;
+  if (k) e.target.open ? OPENED.add(k) : OPENED.delete(k);
+}, true);
 load();
 </script>
 </body>

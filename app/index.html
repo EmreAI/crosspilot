@@ -3,54 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cross-Sell Copilot · Broker dashboard</title>
+<title>Crosspilot</title>
+<link rel="icon" href="logo.svg">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="shell">
-  <nav class="side" aria-label="Main">
-    <div class="brand">Broker</div>
-    <span class="nav" aria-disabled="true">Dashboard</span>
-    <span class="nav" aria-disabled="true">Leads</span>
-    <span class="nav" aria-disabled="true">Clients</span>
-    <span class="nav" aria-disabled="true">Policies</span>
-    <span class="nav active" aria-current="page">Cross-selling</span>
-    <span class="nav" aria-disabled="true">Claims</span>
-    <span class="nav" aria-disabled="true">Commissions</span>
-    <span class="nav" aria-disabled="true">Calendar</span>
-    <span class="nav" aria-disabled="true">Settings</span>
-  </nav>
-<div class="wrap">
-  <div class="top">
-    <div>
-      <h1>Cross-Sell Copilot</h1>
-      <div class="muted">Cover worth discussing with each client, and where to get it.</div>
+  <aside class="side">
+    <div class="brand"><img src="logo.svg" alt="" width="32" height="32">Crosspilot</div>
+    <nav aria-label="Main">
+      <button class="nav" data-tab="clients"><span data-ic="users"></span>Clients</button>
+      <button class="nav" data-tab="calendar"><span data-ic="calendar"></span>Calendar<span class="badge red" id="nav-due" hidden></span></button>
+      <button class="nav" data-tab="perf" id="tab-model" hidden><span data-ic="chart"></span>Model</button>
+    </nav>
+  </aside>
+  <main class="wrap">
+    <div id="banner"></div>
+    <div id="tab-clients">
+      <div class="kpis card" id="kpis"></div>
+      <div class="toolbar">
+        <label class="search"><span data-ic="search"></span><input class="input" id="f-q" type="search" placeholder="Search client" aria-label="Search client"></label>
+        <select class="input" id="f-rec" aria-label="Recommendation"></select>
+        <select class="input" id="f-has" aria-label="Current policy"></select>
+        <select class="input" id="f-status" aria-label="Status"></select>
+        <button class="btn ghost" id="f-clear" hidden>Clear</button>
+        <span class="muted count" id="count" aria-live="polite"></span>
+        <select class="input" id="f-sort" aria-label="Sort by"></select>
+      </div>
+      <div class="card tablewrap"><table class="clients">
+        <thead><tr id="head"></tr></thead><tbody id="rows"></tbody>
+      </table></div>
     </div>
-  </div>
-  <div id="banner"></div>
-
-  <div class="kpis" id="kpis"></div>
-
-  <div class="tabs">
-    <div class="tab active" data-tab="clients">Clients</div>
-    <div class="tab" data-tab="calendar">Calendar</div>
-    <div class="tab" data-tab="perf" id="tab-model">Model performance</div>
-  </div>
-
-  <div id="tab-clients" class="card">
-    <table>
-      <thead><tr>
-        <th>Client</th><th>Age</th><th>Region</th><th>Current policies</th><th class="right">#</th>
-        <th>Worth discussing</th><th class="right">Upsell potential / yr</th>
-      </tr></thead>
-      <tbody id="rows"></tbody>
-    </table>
-  </div>
-
-  <div id="tab-calendar" class="card" style="display:none"></div>
-
-  <div id="tab-perf" style="display:none">
-    <div class="card" style="margin-bottom:16px">
+    <div id="tab-calendar" class="card pad" hidden></div>
+    <div id="tab-perf" hidden>
+    <div class="card pad" style="margin-bottom:16px">
       <h2>Backtest: hide one policy, can the model find it?</h2>
       <p class="muted" style="margin-top:-6px">For every held-out client we hide one policy they really hold. The model only sees the rest
         of the profile and must rank the missing policy among all policies the client does not hold (without Motor, which is never suggested).
@@ -58,7 +44,7 @@
       <div class="bars" id="versions"></div>
     </div>
     <div class="grid2">
-      <div class="card">
+      <div class="card pad">
         <h2>Accuracy levels off at about 1,000 clients</h2>
         <div id="curve"></div>
         <div class="legend" style="margin-top:6px">
@@ -67,71 +53,132 @@
           <span><span class="dot" style="background:#f59e0b"></span>v1 most popular</span>
         </div>
       </div>
-      <div class="card">
+      <div class="card pad">
         <h2>What the model learned</h2>
         <p class="muted small" style="margin-top:-6px">Strongest signals per product (standardized weights, + = more likely to hold it)</p>
         <div id="coefs"></div>
       </div>
     </div>
-  </div>
-</div>
+    </div>
+  </main>
 </div>
 
 <div class="overlay" id="overlay">
-  <div class="panel">
-    <header><b id="panel-title">Client</b><button onclick="closePanel()">Close</button></header>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title">
+    <header><b id="panel-title">Client</b><button class="btn ghost" id="close" aria-label="Close"><span data-ic="x"></span></button></header>
     <iframe id="frame" title="Client detail"></iframe>
   </div>
 </div>
 
+<script src="ui.js"></script>
 <script src="calendar.js"></script>
 <script>
-const eur = v => "€" + Math.round(v).toLocaleString("en-US");
 const pct = v => Math.round(v * 100) + "%";
-let META, CLIENTS, STATE = {}, STATE_OK = true;
+const $ = id => document.getElementById(id);
+let META, CLIENTS = [], STATE = {}, STATE_OK = true;
 
 const FEATURE_LABEL = {age: "Age", age_sq: "Life stage", tenure: "Years as client", educ: "Education",
   log_salary: "Income", children: "Children", area_2: "Region 2", area_3: "Region 3", area_4: "Region 4"};
 
+const recNames = c => c.recommendations.map(r => SHORT[r.lob]).join(", ");
+// key: [header, value to sort by, true = high to low first]
+const COLS = {
+  name: ["Client", c => c.name, false],
+  age: ["Age", c => c.age, false],
+  policies: ["Policies", c => c.n_products, true],
+  rec: ["Crosspilot Recommendation", c => Math.max(0, ...c.recommendations.map(r => r.score)), true],
+  status: ["Status", c => Object.keys(STATUS).indexOf(clientStatus(STATE, c)), false],
+  potential: ["Potential / yr", c => c.recommendations.length ? c.potential : 0, true],
+};
+const SORTS = [["potential", true, "Highest potential"], ["rec", true, "Best fit"], ["status", false, "Status"], ["name", false, "Name A–Z"], ["name", true, "Name Z–A"],
+  ["age", false, "Youngest"], ["age", true, "Oldest"], ["policies", true, "Most policies"], ["policies", false, "Fewest policies"], ["rec", false, "Lowest fit"],
+  ["potential", false, "Lowest potential"], ["status", true, "Status, reversed"]];
+let sort = {key: "potential", desc: true};
+try {  // remember the order per browser
+  const s = JSON.parse(localStorage.getItem("crosspilot.sort"));
+  if (s && SORTS.some(([k, d]) => k === s.key && d === s.desc)) sort = s;
+} catch (e) {}
+
 async function load() {
-  [META, CLIENTS] = await Promise.all([
-    fetch("data/meta.json").then(r => r.json()),
-    fetch("data/clients.json").then(r => r.json()),
-  ]);
+  try {
+    [META, CLIENTS] = await Promise.all([fetch("data/meta.json").then(r => r.json()), getClients()]);
+  } catch (e) { $("banner").innerHTML = `<div class="alert red">Data could not be loaded.</div>`; return; }
+  await loadState();
   render();
-  loadReminders();
 }
 
-async function loadReminders() {
+async function loadState() {
   try {
     const r = await fetch("/api/feedback");
     STATE_OK = r.ok;
     if (r.ok) STATE = await r.json();
   } catch (e) { STATE_OK = false; }
-  renderCalendar(document.getElementById("tab-calendar"), STATE, CLIENTS, STATE_OK);
+  renderRows();
+  renderCalendar($("tab-calendar"), STATE, CLIENTS, STATE_OK);
+  const due = calReminders(STATE, CLIENTS).filter(r => new Date(r.when) < new Date()).length;
+  $("nav-due").hidden = !due; $("nav-due").textContent = due;
 }
 
 function render() {
-  document.getElementById("banner").innerHTML = META.synthetic
-    ? `<div class="banner warn">SYNTHETIC development data. Do not use these numbers in the pitch.</div>` : "";
-  const b = META.book;
-  document.getElementById("kpis").innerHTML = [
-    [b.n_clients, "Clients in book"],
-    [`${b.products_per_client} → ${b.expected_products_per_client_after}`, "Policies per client (now → potential)"],
-    [eur(b.premium_volume), "Annual premium volume"],
-    [eur(b.expected_uplift), "Upsell potential / yr"],
-  ].map(([v, l]) => `<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
-
-  document.getElementById("rows").innerHTML = CLIENTS.map(c => {
-    return `<tr onclick="openClient(${c.id})">
-      <td><b>${c.name}</b></td><td>${c.age}</td><td>Region ${c.area}</td>
-      <td>${c.products.map(p => `<span class="chip">${p.lob}</span>`).join("")}</td>
-      <td class="right">${c.n_products}</td>
-      <td>${c.recommendations.map(r => `<div><span class="chip rec">${r.lob}</span>${r.products.best ? ` <span class="small muted">${r.products.best.insurer}${r.products.eligible.length > 1 ? ` +${r.products.eligible.length - 1}` : ""}</span>` : ""}</div>`).join("") || '<span class="muted">—</span>'}</td>
-      <td class="right">${c.recommendations.length ? eur(c.potential) : '<span class="muted">—</span>'}</td>
-    </tr>`;
-  }).join("");
+  $("banner").innerHTML = META.synthetic ? `<div class="alert yellow">Synthetic data. Do not use these numbers in the pitch.</div>` : "";
+  const opts = (all, list) => `<option value="">${all}</option>` + list.map(([v, l]) => `<option value="${v}">${l}</option>`).join("");
+  const lobs = Object.keys(SHORT).filter(l => CLIENTS.some(c => c.recommendations.some(r => r.lob === l)));
+  $("f-rec").innerHTML = opts("All recommendations", [["any", "With recommendation"], ["none", "Without recommendation"], ["gap", "Missing details"], ...lobs.map(l => [l, SHORT[l]])]);
+  $("f-has").innerHTML = opts("All policies", Object.entries(SHORT).map(([l, n]) => [l, `Has ${n}`]));
+  $("f-status").innerHTML = opts("All statuses", Object.entries(STATUS));
+  $("f-sort").innerHTML = SORTS.map(([k, d, l], i) => `<option value="${i}">${l}</option>`).join("");
+  renderRows();
   renderPerf();
+}
+
+function renderKpis() {  // from the clients, so profile edits count
+  const sum = f => CLIENTS.reduce((s, c) => s + f(c), 0), n = CLIENTS.length || 1;
+  $("kpis").innerHTML = [["Clients", CLIENTS.length],
+    ["Policies per client", `${+(sum(c => c.n_products) / n).toFixed(2)} → ${+(sum(c => c.n_products + c.recommendations.reduce((s, r) => s + r.score, 0)) / n).toFixed(2)}`],
+    ["Premium / yr", eur(sum(c => c.premium_total))], ["Potential / yr", eur(sum(c => c.potential))]]
+    .map(([l, v]) => `<div class="kpi"><span>${l}</span><b>${v}</b></div>`).join("");
+}
+
+function setSort(key, desc) {
+  sort = {key, desc};
+  try { localStorage.setItem("crosspilot.sort", JSON.stringify(sort)); } catch (e) {}
+  renderRows();
+}
+
+const plain = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+function visible() {
+  const q = plain($("f-q").value.trim()), rec = $("f-rec").value, has = $("f-has").value, st = $("f-status").value, val = COLS[sort.key][1];
+  return CLIENTS.filter(c => (!q || plain(c.name).includes(q))
+    && (!rec || (rec === "any" ? c.recommendations.length : rec === "none" ? !c.recommendations.length : rec === "gap" ? c.missing.length : c.recommendations.some(r => r.lob === rec)))
+    && (!has || c.products.some(p => p.lob === has))
+    && (!st || c.recommendations.some(r => recStatus(STATE, c.id, r.lob) === st)))
+    .sort((a, b) => {
+      if (sort.key === "status" && !a.recommendations.length !== !b.recommendations.length) return a.recommendations.length ? -1 : 1;
+      const x = val(a), y = val(b), d = typeof x === "string" ? x.localeCompare(y, "pt") : x - y;
+      return (sort.desc ? -d : d) || a.name.localeCompare(b.name, "pt");
+    });
+}
+
+function renderRows() {
+  renderKpis();
+  const focused = document.activeElement?.dataset?.sort;
+  $("head").innerHTML = Object.entries(COLS).map(([k, [label]]) => `<th class="c-${k}" aria-sort="${sort.key !== k ? "none" : sort.desc ? "descending" : "ascending"}">
+    <button data-sort="${k}">${label}<span class="arrow ${sort.key === k ? (sort.desc ? "on" : "on up") : ""}">${icon("chevron")}</span></button></th>`).join("");
+  if (focused) document.querySelector(`[data-sort="${focused}"]`).focus();
+  $("f-sort").value = SORTS.findIndex(([k, d]) => k === sort.key && d === sort.desc);
+  const list = visible(), filtered = ["f-q", "f-rec", "f-has", "f-status"].some(i => $(i).value);
+  $("count").textContent = filtered ? `${list.length} of ${CLIENTS.length}` : "";
+  $("f-clear").hidden = !filtered;
+  $("rows").innerHTML = list.map(c => {
+    const st = clientStatus(STATE, c);
+    return `<tr data-id="${c.id}">
+      <td class="c-name"><button class="rowlink"><span class="avatar sm">${esc(initials(c.name))}</span><b>${esc(c.name)}</b>${c.missing.length ? `<span class="gap ${c.missing.some(m => m.improves.length) ? "" : "minor"}" title="Missing: ${c.missing.map(m => CRM[m.field]).join(", ")}">${c.missing.length}</span>` : ""}</button></td>
+      <td class="c-age">${c.age}</td>
+      <td class="c-policies">${c.products.map(p => `<span class="badge gray">${SHORT[p.lob]}</span>`).join("")}</td>
+      <td class="c-rec" title="${esc(recNames(c))}">${c.recommendations.map(r => `<span class="badge blue">${icon(r.lob)}${SHORT[r.lob]}</span>`).join("")}</td>
+      <td class="c-status">${st ? `<span class="badge ${TONE[st]}">${STATUS[st]}</span>` : ""}</td>
+      <td class="c-potential">${c.recommendations.length ? eur(c.potential) : ""}</td></tr>`;
+  }).join("") || `<tr class="none"><td colspan="6">No clients match these filters.</td></tr>`;
 }
 
 function renderPerf() {
@@ -169,25 +216,49 @@ function renderPerf() {
   }).join("");
 }
 
+let lastFocus;
 function openClient(id) {
   const c = CLIENTS.find(c => c.id === id);
-  document.getElementById("panel-title").textContent = c.name;
-  document.getElementById("frame").src = `customer.html?id=${id}`;
-  document.getElementById("overlay").classList.add("open");
+  lastFocus = id;
+  $("panel-title").textContent = c.name;
+  $("frame").src = `customer.html?id=${id}`;
+  $("overlay").classList.add("open");
+  $("close").focus();
 }
-function closePanel() { document.getElementById("overlay").classList.remove("open"); }
-document.getElementById("overlay").addEventListener("click", e => { if (e.target.id === "overlay") closePanel(); });
-document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
-  document.querySelectorAll(".tab").forEach(x => x.classList.toggle("active", x === t));
-  document.getElementById("tab-clients").style.display = t.dataset.tab === "clients" ? "" : "none";
-  document.getElementById("tab-calendar").style.display = t.dataset.tab === "calendar" ? "" : "none";
-  document.getElementById("tab-perf").style.display = t.dataset.tab === "perf" ? "" : "none";
-});
+function closePanel() {
+  $("overlay").classList.remove("open");
+  document.querySelector(`tr[data-id="${lastFocus}"] .rowlink`)?.focus({preventScroll: true});
+}
+function showTab(tab) {
+  document.querySelectorAll(".nav").forEach(n => { n.classList.toggle("active", n.dataset.tab === tab); n.toggleAttribute("aria-current", n.dataset.tab === tab); });
+  ["clients", "calendar", "perf"].forEach(t => { $(`tab-${t}`).hidden = t !== tab; });
+}
+
+document.querySelectorAll("[data-ic]").forEach(e => { e.outerHTML = icon(e.dataset.ic); });
+document.querySelectorAll(".nav").forEach(n => n.onclick = () => showTab(n.dataset.tab));
+$("rows").onclick = e => { const tr = e.target.closest("tr[data-id]"); if (tr) openClient(Number(tr.dataset.id)); };
+$("head").onclick = e => {
+  const k = e.target.closest("[data-sort]")?.dataset.sort;
+  if (k) setSort(k, sort.key === k ? !sort.desc : COLS[k][2]);
+};
+["f-rec", "f-has", "f-status"].forEach(i => $(i).onchange = renderRows);
+$("f-q").oninput = renderRows;
+$("f-sort").onchange = e => setSort(...SORTS[e.target.value].slice(0, 2));
+$("f-clear").onclick = () => { ["f-q", "f-rec", "f-has", "f-status"].forEach(i => $(i).value = ""); renderRows(); $("f-q").focus(); };
+$("close").onclick = closePanel;
+$("overlay").onclick = e => { if (e.target.id === "overlay") closePanel(); };
+addEventListener("keydown", e => { if (e.key === "Escape") closePanel(); });
+$("frame").onload = () => { try { $("frame").contentWindow.addEventListener("keydown", e => { if (e.key === "Escape") closePanel(); }); } catch (e) {} };
 addEventListener("hashchange", () => location.reload());
-window.addEventListener("message", e => {
-  if (e.source === document.getElementById("frame").contentWindow && e.data?.type === "feedback") loadReminders();
+addEventListener("message", e => { if (e.source === $("frame").contentWindow && e.data?.type === "feedback") loadState();
+  if (e.source === $("frame").contentWindow && e.data?.type === "profile") getClients().then(c => {
+    CLIENTS = c;
+    $("panel-title").textContent = CLIENTS.find(x => x.id === lastFocus)?.name || "";
+    loadState();
+  });
 });
-document.getElementById("tab-model").hidden = location.hash !== "#model";  // model numbers are for the pitch, not for brokers
+$("tab-model").hidden = location.hash !== "#model";  // model numbers are for the pitch, not for brokers
+showTab(location.hash === "#model" ? "perf" : "clients");
 load();
 </script>
 </body>

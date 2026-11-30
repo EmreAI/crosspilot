@@ -14,11 +14,11 @@ import pandas as pd
 
 LOBS = ["Motor", "Household", "Health", "Life", "Work"]
 LOB_LABEL = {
-    "Motor": "Motor",
-    "Household": "Household (Multirriscos Habitação)",
-    "Health": "Health (Saúde)",
-    "Life": "Life (Vida)",
-    "Work": "Work Compensation (Acidentes de Trabalho)",
+    "Motor": "Motor Insurance",
+    "Household": "Home Insurance",
+    "Health": "Health Insurance",
+    "Life": "Life Insurance",
+    "Work": "Work Accident Insurance",
 }
 REF_YEAR = 2016  # A2Z snapshot year
 

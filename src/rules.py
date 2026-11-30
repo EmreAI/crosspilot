@@ -13,27 +13,27 @@ RULES = [
     {
         "id": "mortgage_life", "lob": "Life", "strength": 0.5,
         "when": lambda c: c["has_mortgage"],
-        "text": "Has a mortgage (crédito habitação): banks normally require life cover",
+        "text": "Mortgage: banks normally require life cover",
     },
     {
         "id": "mortgage_household", "lob": "Household", "strength": 0.5,
         "when": lambda c: c["has_mortgage"],
-        "text": "Has a mortgage: banks normally require multirriscos habitação",
+        "text": "Mortgage: banks normally require home cover",
     },
     {
         "id": "self_employed_work", "lob": "Work", "strength": 0.6,
         "when": lambda c: c["self_employed"],
-        "text": "Self-employed: acidentes de trabalho cover is mandatory for trabalhadores independentes",
+        "text": "Self-employed: this cover is mandatory",
     },
     {
         "id": "children_life", "lob": "Life", "strength": 0.3,
         "when": lambda c: c["children"] == 1,
-        "text": "Dependants: protect family income",
+        "text": "Children: protects the family income",
     },
     {
         "id": "homeowner_household", "lob": "Household", "strength": 0.4,
         "when": lambda c: c["owns_home"],
-        "text": "Owns their home without home insurance on file",
+        "text": "Home owner without home insurance on file",
     },
 ]
 

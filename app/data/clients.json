@@ -9,24 +9,24 @@
   "area": 3,
   "children": 1,
   "has_mortgage": true,
-  "self_employed": false,
+  "self_employed": null,
   "owns_home": true,
   "products": [
    {
     "lob": "Motor",
-    "label": "Motor",
+    "label": "Motor Insurance",
     "premium": 456.53
    },
    {
     "lob": "Health",
-    "label": "Health (Saúde)",
+    "label": "Health Insurance",
     "premium": 129.69
    }
   ],
   "recommendations": [
    {
     "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
+    "label": "Home Insurance",
     "ml_prob": 0.376,
     "rule_boost": 0.7,
     "score": 0.813,
@@ -34,8 +34,8 @@
     "expected_premium": 251.0,
     "drivers": [],
     "rules": [
-     "Has a mortgage: banks normally require multirriscos habitação",
-     "Owns their home without home insurance on file"
+     "Mortgage: banks normally require home cover",
+     "Home owner without home insurance on file"
     ],
     "products": {
      "has_catalog": true,
@@ -124,7 +124,7 @@
    },
    {
     "lob": "Life",
-    "label": "Life (Vida)",
+    "label": "Life Insurance",
     "ml_prob": 0.183,
     "rule_boost": 0.65,
     "score": 0.714,
@@ -132,8 +132,8 @@
     "expected_premium": 62.0,
     "drivers": [],
     "rules": [
-     "Has a mortgage (crédito habitação): banks normally require life cover",
-     "Dependants: protect family income"
+     "Mortgage: banks normally require life cover",
+     "Children: protects the family income"
     ],
     "products": {
      "has_catalog": true,
@@ -236,7 +236,20 @@
   ],
   "n_products": 2,
   "premium_total": 586.22,
-  "potential": 248.0
+  "potential": 248.0,
+  "ml": {
+   "Household": 0.376,
+   "Life": 0.183,
+   "Work": 0.179
+  },
+  "missing": [
+   {
+    "field": "self_employed",
+    "improves": [
+     "Work"
+    ]
+   }
+  ]
  },
  {
   "id": 5603,
@@ -247,35 +260,35 @@
   "salary": 1311.0,
   "area": 3,
   "children": 1,
-  "has_mortgage": false,
-  "self_employed": false,
+  "has_mortgage": null,
+  "self_employed": null,
   "owns_home": true,
   "products": [
    {
     "lob": "Motor",
-    "label": "Motor",
+    "label": "Motor Insurance",
     "premium": 162.03
    },
    {
     "lob": "Health",
-    "label": "Health (Saúde)",
+    "label": "Health Insurance",
     "premium": 333.84
    },
    {
     "lob": "Life",
-    "label": "Life (Vida)",
+    "label": "Life Insurance",
     "premium": 47.23
    },
    {
     "lob": "Work",
-    "label": "Work Compensation (Acidentes de Trabalho)",
+    "label": "Work Accident Insurance",
     "premium": 51.9
    }
   ],
   "recommendations": [
    {
     "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
+    "label": "Home Insurance",
     "ml_prob": 0.849,
     "rule_boost": 0.4,
     "score": 0.91,
@@ -284,12 +297,12 @@
     "drivers": [
      {
       "feature": "own_Life",
-      "label": "Already has Life (Vida)",
+      "label": "Already has Life Insurance",
       "contribution": 0.437
      },
      {
       "feature": "own_Work",
-      "label": "Already has Work Compensation (Acidentes de Trabalho)",
+      "label": "Already has Work Accident Insurance",
       "contribution": 0.382
      },
      {
@@ -299,12 +312,12 @@
      },
      {
       "feature": "own_Health",
-      "label": "Already has Health (Saúde)",
+      "label": "Already has Health Insurance",
       "contribution": 0.179
      }
     ],
     "rules": [
-     "Owns their home without home insurance on file"
+     "Home owner without home insurance on file"
     ],
     "products": {
      "has_catalog": true,
@@ -394,7 +407,20 @@
   ],
   "n_products": 4,
   "premium_total": 595.0,
-  "potential": 228.0
+  "potential": 228.0,
+  "ml": {
+   "Household": 0.849
+  },
+  "missing": [
+   {
+    "field": "has_mortgage",
+    "improves": []
+   },
+   {
+    "field": "self_employed",
+    "improves": []
+   }
+  ]
  },
  {
   "id": 4328,
@@ -411,29 +437,29 @@
   "products": [
    {
     "lob": "Motor",
-    "label": "Motor",
+    "label": "Motor Insurance",
     "premium": 257.27
    },
    {
     "lob": "Health",
-    "label": "Health (Saúde)",
+    "label": "Health Insurance",
     "premium": 192.48
    },
    {
     "lob": "Life",
-    "label": "Life (Vida)",
+    "label": "Life Insurance",
     "premium": 71.68
    },
    {
     "lob": "Work",
-    "label": "Work Compensation (Acidentes de Trabalho)",
+    "label": "Work Accident Insurance",
     "premium": 46.01
    }
   ],
   "recommendations": [
    {
     "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
+    "label": "Home Insurance",
     "ml_prob": 0.819,
     "rule_boost": 0.4,
     "score": 0.892,
@@ -442,12 +468,12 @@
     "drivers": [
      {
       "feature": "own_Life",
-      "label": "Already has Life (Vida)",
+      "label": "Already has Life Insurance",
       "contribution": 0.437
      },
      {
       "feature": "own_Work",
-      "label": "Already has Work Compensation (Acidentes de Trabalho)",
+      "label": "Already has Work Accident Insurance",
       "contribution": 0.382
      },
      {
@@ -457,12 +483,12 @@
      },
      {
       "feature": "own_Health",
-      "label": "Already has Health (Saúde)",
+      "label": "Already has Health Insurance",
       "contribution": 0.179
      }
     ],
     "rules": [
-     "Owns their home without home insurance on file"
+     "Home owner without home insurance on file"
     ],
     "products": {
      "has_catalog": true,
@@ -552,7 +578,11 @@
   ],
   "n_products": 4,
   "premium_total": 567.44,
-  "potential": 224.0
+  "potential": 224.0,
+  "ml": {
+   "Household": 0.819
+  },
+  "missing": []
  },
  {
   "id": 2341,
@@ -565,33 +595,33 @@
   "children": 1,
   "has_mortgage": false,
   "self_employed": false,
-  "owns_home": false,
+  "owns_home": null,
   "products": [
    {
     "lob": "Motor",
-    "label": "Motor",
+    "label": "Motor Insurance",
     "premium": 249.16
    },
    {
     "lob": "Health",
-    "label": "Health (Saúde)",
+    "label": "Health Insurance",
     "premium": 140.36
    },
    {
     "lob": "Life",
-    "label": "Life (Vida)",
+    "label": "Life Insurance",
     "premium": 104.13
    },
    {
     "lob": "Work",
-    "label": "Work Compensation (Acidentes de Trabalho)",
+    "label": "Work Accident Insurance",
     "premium": 81.46
    }
   ],
   "recommendations": [
    {
     "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
+    "label": "Home Insurance",
     "ml_prob": 0.877,
     "rule_boost": 0.0,
     "score": 0.877,
@@ -600,12 +630,12 @@
     "drivers": [
      {
       "feature": "own_Life",
-      "label": "Already has Life (Vida)",
+      "label": "Already has Life Insurance",
       "contribution": 0.437
      },
      {
       "feature": "own_Work",
-      "label": "Already has Work Compensation (Acidentes de Trabalho)",
+      "label": "Already has Work Accident Insurance",
       "contribution": 0.382
      },
      {
@@ -708,7 +738,16 @@
   ],
   "n_products": 4,
   "premium_total": 575.11,
-  "potential": 220.0
+  "potential": 220.0,
+  "ml": {
+   "Household": 0.877
+  },
+  "missing": [
+   {
+    "field": "owns_home",
+    "improves": []
+   }
+  ]
  },
  {
   "id": 147,
@@ -725,29 +764,29 @@
   "products": [
    {
     "lob": "Motor",
-    "label": "Motor",
+    "label": "Motor Insurance",
     "premium": 272.72
    },
    {
     "lob": "Health",
-    "label": "Health (Saúde)",
+    "label": "Health Insurance",
     "premium": 177.7
    },
    {
     "lob": "Life",
-    "label": "Life (Vida)",
+    "label": "Life Insurance",
     "premium": 48.12
    },
    {
     "lob": "Work",
-    "label": "Work Compensation (Acidentes de Trabalho)",
+    "label": "Work Accident Insurance",
     "premium": 57.79
    }
   ],
   "recommendations": [
    {
     "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
+    "label": "Home Insurance",
     "ml_prob": 0.74,
     "rule_boost": 0.4,
     "score": 0.844,
@@ -756,17 +795,17 @@
     "drivers": [
      {
       "feature": "own_Life",
-      "label": "Already has Life (Vida)",
+      "label": "Already has Life Insurance",
       "contribution": 0.437
      },
      {
       "feature": "own_Work",
-      "label": "Already has Work Compensation (Acidentes de Trabalho)",
+      "label": "Already has Work Accident Insurance",
       "contribution": 0.382
      },
      {
       "feature": "own_Health",
-      "label": "Already has Health (Saúde)",
+      "label": "Already has Health Insurance",
       "contribution": 0.179
      },
      {
@@ -776,7 +815,7 @@
      }
     ],
     "rules": [
-     "Owns their home without home insurance on file"
+     "Home owner without home insurance on file"
     ],
     "products": {
      "has_catalog": true,
@@ -866,7 +905,11 @@
   ],
   "n_products": 4,
   "premium_total": 556.33,
-  "potential": 212.0
+  "potential": 212.0,
+  "ml": {
+   "Household": 0.74
+  },
+  "missing": []
  },
  {
   "id": 10240,
@@ -878,19 +921,19 @@
   "area": 1,
   "children": 1,
   "has_mortgage": true,
-  "self_employed": false,
+  "self_employed": null,
   "owns_home": false,
   "products": [
    {
     "lob": "Motor",
-    "label": "Motor",
+    "label": "Motor Insurance",
     "premium": 446.75
    }
   ],
   "recommendations": [
    {
     "lob": "Life",
-    "label": "Life (Vida)",
+    "label": "Life Insurance",
     "ml_prob": 0.164,
     "rule_boost": 0.65,
     "score": 0.707,
@@ -898,8 +941,8 @@
     "expected_premium": 62.0,
     "drivers": [],
     "rules": [
-     "Has a mortgage (crédito habitação): banks normally require life cover",
-     "Dependants: protect family income"
+     "Mortgage: banks normally require life cover",
+     "Children: protects the family income"
     ],
     "products": {
      "has_catalog": true,
@@ -1001,7 +1044,7 @@
    },
    {
     "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
+    "label": "Home Insurance",
     "ml_prob": 0.327,
     "rule_boost": 0.5,
     "score": 0.663,
@@ -1009,7 +1052,7 @@
     "expected_premium": 251.0,
     "drivers": [],
     "rules": [
-     "Has a mortgage: banks normally require multirriscos habitação"
+     "Mortgage: banks normally require home cover"
     ],
     "products": {
      "has_catalog": true,
@@ -1099,7 +1142,21 @@
   ],
   "n_products": 1,
   "premium_total": 446.75,
-  "potential": 210.0
+  "potential": 210.0,
+  "ml": {
+   "Life": 0.164,
+   "Household": 0.327,
+   "Health": 0.445,
+   "Work": 0.188
+  },
+  "missing": [
+   {
+    "field": "self_employed",
+    "improves": [
+     "Work"
+    ]
+   }
+  ]
  },
  {
   "id": 6224,
@@ -1116,24 +1173,24 @@
   "products": [
    {
     "lob": "Motor",
-    "label": "Motor",
+    "label": "Motor Insurance",
     "premium": 361.4
    },
    {
     "lob": "Health",
-    "label": "Health (Saúde)",
+    "label": "Health Insurance",
     "premium": 189.48
    },
    {
     "lob": "Work",
-    "label": "Work Compensation (Acidentes de Trabalho)",
+    "label": "Work Accident Insurance",
     "premium": 32.56
    }
   ],
   "recommendations": [
    {
     "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
+    "label": "Home Insurance",
     "ml_prob": 0.513,
     "rule_boost": 0.4,
     "score": 0.708,
@@ -1141,7 +1198,7 @@
     "expected_premium": 251.0,
     "drivers": [],
     "rules": [
-     "Owns their home without home insurance on file"
+     "Home owner without home insurance on file"
     ],
     "products": {
      "has_catalog": true,
@@ -1230,7 +1287,7 @@
    },
    {
     "lob": "Life",
-    "label": "Life (Vida)",
+    "label": "Life Insurance",
     "ml_prob": 0.322,
     "rule_boost": 0.3,
     "score": 0.526,
@@ -1238,7 +1295,7 @@
     "expected_premium": 62.0,
     "drivers": [],
     "rules": [
-     "Dependants: protect family income"
+     "Children: protects the family income"
     ],
     "products": {
      "has_catalog": true,
@@ -1341,7 +1398,12 @@
   ],
   "n_products": 3,
   "premium_total": 583.44,
-  "potential": 210.0
+  "potential": 210.0,
+  "ml": {
+   "Household": 0.513,
+   "Life": 0.322
+  },
+  "missing": []
  },
  {
   "id": 219,
@@ -1353,19 +1415,19 @@
   "area": 4,
   "children": 1,
   "has_mortgage": true,
-  "self_employed": false,
+  "self_employed": null,
   "owns_home": false,
   "products": [
    {
     "lob": "Motor",
-    "label": "Motor",
+    "label": "Motor Insurance",
     "premium": 485.87
    }
   ],
   "recommendations": [
    {
     "lob": "Life",
-    "label": "Life (Vida)",
+    "label": "Life Insurance",
     "ml_prob": 0.155,
     "rule_boost": 0.65,
     "score": 0.704,
@@ -1373,8 +1435,8 @@
     "expected_premium": 62.0,
     "drivers": [],
     "rules": [
-     "Has a mortgage (crédito habitação): banks normally require life cover",
-     "Dependants: protect family income"
+     "Mortgage: banks normally require life cover",
+     "Children: protects the family income"
     ],
     "products": {
      "has_catalog": true,
@@ -1476,7 +1538,7 @@
    },
    {
     "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
+    "label": "Home Insurance",
     "ml_prob": 0.303,
     "rule_boost": 0.5,
     "score": 0.651,
@@ -1484,7 +1546,7 @@
     "expected_premium": 251.0,
     "drivers": [],
     "rules": [
-     "Has a mortgage: banks normally require multirriscos habitação"
+     "Mortgage: banks normally require home cover"
     ],
     "products": {
      "has_catalog": true,
@@ -1574,7 +1636,21 @@
   ],
   "n_products": 1,
   "premium_total": 485.87,
-  "potential": 207.0
+  "potential": 207.0,
+  "ml": {
+   "Life": 0.155,
+   "Household": 0.303,
+   "Health": 0.384,
+   "Work": 0.152
+  },
+  "missing": [
+   {
+    "field": "self_employed",
+    "improves": [
+     "Work"
+    ]
+   }
+  ]
  },
  {
   "id": 4727,
@@ -1591,14 +1667,14 @@
   "products": [
    {
     "lob": "Motor",
-    "label": "Motor",
+    "label": "Motor Insurance",
     "premium": 505.65
    }
   ],
   "recommendations": [
    {
     "lob": "Work",
-    "label": "Work Compensation (Acidentes de Trabalho)",
+    "label": "Work Accident Insurance",
     "ml_prob": 0.16,
     "rule_boost": 0.6,
     "score": 0.664,
@@ -1606,7 +1682,7 @@
     "expected_premium": 60.0,
     "drivers": [],
     "rules": [
-     "Self-employed: acidentes de trabalho cover is mandatory for trabalhadores independentes"
+     "Self-employed: this cover is mandatory"
     ],
     "products": {
      "has_catalog": true,
@@ -1669,7 +1745,7 @@
    },
    {
     "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
+    "label": "Home Insurance",
     "ml_prob": 0.311,
     "rule_boost": 0.4,
     "score": 0.586,
@@ -1677,7 +1753,7 @@
     "expected_premium": 251.0,
     "drivers": [],
     "rules": [
-     "Owns their home without home insurance on file"
+     "Home owner without home insurance on file"
     ],
     "products": {
      "has_catalog": true,
@@ -1767,7 +1843,14 @@
   ],
   "n_products": 1,
   "premium_total": 505.65,
-  "potential": 187.0
+  "potential": 187.0,
+  "ml": {
+   "Work": 0.16,
+   "Household": 0.311,
+   "Life": 0.155,
+   "Health": 0.391
+  },
+  "missing": []
  },
  {
   "id": 762,
@@ -1784,29 +1867,29 @@
   "products": [
    {
     "lob": "Motor",
-    "label": "Motor",
+    "label": "Motor Insurance",
     "premium": 190.59
    },
    {
     "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
+    "label": "Home Insurance",
     "premium": 666.8
    },
    {
     "lob": "Life",
-    "label": "Life (Vida)",
+    "label": "Life Insurance",
     "premium": 157.14
    },
    {
     "lob": "Work",
-    "label": "Work Compensation (Acidentes de Trabalho)",
+    "label": "Work Accident Insurance",
     "premium": 55.12
    }
   ],
   "recommendations": [
    {
     "lob": "Health",
-    "label": "Health (Saúde)",
+    "label": "Health Insurance",
     "ml_prob": 0.949,
     "rule_boost": 0.0,
     "score": 0.949,
@@ -1820,17 +1903,17 @@
      },
      {
       "feature": "own_Work",
-      "label": "Already has Work Compensation (Acidentes de Trabalho)",
+      "label": "Already has Work Accident Insurance",
       "contribution": 0.34
      },
      {
       "feature": "own_Life",
-      "label": "Already has Life (Vida)",
+      "label": "Already has Life Insurance",
       "contribution": 0.337
      },
      {
       "feature": "own_Household",
-      "label": "Already has Household (Multirriscos Habitação)",
+      "label": "Already has Home Insurance",
       "contribution": 0.271
      }
     ],
@@ -2045,7 +2128,11 @@
   ],
   "n_products": 4,
   "premium_total": 1069.65,
-  "potential": 184.0
+  "potential": 184.0,
+  "ml": {
+   "Health": 0.949
+  },
+  "missing": []
  },
  {
   "id": 9819,
@@ -2062,29 +2149,29 @@
   "products": [
    {
     "lob": "Motor",
-    "label": "Motor",
+    "label": "Motor Insurance",
     "premium": 349.51
    },
    {
     "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
+    "label": "Home Insurance",
     "premium": 241.7
    },
    {
     "lob": "Life",
-    "label": "Life (Vida)",
+    "label": "Life Insurance",
     "premium": 55.01
    },
    {
     "lob": "Work",
-    "label": "Work Compensation (Acidentes de Trabalho)",
+    "label": "Work Accident Insurance",
     "premium": 41.23
    }
   ],
   "recommendations": [
    {
     "lob": "Health",
-    "label": "Health (Saúde)",
+    "label": "Health Insurance",
     "ml_prob": 0.928,
     "rule_boost": 0.0,
     "score": 0.928,
@@ -2093,12 +2180,12 @@
     "drivers": [
      {
       "feature": "own_Work",
-      "label": "Already has Work Compensation (Acidentes de Trabalho)",
+      "label": "Already has Work Accident Insurance",
       "contribution": 0.34
      },
      {
       "feature": "own_Life",
-      "label": "Already has Life (Vida)",
+      "label": "Already has Life Insurance",
       "contribution": 0.337
      },
      {
@@ -2327,7 +2414,11 @@
   ],
   "n_products": 4,
   "premium_total": 687.45,
-  "potential": 180.0
+  "potential": 180.0,
+  "ml": {
+   "Health": 0.928
+  },
+  "missing": []
  },
  {
   "id": 1571,
@@ -2340,28 +2431,28 @@
   "children": 0,
   "has_mortgage": false,
   "self_employed": false,
-  "owns_home": false,
+  "owns_home": null,
   "products": [
    {
     "lob": "Motor",
-    "label": "Motor",
+    "label": "Motor Insurance",
     "premium": 357.29
    },
    {
     "lob": "Health",
-    "label": "Health (Saúde)",
+    "label": "Health Insurance",
     "premium": 135.58
    },
    {
     "lob": "Life",
-    "label": "Life (Vida)",
+    "label": "Life Insurance",
     "premium": 63.9
    }
   ],
   "recommendations": [
    {
     "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
+    "label": "Home Insurance",
     "ml_prob": 0.713,
     "rule_boost": 0.0,
     "score": 0.713,
@@ -2370,7 +2461,7 @@
     "drivers": [
      {
       "feature": "own_Life",
-      "label": "Already has Life (Vida)",
+      "label": "Already has Life Insurance",
       "contribution": 0.437
      },
      {
@@ -2380,7 +2471,7 @@
      },
      {
       "feature": "own_Health",
-      "label": "Already has Health (Saúde)",
+      "label": "Already has Health Insurance",
       "contribution": 0.179
      },
      {
@@ -2478,7 +2569,19 @@
   ],
   "n_products": 3,
   "premium_total": 556.77,
-  "potential": 179.0
+  "potential": 179.0,
+  "ml": {
+   "Household": 0.713,
+   "Work": 0.48
+  },
+  "missing": [
+   {
+    "field": "owns_home",
+    "improves": [
+     "Household"
+    ]
+   }
+  ]
  },
  {
   "id": 40,
@@ -2495,19 +2598,19 @@
   "products": [
    {
     "lob": "Motor",
-    "label": "Motor",
+    "label": "Motor Insurance",
     "premium": 334.84
    },
    {
     "lob": "Health",
-    "label": "Health (Saúde)",
+    "label": "Health Insurance",
     "premium": 207.04
    }
   ],
   "recommendations": [
    {
     "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
+    "label": "Home Insurance",
     "ml_prob": 0.506,
     "rule_boost": 0.4,
     "score": 0.704,
@@ -2515,7 +2618,7 @@
     "expected_premium": 251.0,
     "drivers": [],
     "rules": [
-     "Owns their home without home insurance on file"
+     "Home owner without home insurance on file"
     ],
     "products": {
      "has_catalog": true,
@@ -2605,7 +2708,13 @@
   ],
   "n_products": 2,
   "premium_total": 541.88,
-  "potential": 177.0
+  "potential": 177.0,
+  "ml": {
+   "Household": 0.506,
+   "Work": 0.302,
+   "Life": 0.276
+  },
+  "missing": []
  },
  {
   "id": 2983,
@@ -2622,19 +2731,19 @@
   "products": [
    {
     "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
+    "label": "Home Insurance",
     "premium": 936.3
    },
    {
     "lob": "Life",
-    "label": "Life (Vida)",
+    "label": "Life Insurance",
     "premium": 195.48
    }
   ],
   "recommendations": [
    {
     "lob": "Health",
-    "label": "Health (Saúde)",
+    "label": "Health Insurance",
     "ml_prob": 0.881,
     "rule_boost": 0.0,
     "score": 0.881,
@@ -2653,12 +2762,12 @@
      },
      {
       "feature": "own_Life",
-      "label": "Already has Life (Vida)",
+      "label": "Already has Life Insurance",
       "contribution": 0.337
      },
      {
       "feature": "own_Household",
-      "label": "Already has Household (Multirriscos Habitação)",
+      "label": "Already has Home Insurance",
       "contribution": 0.271
      }
     ],
@@ -2872,7 +2981,13 @@
   ],
   "n_products": 2,
   "premium_total": 1131.78,
-  "potential": 171.0
+  "potential": 171.0,
+  "ml": {
+   "Health": 0.881,
+   "Work": 0.869,
+   "Motor": 0.559
+  },
+  "missing": []
  },
  {
   "id": 5861,
@@ -2889,14 +3004,14 @@
   "products": [
    {
     "lob": "Motor",
-    "label": "Motor",
+    "label": "Motor Insurance",
     "premium": 501.65
    }
   ],
   "recommendations": [
    {
     "lob": "Work",
-    "label": "Work Compensation (Acidentes de Trabalho)",
+    "label": "Work Accident Insurance",
     "ml_prob": 0.07,
     "rule_boost": 0.6,
     "score": 0.628,
@@ -2904,7 +3019,7 @@
     "expected_premium": 60.0,
     "drivers": [],
     "rules": [
-     "Self-employed: acidentes de trabalho cover is mandatory for trabalhadores independentes"
+     "Self-employed: this cover is mandatory"
     ],
     "products": {
      "has_catalog": true,
@@ -2967,7 +3082,7 @@
    },
    {
     "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
+    "label": "Home Insurance",
     "ml_prob": 0.181,
     "rule_boost": 0.4,
     "score": 0.509,
@@ -2975,7 +3090,7 @@
     "expected_premium": 251.0,
     "drivers": [],
     "rules": [
-     "Owns their home without home insurance on file"
+     "Home owner without home insurance on file"
     ],
     "products": {
      "has_catalog": true,
@@ -3065,7 +3180,14 @@
   ],
   "n_products": 1,
   "premium_total": 501.65,
-  "potential": 165.0
+  "potential": 165.0,
+  "ml": {
+   "Work": 0.07,
+   "Health": 0.548,
+   "Household": 0.181,
+   "Life": 0.074
+  },
+  "missing": []
  },
  {
   "id": 585,
@@ -3082,19 +3204,19 @@
   "products": [
    {
     "lob": "Motor",
-    "label": "Motor",
+    "label": "Motor Insurance",
     "premium": 427.08
    },
    {
     "lob": "Work",
-    "label": "Work Compensation (Acidentes de Trabalho)",
+    "label": "Work Accident Insurance",
     "premium": 32.56
    }
   ],
   "recommendations": [
    {
     "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
+    "label": "Home Insurance",
     "ml_prob": 0.369,
     "rule_boost": 0.4,
     "score": 0.621,
@@ -3102,7 +3224,7 @@
     "expected_premium": 251.0,
     "drivers": [],
     "rules": [
-     "Owns their home without home insurance on file"
+     "Home owner without home insurance on file"
     ],
     "products": {
      "has_catalog": true,
@@ -3192,7 +3314,13 @@
   ],
   "n_products": 2,
   "premium_total": 459.64,
-  "potential": 156.0
+  "potential": 156.0,
+  "ml": {
+   "Household": 0.369,
+   "Health": 0.511,
+   "Life": 0.202
+  },
+  "missing": []
  },
  {
   "id": 4389,
@@ -3203,25 +3331,25 @@
   "salary": 2118.0,
   "area": 4,
   "children": 1,
-  "has_mortgage": false,
-  "self_employed": false,
+  "has_mortgage": null,
+  "self_employed": null,
   "owns_home": true,
   "products": [
    {
     "lob": "Motor",
-    "label": "Motor",
+    "label": "Motor Insurance",
     "premium": 415.19
    },
    {
     "lob": "Health",
-    "label": "Health (Saúde)",
+    "label": "Health Insurance",
     "premium": 122.69
    }
   ],
   "recommendations": [
    {
     "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
+    "label": "Home Insurance",
     "ml_prob": 0.356,
     "rule_boost": 0.4,
     "score": 0.614,
@@ -3229,7 +3357,7 @@
     "expected_premium": 251.0,
     "drivers": [],
     "rules": [
-     "Owns their home without home insurance on file"
+     "Home owner without home insurance on file"
     ],
     "products": {
      "has_catalog": true,
@@ -3319,7 +3447,27 @@
   ],
   "n_products": 2,
   "premium_total": 537.88,
-  "potential": 154.0
+  "potential": 154.0,
+  "ml": {
+   "Household": 0.356,
+   "Life": 0.186,
+   "Work": 0.17
+  },
+  "missing": [
+   {
+    "field": "has_mortgage",
+    "improves": [
+     "Household",
+     "Life"
+    ]
+   },
+   {
+    "field": "self_employed",
+    "improves": [
+     "Work"
+    ]
+   }
+  ]
  },
  {
   "id": 9451,
@@ -3336,14 +3484,14 @@
   "products": [
    {
     "lob": "Motor",
-    "label": "Motor",
+    "label": "Motor Insurance",
     "premium": 499.54
    }
   ],
   "recommendations": [
    {
     "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
+    "label": "Home Insurance",
     "ml_prob": 0.29,
     "rule_boost": 0.4,
     "score": 0.574,
@@ -3351,7 +3499,7 @@
     "expected_premium": 251.0,
     "drivers": [],
     "rules": [
-     "Owns their home without home insurance on file"
+     "Home owner without home insurance on file"
     ],
     "products": {
      "has_catalog": true,
@@ -3441,7 +3589,14 @@
   ],
   "n_products": 1,
   "premium_total": 499.54,
-  "potential": 144.0
+  "potential": 144.0,
+  "ml": {
+   "Household": 0.29,
+   "Health": 0.413,
+   "Life": 0.146,
+   "Work": 0.17
+  },
+  "missing": []
  },
  {
   "id": 6937,
@@ -3458,14 +3613,14 @@
   "products": [
    {
     "lob": "Motor",
-    "label": "Motor",
+    "label": "Motor Insurance",
     "premium": 518.43
    }
   ],
   "recommendations": [
    {
     "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
+    "label": "Home Insurance",
     "ml_prob": 0.207,
     "rule_boost": 0.4,
     "score": 0.524,
@@ -3473,7 +3628,7 @@
     "expected_premium": 251.0,
     "drivers": [],
     "rules": [
-     "Owns their home without home insurance on file"
+     "Home owner without home insurance on file"
     ],
     "products": {
      "has_catalog": true,
@@ -3563,7 +3718,14 @@
   ],
   "n_products": 1,
   "premium_total": 518.43,
-  "potential": 132.0
+  "potential": 132.0,
+  "ml": {
+   "Household": 0.207,
+   "Health": 0.41,
+   "Life": 0.093,
+   "Work": 0.1
+  },
+  "missing": []
  },
  {
   "id": 5798,
@@ -3580,24 +3742,24 @@
   "products": [
    {
     "lob": "Motor",
-    "label": "Motor",
+    "label": "Motor Insurance",
     "premium": 336.84
    },
    {
     "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
+    "label": "Home Insurance",
     "premium": 368.4
    },
    {
     "lob": "Work",
-    "label": "Work Compensation (Acidentes de Trabalho)",
+    "label": "Work Accident Insurance",
     "premium": 67.57
    }
   ],
   "recommendations": [
    {
     "lob": "Life",
-    "label": "Life (Vida)",
+    "label": "Life Insurance",
     "ml_prob": 0.706,
     "rule_boost": 0.65,
     "score": 0.897,
@@ -3611,12 +3773,12 @@
      },
      {
       "feature": "own_Work",
-      "label": "Already has Work Compensation (Acidentes de Trabalho)",
+      "label": "Already has Work Accident Insurance",
       "contribution": 0.437
      },
      {
       "feature": "own_Household",
-      "label": "Already has Household (Multirriscos Habitação)",
+      "label": "Already has Home Insurance",
       "contribution": 0.344
      },
      {
@@ -3626,8 +3788,8 @@
      }
     ],
     "rules": [
-     "Has a mortgage (crédito habitação): banks normally require life cover",
-     "Dependants: protect family income"
+     "Mortgage: banks normally require life cover",
+     "Children: protects the family income"
     ],
     "products": {
      "has_catalog": true,
@@ -3730,7 +3892,12 @@
   ],
   "n_products": 3,
   "premium_total": 772.81,
-  "potential": 56.0
+  "potential": 56.0,
+  "ml": {
+   "Life": 0.706,
+   "Health": 0.754
+  },
+  "missing": []
  },
  {
   "id": 1655,
@@ -3743,33 +3910,33 @@
   "children": 1,
   "has_mortgage": true,
   "self_employed": false,
-  "owns_home": false,
+  "owns_home": null,
   "products": [
    {
     "lob": "Motor",
-    "label": "Motor",
+    "label": "Motor Insurance",
     "premium": 365.29
    },
    {
     "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
+    "label": "Home Insurance",
     "premium": 143.35
    },
    {
     "lob": "Health",
-    "label": "Health (Saúde)",
+    "label": "Health Insurance",
     "premium": 179.7
    },
    {
     "lob": "Work",
-    "label": "Work Compensation (Acidentes de Trabalho)",
+    "label": "Work Accident Insurance",
     "premium": 32.56
    }
   ],
   "recommendations": [
    {
     "lob": "Life",
-    "label": "Life (Vida)",
+    "label": "Life Insurance",
     "ml_prob": 0.721,
     "rule_boost": 0.65,
     "score": 0.902,
@@ -3778,12 +3945,12 @@
     "drivers": [
      {
       "feature": "own_Work",
-      "label": "Already has Work Compensation (Acidentes de Trabalho)",
+      "label": "Already has Work Accident Insurance",
       "contribution": 0.437
      },
      {
       "feature": "own_Household",
-      "label": "Already has Household (Multirriscos Habitação)",
+      "label": "Already has Home Insurance",
       "contribution": 0.344
      },
      {
@@ -3793,13 +3960,13 @@
      },
      {
       "feature": "own_Health",
-      "label": "Already has Health (Saúde)",
+      "label": "Already has Health Insurance",
       "contribution": 0.191
      }
     ],
     "rules": [
-     "Has a mortgage (crédito habitação): banks normally require life cover",
-     "Dependants: protect family income"
+     "Mortgage: banks normally require life cover",
+     "Children: protects the family income"
     ],
     "products": {
      "has_catalog": true,
@@ -3902,7 +4069,16 @@
   ],
   "n_products": 4,
   "premium_total": 720.9,
-  "potential": 56.0
+  "potential": 56.0,
+  "ml": {
+   "Life": 0.721
+  },
+  "missing": [
+   {
+    "field": "owns_home",
+    "improves": []
+   }
+  ]
  },
  {
   "id": 3574,
@@ -3919,29 +4095,29 @@
   "products": [
    {
     "lob": "Motor",
-    "label": "Motor",
+    "label": "Motor Insurance",
     "premium": 238.49
    },
    {
     "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
+    "label": "Home Insurance",
     "premium": 283.4
    },
    {
     "lob": "Health",
-    "label": "Health (Saúde)",
+    "label": "Health Insurance",
     "premium": 185.59
    },
    {
     "lob": "Life",
-    "label": "Life (Vida)",
+    "label": "Life Insurance",
     "premium": 80.57
    }
   ],
   "recommendations": [
    {
     "lob": "Work",
-    "label": "Work Compensation (Acidentes de Trabalho)",
+    "label": "Work Accident Insurance",
     "ml_prob": 0.682,
     "rule_boost": 0.6,
     "score": 0.873,
@@ -3950,12 +4126,12 @@
     "drivers": [
      {
       "feature": "own_Life",
-      "label": "Already has Life (Vida)",
+      "label": "Already has Life Insurance",
       "contribution": 0.433
      },
      {
       "feature": "own_Household",
-      "label": "Already has Household (Multirriscos Habitação)",
+      "label": "Already has Home Insurance",
       "contribution": 0.302
      },
      {
@@ -3965,12 +4141,12 @@
      },
      {
       "feature": "own_Health",
-      "label": "Already has Health (Saúde)",
+      "label": "Already has Health Insurance",
       "contribution": 0.19
      }
     ],
     "rules": [
-     "Self-employed: acidentes de trabalho cover is mandatory for trabalhadores independentes"
+     "Self-employed: this cover is mandatory"
     ],
     "products": {
      "has_catalog": true,
@@ -4034,7 +4210,11 @@
   ],
   "n_products": 4,
   "premium_total": 788.05,
-  "potential": 52.0
+  "potential": 52.0,
+  "ml": {
+   "Work": 0.682
+  },
+  "missing": []
  },
  {
   "id": 4506,
@@ -4046,29 +4226,29 @@
   "area": 1,
   "children": 1,
   "has_mortgage": true,
-  "self_employed": false,
+  "self_employed": null,
   "owns_home": true,
   "products": [
    {
     "lob": "Motor",
-    "label": "Motor",
+    "label": "Motor Insurance",
     "premium": 306.28
    },
    {
     "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
+    "label": "Home Insurance",
     "premium": 151.7
    },
    {
     "lob": "Health",
-    "label": "Health (Saúde)",
+    "label": "Health Insurance",
     "premium": 199.37
    }
   ],
   "recommendations": [
    {
     "lob": "Life",
-    "label": "Life (Vida)",
+    "label": "Life Insurance",
     "ml_prob": 0.482,
     "rule_boost": 0.65,
     "score": 0.819,
@@ -4077,7 +4257,7 @@
     "drivers": [
      {
       "feature": "own_Household",
-      "label": "Already has Household (Multirriscos Habitação)",
+      "label": "Already has Home Insurance",
       "contribution": 0.344
      },
      {
@@ -4087,7 +4267,7 @@
      },
      {
       "feature": "own_Health",
-      "label": "Already has Health (Saúde)",
+      "label": "Already has Health Insurance",
       "contribution": 0.191
      },
      {
@@ -4097,8 +4277,8 @@
      }
     ],
     "rules": [
-     "Has a mortgage (crédito habitação): banks normally require life cover",
-     "Dependants: protect family income"
+     "Mortgage: banks normally require life cover",
+     "Children: protects the family income"
     ],
     "products": {
      "has_catalog": true,
@@ -4201,7 +4381,19 @@
   ],
   "n_products": 3,
   "premium_total": 657.35,
-  "potential": 51.0
+  "potential": 51.0,
+  "ml": {
+   "Life": 0.482,
+   "Work": 0.486
+  },
+  "missing": [
+   {
+    "field": "self_employed",
+    "improves": [
+     "Work"
+    ]
+   }
+  ]
  },
  {
   "id": 1033,
@@ -4212,35 +4404,35 @@
   "salary": 2759.0,
   "area": 4,
   "children": 1,
-  "has_mortgage": false,
-  "self_employed": false,
+  "has_mortgage": null,
+  "self_employed": null,
   "owns_home": true,
   "products": [
    {
     "lob": "Motor",
-    "label": "Motor",
+    "label": "Motor Insurance",
     "premium": 298.39
    },
    {
     "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
+    "label": "Home Insurance",
     "premium": 368.95
    },
    {
     "lob": "Health",
-    "label": "Health (Saúde)",
+    "label": "Health Insurance",
     "premium": 149.25
    },
    {
     "lob": "Work",
-    "label": "Work Compensation (Acidentes de Trabalho)",
+    "label": "Work Accident Insurance",
     "premium": 60.01
    }
   ],
   "recommendations": [
    {
     "lob": "Life",
-    "label": "Life (Vida)",
+    "label": "Life Insurance",
     "ml_prob": 0.664,
     "rule_boost": 0.3,
     "score": 0.765,
@@ -4249,12 +4441,12 @@
     "drivers": [
      {
       "feature": "own_Work",
-      "label": "Already has Work Compensation (Acidentes de Trabalho)",
+      "label": "Already has Work Accident Insurance",
       "contribution": 0.437
      },
      {
       "feature": "own_Household",
-      "label": "Already has Household (Multirriscos Habitação)",
+      "label": "Already has Home Insurance",
       "contribution": 0.344
      },
      {
@@ -4264,12 +4456,12 @@
      },
      {
       "feature": "own_Health",
-      "label": "Already has Health (Saúde)",
+      "label": "Already has Health Insurance",
       "contribution": 0.191
      }
     ],
     "rules": [
-     "Dependants: protect family income"
+     "Children: protects the family income"
     ],
     "products": {
      "has_catalog": true,
@@ -4372,7 +4564,22 @@
   ],
   "n_products": 4,
   "premium_total": 876.6,
-  "potential": 47.0
+  "potential": 47.0,
+  "ml": {
+   "Life": 0.664
+  },
+  "missing": [
+   {
+    "field": "has_mortgage",
+    "improves": [
+     "Life"
+    ]
+   },
+   {
+    "field": "self_employed",
+    "improves": []
+   }
+  ]
  },
  {
   "id": 313,
@@ -4383,35 +4590,35 @@
   "salary": 2896.0,
   "area": 4,
   "children": 1,
-  "has_mortgage": false,
-  "self_employed": false,
+  "has_mortgage": null,
+  "self_employed": null,
   "owns_home": false,
   "products": [
    {
     "lob": "Motor",
-    "label": "Motor",
+    "label": "Motor Insurance",
     "premium": 388.74
    },
    {
     "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
+    "label": "Home Insurance",
     "premium": 132.25
    },
    {
     "lob": "Health",
-    "label": "Health (Saúde)",
+    "label": "Health Insurance",
     "premium": 129.69
    },
    {
     "lob": "Work",
-    "label": "Work Compensation (Acidentes de Trabalho)",
+    "label": "Work Accident Insurance",
     "premium": 32.56
    }
   ],
   "recommendations": [
    {
     "lob": "Life",
-    "label": "Life (Vida)",
+    "label": "Life Insurance",
     "ml_prob": 0.528,
     "rule_boost": 0.3,
     "score": 0.67,
@@ -4420,17 +4627,17 @@
     "drivers": [
      {
       "feature": "own_Work",
-      "label": "Already has Work Compensation (Acidentes de Trabalho)",
+      "label": "Already has Work Accident Insurance",
       "contribution": 0.437
      },
      {
       "feature": "own_Household",
-      "label": "Already has Household (Multirriscos Habitação)",
+      "label": "Already has Home Insurance",
       "contribution": 0.344
      },
      {
       "feature": "own_Health",
-      "label": "Already has Health (Saúde)",
+      "label": "Already has Health Insurance",
       "contribution": 0.191
      },
      {
@@ -4440,7 +4647,7 @@
      }
     ],
     "rules": [
-     "Dependants: protect family income"
+     "Children: protects the family income"
     ],
     "products": {
      "has_catalog": true,
@@ -4543,7 +4750,22 @@
   ],
   "n_products": 4,
   "premium_total": 683.24,
-  "potential": 42.0
+  "potential": 42.0,
+  "ml": {
+   "Life": 0.528
+  },
+  "missing": [
+   {
+    "field": "has_mortgage",
+    "improves": [
+     "Life"
+    ]
+   },
+   {
+    "field": "self_employed",
+    "improves": []
+   }
+  ]
  },
  {
   "id": 2516,
@@ -4554,25 +4776,25 @@
   "salary": 1393.0,
   "area": 3,
   "children": 1,
-  "has_mortgage": false,
+  "has_mortgage": null,
   "self_employed": true,
   "owns_home": false,
   "products": [
    {
     "lob": "Motor",
-    "label": "Motor",
+    "label": "Motor Insurance",
     "premium": 429.08
    },
    {
     "lob": "Health",
-    "label": "Health (Saúde)",
+    "label": "Health Insurance",
     "premium": 122.69
    }
   ],
   "recommendations": [
    {
     "lob": "Work",
-    "label": "Work Compensation (Acidentes de Trabalho)",
+    "label": "Work Accident Insurance",
     "ml_prob": 0.129,
     "rule_boost": 0.6,
     "score": 0.652,
@@ -4580,7 +4802,7 @@
     "expected_premium": 60.0,
     "drivers": [],
     "rules": [
-     "Self-employed: acidentes de trabalho cover is mandatory for trabalhadores independentes"
+     "Self-employed: this cover is mandatory"
     ],
     "products": {
      "has_catalog": true,
@@ -4644,7 +4866,21 @@
   ],
   "n_products": 2,
   "premium_total": 551.77,
-  "potential": 39.0
+  "potential": 39.0,
+  "ml": {
+   "Work": 0.129,
+   "Life": 0.135,
+   "Household": 0.316
+  },
+  "missing": [
+   {
+    "field": "has_mortgage",
+    "improves": [
+     "Life",
+     "Household"
+    ]
+   }
+  ]
  },
  {
   "id": 4636,
@@ -4655,30 +4891,30 @@
   "salary": 2008.0,
   "area": 4,
   "children": 1,
-  "has_mortgage": false,
-  "self_employed": false,
+  "has_mortgage": null,
+  "self_employed": null,
   "owns_home": false,
   "products": [
    {
     "lob": "Motor",
-    "label": "Motor",
+    "label": "Motor Insurance",
     "premium": 419.3
    },
    {
     "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
+    "label": "Home Insurance",
     "premium": 212.25
    },
    {
     "lob": "Health",
-    "label": "Health (Saúde)",
+    "label": "Health Insurance",
     "premium": 126.69
    }
   ],
   "recommendations": [
    {
     "lob": "Life",
-    "label": "Life (Vida)",
+    "label": "Life Insurance",
     "ml_prob": 0.365,
     "rule_boost": 0.3,
     "score": 0.555,
@@ -4686,7 +4922,7 @@
     "expected_premium": 62.0,
     "drivers": [],
     "rules": [
-     "Dependants: protect family income"
+     "Children: protects the family income"
     ],
     "products": {
      "has_catalog": true,
@@ -4789,7 +5025,25 @@
   ],
   "n_products": 3,
   "premium_total": 758.24,
-  "potential": 34.0
+  "potential": 34.0,
+  "ml": {
+   "Life": 0.365,
+   "Work": 0.361
+  },
+  "missing": [
+   {
+    "field": "has_mortgage",
+    "improves": [
+     "Life"
+    ]
+   },
+   {
+    "field": "self_employed",
+    "improves": [
+     "Work"
+    ]
+   }
+  ]
  },
  {
   "id": 3881,
@@ -4806,24 +5060,24 @@
   "products": [
    {
     "lob": "Motor",
-    "label": "Motor",
+    "label": "Motor Insurance",
     "premium": 207.93
    },
    {
     "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
+    "label": "Home Insurance",
     "premium": 335.05
    },
    {
     "lob": "Health",
-    "label": "Health (Saúde)",
+    "label": "Health Insurance",
     "premium": 301.28
    }
   ],
   "recommendations": [
    {
     "lob": "Life",
-    "label": "Life (Vida)",
+    "label": "Life Insurance",
     "ml_prob": 0.357,
     "rule_boost": 0.3,
     "score": 0.55,
@@ -4831,7 +5085,7 @@
     "expected_premium": 62.0,
     "drivers": [],
     "rules": [
-     "Dependants: protect family income"
+     "Children: protects the family income"
     ],
     "products": {
      "has_catalog": true,
@@ -4934,7 +5188,12 @@
   ],
   "n_products": 3,
   "premium_total": 844.26,
-  "potential": 34.0
+  "potential": 34.0,
+  "ml": {
+   "Life": 0.357,
+   "Work": 0.336
+  },
+  "missing": []
  },
  {
   "id": 3524,
@@ -4947,23 +5206,23 @@
   "children": 1,
   "has_mortgage": false,
   "self_employed": false,
-  "owns_home": false,
+  "owns_home": null,
   "products": [
    {
     "lob": "Motor",
-    "label": "Motor",
+    "label": "Motor Insurance",
     "premium": 482.98
    },
    {
     "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
+    "label": "Home Insurance",
     "premium": 123.9
    }
   ],
   "recommendations": [
    {
     "lob": "Life",
-    "label": "Life (Vida)",
+    "label": "Life Insurance",
     "ml_prob": 0.299,
     "rule_boost": 0.3,
     "score": 0.51,
@@ -4971,7 +5230,7 @@
     "expected_premium": 62.0,
     "drivers": [],
     "rules": [
-     "Dependants: protect family income"
+     "Children: protects the family income"
     ],
     "products": {
      "has_catalog": true,
@@ -5074,7 +5333,18 @@
   ],
   "n_products": 2,
   "premium_total": 606.88,
-  "potential": 32.0
+  "potential": 32.0,
+  "ml": {
+   "Health": 0.551,
+   "Life": 0.299,
+   "Work": 0.288
+  },
+  "missing": [
+   {
+    "field": "owns_home",
+    "improves": []
+   }
+  ]
  },
  {
   "id": 4182,
@@ -5091,19 +5361,19 @@
   "products": [
    {
     "lob": "Motor",
-    "label": "Motor",
+    "label": "Motor Insurance",
     "premium": 498.87
    },
    {
     "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
+    "label": "Home Insurance",
     "premium": 147.25
    }
   ],
   "recommendations": [
    {
     "lob": "Life",
-    "label": "Life (Vida)",
+    "label": "Life Insurance",
     "ml_prob": 0.286,
     "rule_boost": 0.3,
     "score": 0.5,
@@ -5111,7 +5381,7 @@
     "expected_premium": 62.0,
     "drivers": [],
     "rules": [
-     "Dependants: protect family income"
+     "Children: protects the family income"
     ],
     "products": {
      "has_catalog": true,
@@ -5214,7 +5484,13 @@
   ],
   "n_products": 2,
   "premium_total": 646.12,
-  "potential": 31.0
+  "potential": 31.0,
+  "ml": {
+   "Life": 0.286,
+   "Health": 0.497,
+   "Work": 0.301
+  },
+  "missing": []
  },
  {
   "id": 9599,
@@ -5226,34 +5502,45 @@
   "area": 4,
   "children": 0,
   "has_mortgage": true,
-  "self_employed": false,
+  "self_employed": null,
   "owns_home": true,
   "products": [
    {
     "lob": "Motor",
-    "label": "Motor",
+    "label": "Motor Insurance",
     "premium": 360.18
    },
    {
     "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
+    "label": "Home Insurance",
     "premium": 215.6
    },
    {
     "lob": "Health",
-    "label": "Health (Saúde)",
+    "label": "Health Insurance",
     "premium": 129.47
    },
    {
     "lob": "Life",
-    "label": "Life (Vida)",
+    "label": "Life Insurance",
     "premium": 30.45
    }
   ],
   "recommendations": [],
   "n_products": 4,
   "premium_total": 735.7,
-  "potential": 0
+  "potential": 0,
+  "ml": {
+   "Work": 0.518
+  },
+  "missing": [
+   {
+    "field": "self_employed",
+    "improves": [
+     "Work"
+    ]
+   }
+  ]
  },
  {
   "id": 4139,
@@ -5264,35 +5551,50 @@
   "salary": 2991.0,
   "area": 1,
   "children": 1,
-  "has_mortgage": false,
-  "self_employed": false,
+  "has_mortgage": null,
+  "self_employed": null,
   "owns_home": true,
   "products": [
    {
     "lob": "Motor",
-    "label": "Motor",
+    "label": "Motor Insurance",
     "premium": 324.84
    },
    {
     "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
+    "label": "Home Insurance",
     "premium": 256.15
    },
    {
     "lob": "Health",
-    "label": "Health (Saúde)",
+    "label": "Health Insurance",
     "premium": 181.7
    },
    {
     "lob": "Life",
-    "label": "Life (Vida)",
+    "label": "Life Insurance",
     "premium": 44.23
    }
   ],
   "recommendations": [],
   "n_products": 4,
   "premium_total": 806.92,
-  "potential": 0
+  "potential": 0,
+  "ml": {
+   "Work": 0.498
+  },
+  "missing": [
+   {
+    "field": "has_mortgage",
+    "improves": []
+   },
+   {
+    "field": "self_employed",
+    "improves": [
+     "Work"
+    ]
+   }
+  ]
  },
  {
   "id": 3294,
@@ -5309,29 +5611,33 @@
   "products": [
    {
     "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
+    "label": "Home Insurance",
     "premium": 358.95
    },
    {
     "lob": "Health",
-    "label": "Health (Saúde)",
+    "label": "Health Insurance",
     "premium": 178.59
    },
    {
     "lob": "Life",
-    "label": "Life (Vida)",
+    "label": "Life Insurance",
     "premium": 166.03
    },
    {
     "lob": "Work",
-    "label": "Work Compensation (Acidentes de Trabalho)",
+    "label": "Work Accident Insurance",
     "premium": 50.01
    }
   ],
   "recommendations": [],
   "n_products": 4,
   "premium_total": 753.58,
-  "potential": 0
+  "potential": 0,
+  "ml": {
+   "Motor": 0.25
+  },
+  "missing": []
  },
  {
   "id": 9051,
@@ -5344,18 +5650,32 @@
   "children": 1,
   "has_mortgage": false,
   "self_employed": false,
-  "owns_home": false,
+  "owns_home": null,
   "products": [
    {
     "lob": "Motor",
-    "label": "Motor",
+    "label": "Motor Insurance",
     "premium": 528.32
    }
   ],
   "recommendations": [],
   "n_products": 1,
   "premium_total": 528.32,
-  "potential": 0
+  "potential": 0,
+  "ml": {
+   "Health": 0.392,
+   "Life": 0.094,
+   "Household": 0.209,
+   "Work": 0.103
+  },
+  "missing": [
+   {
+    "field": "owns_home",
+    "improves": [
+     "Household"
+    ]
+   }
+  ]
  },
  {
   "id": 8857,
@@ -5372,24 +5692,29 @@
   "products": [
    {
     "lob": "Motor",
-    "label": "Motor",
+    "label": "Motor Insurance",
     "premium": 326.95
    },
    {
     "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
+    "label": "Home Insurance",
     "premium": 172.25
    },
    {
     "lob": "Health",
-    "label": "Health (Saúde)",
+    "label": "Health Insurance",
     "premium": 195.26
    }
   ],
   "recommendations": [],
   "n_products": 3,
   "premium_total": 694.46,
-  "potential": 0
+  "potential": 0,
+  "ml": {
+   "Life": 0.422,
+   "Work": 0.34
+  },
+  "missing": []
  },
  {
   "id": 8313,
@@ -5400,20 +5725,41 @@
   "salary": 2492.0,
   "area": 4,
   "children": 1,
-  "has_mortgage": false,
-  "self_employed": false,
+  "has_mortgage": null,
+  "self_employed": null,
   "owns_home": false,
   "products": [
    {
     "lob": "Motor",
-    "label": "Motor",
+    "label": "Motor Insurance",
     "premium": 532.88
    }
   ],
   "recommendations": [],
   "n_products": 1,
   "premium_total": 532.88,
-  "potential": 0
+  "potential": 0,
+  "ml": {
+   "Health": 0.427,
+   "Life": 0.102,
+   "Household": 0.221,
+   "Work": 0.094
+  },
+  "missing": [
+   {
+    "field": "has_mortgage",
+    "improves": [
+     "Life",
+     "Household"
+    ]
+   },
+   {
+    "field": "self_employed",
+    "improves": [
+     "Work"
+    ]
+   }
+  ]
  },
  {
   "id": 1013,
@@ -5430,29 +5776,33 @@
   "products": [
    {
     "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
+    "label": "Home Insurance",
     "premium": 392.85
    },
    {
     "lob": "Health",
-    "label": "Health (Saúde)",
+    "label": "Health Insurance",
     "premium": 234.49
    },
    {
     "lob": "Life",
-    "label": "Life (Vida)",
+    "label": "Life Insurance",
     "premium": 81.46
    },
    {
     "lob": "Work",
-    "label": "Work Compensation (Acidentes de Trabalho)",
+    "label": "Work Accident Insurance",
     "premium": 50.9
    }
   ],
   "recommendations": [],
   "n_products": 4,
   "premium_total": 759.7,
-  "potential": 0
+  "potential": 0,
+  "ml": {
+   "Motor": 0.548
+  },
+  "missing": []
  },
  {
   "id": 9147,
@@ -5469,14 +5819,21 @@
   "products": [
    {
     "lob": "Motor",
-    "label": "Motor",
+    "label": "Motor Insurance",
     "premium": 487.98
    }
   ],
   "recommendations": [],
   "n_products": 1,
   "premium_total": 487.98,
-  "potential": 0
+  "potential": 0,
+  "ml": {
+   "Health": 0.459,
+   "Life": 0.106,
+   "Household": 0.232,
+   "Work": 0.109
+  },
+  "missing": []
  },
  {
   "id": 1464,
@@ -5489,33 +5846,42 @@
   "children": 0,
   "has_mortgage": true,
   "self_employed": false,
-  "owns_home": false,
+  "owns_home": null,
   "products": [
    {
     "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
+    "label": "Home Insurance",
     "premium": 931.3
    },
    {
     "lob": "Health",
-    "label": "Health (Saúde)",
+    "label": "Health Insurance",
     "premium": 140.47
    },
    {
     "lob": "Life",
-    "label": "Life (Vida)",
+    "label": "Life Insurance",
     "premium": 30.34
    },
    {
     "lob": "Work",
-    "label": "Work Compensation (Acidentes de Trabalho)",
+    "label": "Work Accident Insurance",
     "premium": 156.92
    }
   ],
   "recommendations": [],
   "n_products": 4,
   "premium_total": 1259.03,
-  "potential": 0
+  "potential": 0,
+  "ml": {
+   "Motor": 0.609
+  },
+  "missing": [
+   {
+    "field": "owns_home",
+    "improves": []
+   }
+  ]
  },
  {
   "id": 3763,
@@ -5527,34 +5893,43 @@
   "area": 1,
   "children": 1,
   "has_mortgage": false,
-  "self_employed": false,
+  "self_employed": null,
   "owns_home": false,
   "products": [
    {
     "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
+    "label": "Home Insurance",
     "premium": 383.4
    },
    {
     "lob": "Health",
-    "label": "Health (Saúde)",
+    "label": "Health Insurance",
     "premium": 131.69
    },
    {
     "lob": "Life",
-    "label": "Life (Vida)",
+    "label": "Life Insurance",
     "premium": 238.6
    },
    {
     "lob": "Work",
-    "label": "Work Compensation (Acidentes de Trabalho)",
+    "label": "Work Accident Insurance",
     "premium": 37.45
    }
   ],
   "recommendations": [],
   "n_products": 4,
   "premium_total": 791.14,
-  "potential": 0
+  "potential": 0,
+  "ml": {
+   "Motor": 0.215
+  },
+  "missing": [
+   {
+    "field": "self_employed",
+    "improves": []
+   }
+  ]
  },
  {
   "id": 5393,
@@ -5565,20 +5940,41 @@
   "salary": 1563.0,
   "area": 3,
   "children": 1,
-  "has_mortgage": false,
-  "self_employed": false,
+  "has_mortgage": null,
+  "self_employed": null,
   "owns_home": false,
   "products": [
    {
     "lob": "Motor",
-    "label": "Motor",
+    "label": "Motor Insurance",
     "premium": 527.99
    }
   ],
   "recommendations": [],
   "n_products": 1,
   "premium_total": 527.99,
-  "potential": 0
+  "potential": 0,
+  "ml": {
+   "Health": 0.526,
+   "Life": 0.067,
+   "Household": 0.179,
+   "Work": 0.068
+  },
+  "missing": [
+   {
+    "field": "has_mortgage",
+    "improves": [
+     "Life",
+     "Household"
+    ]
+   },
+   {
+    "field": "self_employed",
+    "improves": [
+     "Work"
+    ]
+   }
+  ]
  },
  {
   "id": 4664,
@@ -5595,29 +5991,33 @@
   "products": [
    {
     "lob": "Motor",
-    "label": "Motor",
+    "label": "Motor Insurance",
     "premium": 303.39
    },
    {
     "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
+    "label": "Home Insurance",
     "premium": 172.25
    },
    {
     "lob": "Health",
-    "label": "Health (Saúde)",
+    "label": "Health Insurance",
     "premium": 183.48
    },
    {
     "lob": "Life",
-    "label": "Life (Vida)",
+    "label": "Life Insurance",
     "premium": 43.23
    }
   ],
   "recommendations": [],
   "n_products": 4,
   "premium_total": 702.35,
-  "potential": 0
+  "potential": 0,
+  "ml": {
+   "Work": 0.56
+  },
+  "missing": []
  },
  {
   "id": 4879,
@@ -5628,25 +6028,45 @@
   "salary": 2019.0,
   "area": 2,
   "children": 1,
-  "has_mortgage": false,
-  "self_employed": false,
+  "has_mortgage": null,
+  "self_employed": null,
   "owns_home": false,
   "products": [
    {
     "lob": "Motor",
-    "label": "Motor",
+    "label": "Motor Insurance",
     "premium": 405.52
    },
    {
     "lob": "Health",
-    "label": "Health (Saúde)",
+    "label": "Health Insurance",
     "premium": 131.47
    }
   ],
   "recommendations": [],
   "n_products": 2,
   "premium_total": 536.99,
-  "potential": 0
+  "potential": 0,
+  "ml": {
+   "Life": 0.182,
+   "Household": 0.346,
+   "Work": 0.162
+  },
+  "missing": [
+   {
+    "field": "has_mortgage",
+    "improves": [
+     "Life",
+     "Household"
+    ]
+   },
+   {
+    "field": "self_employed",
+    "improves": [
+     "Work"
+    ]
+   }
+  ]
  },
  {
   "id": 1772,
@@ -5663,14 +6083,21 @@
   "products": [
    {
     "lob": "Motor",
-    "label": "Motor",
+    "label": "Motor Insurance",
     "premium": 470.09
    }
   ],
   "recommendations": [],
   "n_products": 1,
   "premium_total": 470.09,
-  "potential": 0
+  "potential": 0,
+  "ml": {
+   "Health": 0.406,
+   "Life": 0.063,
+   "Household": 0.151,
+   "Work": 0.058
+  },
+  "missing": []
  },
  {
   "id": 5106,
@@ -5687,29 +6114,33 @@
   "products": [
    {
     "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
+    "label": "Home Insurance",
     "premium": 222.25
    },
    {
     "lob": "Health",
-    "label": "Health (Saúde)",
+    "label": "Health Insurance",
     "premium": 356.4
    },
    {
     "lob": "Life",
-    "label": "Life (Vida)",
+    "label": "Life Insurance",
     "premium": 40.34
    },
    {
     "lob": "Work",
-    "label": "Work Compensation (Acidentes de Trabalho)",
+    "label": "Work Accident Insurance",
     "premium": 43.34
    }
   ],
   "recommendations": [],
   "n_products": 4,
   "premium_total": 662.33,
-  "potential": 0
+  "potential": 0,
+  "ml": {
+   "Motor": 0.866
+  },
+  "missing": []
  },
  {
   "id": 9516,
@@ -5726,29 +6157,33 @@
   "products": [
    {
     "lob": "Motor",
-    "label": "Motor",
+    "label": "Motor Insurance",
     "premium": 211.15
    },
    {
     "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
+    "label": "Home Insurance",
     "premium": 416.2
    },
    {
     "lob": "Health",
-    "label": "Health (Saúde)",
+    "label": "Health Insurance",
     "premium": 182.48
    },
    {
     "lob": "Life",
-    "label": "Life (Vida)",
+    "label": "Life Insurance",
     "premium": 69.68
    }
   ],
   "recommendations": [],
   "n_products": 4,
   "premium_total": 879.51,
-  "potential": 0
+  "potential": 0,
+  "ml": {
+   "Work": 0.633
+  },
+  "missing": []
  },
  {
   "id": 1413,
@@ -5760,34 +6195,45 @@
   "area": 1,
   "children": 1,
   "has_mortgage": true,
-  "self_employed": false,
+  "self_employed": null,
   "owns_home": true,
   "products": [
    {
     "lob": "Motor",
-    "label": "Motor",
+    "label": "Motor Insurance",
     "premium": 350.62
    },
    {
     "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
+    "label": "Home Insurance",
     "premium": 236.7
    },
    {
     "lob": "Health",
-    "label": "Health (Saúde)",
+    "label": "Health Insurance",
     "premium": 165.03
    },
    {
     "lob": "Life",
-    "label": "Life (Vida)",
+    "label": "Life Insurance",
     "premium": 34.23
    }
   ],
   "recommendations": [],
   "n_products": 4,
   "premium_total": 786.58,
-  "potential": 0
+  "potential": 0,
+  "ml": {
+   "Work": 0.497
+  },
+  "missing": [
+   {
+    "field": "self_employed",
+    "improves": [
+     "Work"
+    ]
+   }
+  ]
  },
  {
   "id": 3559,
@@ -5799,34 +6245,43 @@
   "area": 4,
   "children": 1,
   "has_mortgage": false,
-  "self_employed": false,
+  "self_employed": null,
   "owns_home": false,
   "products": [
    {
     "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
+    "label": "Home Insurance",
     "premium": 530.1
    },
    {
     "lob": "Health",
-    "label": "Health (Saúde)",
+    "label": "Health Insurance",
     "premium": 185.59
    },
    {
     "lob": "Life",
-    "label": "Life (Vida)",
+    "label": "Life Insurance",
     "premium": 70.68
    },
    {
     "lob": "Work",
-    "label": "Work Compensation (Acidentes de Trabalho)",
+    "label": "Work Accident Insurance",
     "premium": 174.7
    }
   ],
   "recommendations": [],
   "n_products": 4,
   "premium_total": 961.07,
-  "potential": 0
+  "potential": 0,
+  "ml": {
+   "Motor": 0.3
+  },
+  "missing": [
+   {
+    "field": "self_employed",
+    "improves": []
+   }
+  ]
  },
  {
   "id": 6106,
@@ -5843,19 +6298,25 @@
   "products": [
    {
     "lob": "Motor",
-    "label": "Motor",
+    "label": "Motor Insurance",
     "premium": 339.62
    },
    {
     "lob": "Health",
-    "label": "Health (Saúde)",
+    "label": "Health Insurance",
     "premium": 212.93
    }
   ],
   "recommendations": [],
   "n_products": 2,
   "premium_total": 552.55,
-  "potential": 0
+  "potential": 0,
+  "ml": {
+   "Household": 0.469,
+   "Life": 0.269,
+   "Work": 0.233
+  },
+  "missing": []
  },
  {
   "id": 7849,
@@ -5866,35 +6327,48 @@
   "salary": 3999.0,
   "area": 1,
   "children": 1,
-  "has_mortgage": false,
-  "self_employed": false,
+  "has_mortgage": null,
+  "self_employed": null,
   "owns_home": false,
   "products": [
    {
     "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
+    "label": "Home Insurance",
     "premium": 127.25
    },
    {
     "lob": "Health",
-    "label": "Health (Saúde)",
+    "label": "Health Insurance",
     "premium": 243.6
    },
    {
     "lob": "Life",
-    "label": "Life (Vida)",
+    "label": "Life Insurance",
     "premium": 84.46
    },
    {
     "lob": "Work",
-    "label": "Work Compensation (Acidentes de Trabalho)",
+    "label": "Work Accident Insurance",
     "premium": 139.36
    }
   ],
   "recommendations": [],
   "n_products": 4,
   "premium_total": 594.67,
-  "potential": 0
+  "potential": 0,
+  "ml": {
+   "Motor": 0.908
+  },
+  "missing": [
+   {
+    "field": "has_mortgage",
+    "improves": []
+   },
+   {
+    "field": "self_employed",
+    "improves": []
+   }
+  ]
  },
  {
   "id": 5441,
@@ -5911,29 +6385,33 @@
   "products": [
    {
     "lob": "Motor",
-    "label": "Motor",
+    "label": "Motor Insurance",
     "premium": 297.28
    },
    {
     "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
+    "label": "Home Insurance",
     "premium": 248.95
    },
    {
     "lob": "Health",
-    "label": "Health (Saúde)",
+    "label": "Health Insurance",
     "premium": 145.14
    },
    {
     "lob": "Life",
-    "label": "Life (Vida)",
+    "label": "Life Insurance",
     "premium": 34.23
    }
   ],
   "recommendations": [],
   "n_products": 4,
   "premium_total": 725.6,
-  "potential": 0
+  "potential": 0,
+  "ml": {
+   "Work": 0.646
+  },
+  "missing": []
  },
  {
   "id": 6124,
@@ -5946,33 +6424,42 @@
   "children": 1,
   "has_mortgage": false,
   "self_employed": false,
-  "owns_home": false,
+  "owns_home": null,
   "products": [
    {
     "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
+    "label": "Home Insurance",
     "premium": 359.5
    },
    {
     "lob": "Health",
-    "label": "Health (Saúde)",
+    "label": "Health Insurance",
     "premium": 278.72
    },
    {
     "lob": "Life",
-    "label": "Life (Vida)",
+    "label": "Life Insurance",
     "premium": 71.57
    },
    {
     "lob": "Work",
-    "label": "Work Compensation (Acidentes de Trabalho)",
+    "label": "Work Accident Insurance",
     "premium": 68.79
    }
   ],
   "recommendations": [],
   "n_products": 4,
   "premium_total": 778.58,
-  "potential": 0
+  "potential": 0,
+  "ml": {
+   "Motor": 0.109
+  },
+  "missing": [
+   {
+    "field": "owns_home",
+    "improves": []
+   }
+  ]
  },
  {
   "id": 3054,
@@ -5989,29 +6476,33 @@
   "products": [
    {
     "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
+    "label": "Home Insurance",
     "premium": 349.5
    },
    {
     "lob": "Health",
-    "label": "Health (Saúde)",
+    "label": "Health Insurance",
     "premium": 294.39
    },
    {
     "lob": "Life",
-    "label": "Life (Vida)",
+    "label": "Life Insurance",
     "premium": 54.9
    },
    {
     "lob": "Work",
-    "label": "Work Compensation (Acidentes de Trabalho)",
+    "label": "Work Accident Insurance",
     "premium": 59.12
    }
   ],
   "recommendations": [],
   "n_products": 4,
   "premium_total": 757.91,
-  "potential": 0
+  "potential": 0,
+  "ml": {
+   "Motor": 0.575
+  },
+  "missing": []
  },
  {
   "id": 6979,
@@ -6023,34 +6514,43 @@
   "area": 1,
   "children": 0,
   "has_mortgage": false,
-  "self_employed": false,
+  "self_employed": null,
   "owns_home": false,
   "products": [
    {
     "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
+    "label": "Home Insurance",
     "premium": 327.85
    },
    {
     "lob": "Health",
-    "label": "Health (Saúde)",
+    "label": "Health Insurance",
     "premium": 131.69
    },
    {
     "lob": "Life",
-    "label": "Life (Vida)",
+    "label": "Life Insurance",
     "premium": 199.15
    },
    {
     "lob": "Work",
-    "label": "Work Compensation (Acidentes de Trabalho)",
+    "label": "Work Accident Insurance",
     "premium": 51.12
    }
   ],
   "recommendations": [],
   "n_products": 4,
   "premium_total": 709.81,
-  "potential": 0
+  "potential": 0,
+  "ml": {
+   "Motor": 0.085
+  },
+  "missing": [
+   {
+    "field": "self_employed",
+    "improves": []
+   }
+  ]
  },
  {
   "id": 178,
@@ -6063,18 +6563,32 @@
   "children": 1,
   "has_mortgage": false,
   "self_employed": false,
-  "owns_home": false,
+  "owns_home": null,
   "products": [
    {
     "lob": "Motor",
-    "label": "Motor",
+    "label": "Motor Insurance",
     "premium": 455.42
    }
   ],
   "recommendations": [],
   "n_products": 1,
   "premium_total": 455.42,
-  "potential": 0
+  "potential": 0,
+  "ml": {
+   "Life": 0.152,
+   "Health": 0.329,
+   "Household": 0.323,
+   "Work": 0.15
+  },
+  "missing": [
+   {
+    "field": "owns_home",
+    "improves": [
+     "Household"
+    ]
+   }
+  ]
  },
  {
   "id": 463,
@@ -6086,34 +6600,43 @@
   "area": 4,
   "children": 0,
   "has_mortgage": false,
-  "self_employed": false,
+  "self_employed": null,
   "owns_home": false,
   "products": [
    {
     "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
+    "label": "Home Insurance",
     "premium": 505.1
    },
    {
     "lob": "Health",
-    "label": "Health (Saúde)",
+    "label": "Health Insurance",
     "premium": 263.94
    },
    {
     "lob": "Life",
-    "label": "Life (Vida)",
+    "label": "Life Insurance",
     "premium": 83.35
    },
    {
     "lob": "Work",
-    "label": "Work Compensation (Acidentes de Trabalho)",
+    "label": "Work Accident Insurance",
     "premium": 60.68
    }
   ],
   "recommendations": [],
   "n_products": 4,
   "premium_total": 913.07,
-  "potential": 0
+  "potential": 0,
+  "ml": {
+   "Motor": 0.02
+  },
+  "missing": [
+   {
+    "field": "self_employed",
+    "improves": []
+   }
+  ]
  },
  {
   "id": 7181,
@@ -6126,18 +6649,32 @@
   "children": 1,
   "has_mortgage": false,
   "self_employed": false,
-  "owns_home": false,
+  "owns_home": null,
   "products": [
    {
     "lob": "Motor",
-    "label": "Motor",
+    "label": "Motor Insurance",
     "premium": 470.31
    }
   ],
   "recommendations": [],
   "n_products": 1,
   "premium_total": 470.31,
-  "potential": 0
+  "potential": 0,
+  "ml": {
+   "Health": 0.469,
+   "Life": 0.093,
+   "Household": 0.213,
+   "Work": 0.104
+  },
+  "missing": [
+   {
+    "field": "owns_home",
+    "improves": [
+     "Household"
+    ]
+   }
+  ]
  },
  {
   "id": 4271,
@@ -6154,29 +6691,33 @@
   "products": [
    {
     "lob": "Motor",
-    "label": "Motor",
+    "label": "Motor Insurance",
     "premium": 239.6
    },
    {
     "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
+    "label": "Home Insurance",
     "premium": 300.6
    },
    {
     "lob": "Health",
-    "label": "Health (Saúde)",
+    "label": "Health Insurance",
     "premium": 247.49
    },
    {
     "lob": "Life",
-    "label": "Life (Vida)",
+    "label": "Life Insurance",
     "premium": 39.34
    }
   ],
   "recommendations": [],
   "n_products": 4,
   "premium_total": 827.03,
-  "potential": 0
+  "potential": 0,
+  "ml": {
+   "Work": 0.604
+  },
+  "missing": []
  },
  {
   "id": 10140,
@@ -6187,20 +6728,41 @@
   "salary": 2367.0,
   "area": 3,
   "children": 1,
-  "has_mortgage": false,
-  "self_employed": false,
+  "has_mortgage": null,
+  "self_employed": null,
   "owns_home": false,
   "products": [
    {
     "lob": "Motor",
-    "label": "Motor",
+    "label": "Motor Insurance",
     "premium": 534.21
    }
   ],
   "recommendations": [],
   "n_products": 1,
   "premium_total": 534.21,
-  "potential": 0
+  "potential": 0,
+  "ml": {
+   "Health": 0.413,
+   "Life": 0.095,
+   "Household": 0.224,
+   "Work": 0.096
+  },
+  "missing": [
+   {
+    "field": "has_mortgage",
+    "improves": [
+     "Life",
+     "Household"
+    ]
+   },
+   {
+    "field": "self_employed",
+    "improves": [
+     "Work"
+    ]
+   }
+  ]
  },
  {
   "id": 5845,
@@ -6213,17 +6775,31 @@
   "children": 1,
   "has_mortgage": false,
   "self_employed": false,
-  "owns_home": false,
+  "owns_home": null,
   "products": [
    {
     "lob": "Motor",
-    "label": "Motor",
+    "label": "Motor Insurance",
     "premium": 366.07
    }
   ],
   "recommendations": [],
   "n_products": 1,
   "premium_total": 366.07,
-  "potential": 0
+  "potential": 0,
+  "ml": {
+   "Health": 0.715,
+   "Life": 0.147,
+   "Household": 0.328,
+   "Work": 0.145
+  },
+  "missing": [
+   {
+    "field": "owns_home",
+    "improves": [
+     "Household"
+    ]
+   }
+  ]
  }
 ]

@@ -1,4 +1,4 @@
-# Cross-Sell Copilot for insurance brokers (hackathon demo)
+# Crosspilot for insurance brokers (hackathon demo)
 
 Recommends the next policy for each client of an insurance broker (Portuguese
 market), explains why, and shows which insurer offers it. Clients get as many
@@ -56,6 +56,14 @@ Motor is never suggested, and Work only to the self-employed (employees are insu
 employer): `src/rules.py: applicable`. Products without a price are listed alphabetically by insurer. In production this is the
 broker's own partner catalogue. Prices are indicative. Check them before quoting.
 
+## UI and profile edits
+
+Crosspilot uses the look of [Sailboat UI](https://sailboatui.com) (MIT) as plain CSS, without Tailwind or Alpine.
+Insurers unfold into hard facts (`app/checks.js`): met, not met, open. Logos in `app/logos` belong to the insurers.
+Profiles can be edited. Some demo CRM fields are deliberately unknown and highlighted when an answer could improve a
+recommendation. `src/recommend.py` recalculates after every edit (edits: `data/profiles.jsonl`). The committed
+`data/model.json` was recovered from the exported explanations (within 0.1 percentage points); `build.py` writes exact values.
+
 ## Evaluation (hide-one backtest)
 
 25 % of clients are held out. For each of them one held policy is hidden, and the
@@ -83,5 +91,6 @@ src/rules.py        Portuguese broker rules
 src/backtest.py     hide-one evaluation + learning curve
 app/index.html      broker dashboard (client table; model performance tab with #model)
 app/calendar.js     month view of the reminders ("Calendar" tab)
+src/recommend.py    recommendations for one client (build and server)
 app/customer.html   client widget (embeddable as iframe): suggestions, insurers, why
 ```
