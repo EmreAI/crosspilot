@@ -2,6 +2,7 @@ __pycache__/
 *.pyc
 .DS_Store
 data/feedback.jsonl
+data/outcomes.jsonl
 *.sas7bdat
 data/raw/
 .archify/

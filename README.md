@@ -67,8 +67,9 @@ Learning curve: hit@1 vs. number of training clients.
 
 The results are in the dashboard under `http://localhost:8000/#model` (hidden from brokers).
 
-What this does **not** show: real conversion. The UI has no accept/reject buttons; the
-`/api/feedback` endpoint and its log (`data/feedback.jsonl`) are still there for a pilot.
+What this does **not** show: real conversion. "I will try" unfolds three short talking points
+for the client (`app/points.js`, hand-written, untested on real calls) and logs the result: worked, didn't work or
+new reminder (callback or contract end), plus a note (`/api/feedback`, `data/feedback.jsonl`).
 
 ## Structure
 
@@ -81,5 +82,6 @@ src/model.py        numpy logistic regression, explanations
 src/rules.py        Portuguese broker rules
 src/backtest.py     hide-one evaluation + learning curve
 app/index.html      broker dashboard (client table; model performance tab with #model)
+app/calendar.js     month view of the reminders ("Calendar" tab)
 app/customer.html   client widget (embeddable as iframe): suggestions, insurers, why
 ```

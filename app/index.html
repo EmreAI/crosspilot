@@ -31,9 +31,10 @@
 
   <div class="kpis" id="kpis"></div>
 
-  <div class="tabs" id="tabs" hidden>
+  <div class="tabs">
     <div class="tab active" data-tab="clients">Clients</div>
-    <div class="tab" data-tab="perf">Model performance</div>
+    <div class="tab" data-tab="calendar">Calendar</div>
+    <div class="tab" data-tab="perf" id="tab-model">Model performance</div>
   </div>
 
   <div id="tab-clients" class="card">
@@ -45,6 +46,8 @@
       <tbody id="rows"></tbody>
     </table>
   </div>
+
+  <div id="tab-calendar" class="card" style="display:none"></div>
 
   <div id="tab-perf" style="display:none">
     <div class="card" style="margin-bottom:16px">
@@ -76,15 +79,16 @@
 
 <div class="overlay" id="overlay">
   <div class="panel">
-    <header><b id="panel-title">Client</b><button onclick="closePanel()">Close ✕</button></header>
+    <header><b id="panel-title">Client</b><button onclick="closePanel()">Close</button></header>
     <iframe id="frame" title="Client detail"></iframe>
   </div>
 </div>
 
+<script src="calendar.js"></script>
 <script>
 const eur = v => "€" + Math.round(v).toLocaleString("en-US");
 const pct = v => Math.round(v * 100) + "%";
-let META, CLIENTS;
+let META, CLIENTS, STATE = {}, STATE_OK = true;
 
 const FEATURE_LABEL = {age: "Age", age_sq: "Life stage", tenure: "Years as client", educ: "Education",
   log_salary: "Income", children: "Children", area_2: "Region 2", area_3: "Region 3", area_4: "Region 4"};
@@ -95,6 +99,16 @@ async function load() {
     fetch("data/clients.json").then(r => r.json()),
   ]);
   render();
+  loadReminders();
+}
+
+async function loadReminders() {
+  try {
+    const r = await fetch("/api/feedback");
+    STATE_OK = r.ok;
+    if (r.ok) STATE = await r.json();
+  } catch (e) { STATE_OK = false; }
+  renderCalendar(document.getElementById("tab-calendar"), STATE, CLIENTS, STATE_OK);
 }
 
 function render() {
@@ -166,10 +180,14 @@ document.getElementById("overlay").addEventListener("click", e => { if (e.target
 document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
   document.querySelectorAll(".tab").forEach(x => x.classList.toggle("active", x === t));
   document.getElementById("tab-clients").style.display = t.dataset.tab === "clients" ? "" : "none";
+  document.getElementById("tab-calendar").style.display = t.dataset.tab === "calendar" ? "" : "none";
   document.getElementById("tab-perf").style.display = t.dataset.tab === "perf" ? "" : "none";
 });
-document.getElementById("tabs").hidden = location.hash !== "#model";  // model numbers are for the pitch, not for brokers
 addEventListener("hashchange", () => location.reload());
+window.addEventListener("message", e => {
+  if (e.source === document.getElementById("frame").contentWindow && e.data?.type === "feedback") loadReminders();
+});
+document.getElementById("tab-model").hidden = location.hash !== "#model";  // model numbers are for the pitch, not for brokers
 load();
 </script>
 </body>
