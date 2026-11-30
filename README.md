@@ -1,0 +1,65 @@
+# Cross-Sell Copilot for insurance brokers (hackathon demo)
+
+Recommends the next policy for each client of an insurance broker (Portuguese
+market), explains why, and lets the broker accept or reject it. Every decision
+is logged as training data.
+
+**Why it matters:** 50 policies on 5 clients are worth more than 50 policies on
+50 clients. Every additional policy deepens the relationship and makes the
+client less likely to leave (lock-in). Brokers usually don't know *which*
+client to approach with *which* product.
+
+## Run
+
+```bash
+python3 build.py     # train + backtest + export app/data/*.json  (~5 s)
+python3 server.py    # http://localhost:8000
+```
+Only needs `pandas` and `numpy`. The model is plain-numpy logistic regression.
+
+## Data
+
+`a2z_insurance.sas7bdat` (repo root or `data/raw/`): A2Z Insurance, about 10k
+customers of a Portuguese insurer (2016), used in NOVA IMS teaching. Profile:
+age, tenure, education, salary, region, children. Annual premiums in five lines:
+Motor, Household, Health, Life, Work Compensation.
+Without the file, `build.py` falls back to **synthetic** data and the UI shows a warning banner.
+
+**Ownership definition:** in A2Z almost every customer has a premium > 0 in
+every line, often only a few euros. A policy counts as *held* above a
+realistic minimum annual premium: Motor €150, Household €100, Health €120,
+Life €30, Work €30 (`src/data.py: MIN_PREMIUM`).
+
+Not used as features: `CustMonVal`, `ClaimsRate`. Both are derived from the
+premiums, so they would leak the answer.
+
+## Model
+
+* One logistic regression per product line: `P(holds X | profile, other policies held)`.
+* Explanations = standardized weight × feature value = push on the log-odds vs. an average client.
+* Broker rules for Portugal (mortgage → Vida/Multirriscos, self-employed → Acidentes de Trabalho, …),
+  shown separately from the ML score: `score = 1 − (1 − p_ml)(1 − rule_boost)`.
+
+## Evaluation (hide-one backtest)
+
+25 % of clients are held out. For each of them one held policy is hidden, and the
+model must rank it among all products the client (apparently) doesn't hold.
+Hit@1 / Hit@2 are reported against these baselines: random and "most popular product".
+Clients holding all 5 lines are excluded (after hiding one, only one candidate would be left).
+Learning curve: hit@1 vs. number of training clients.
+
+What this does **not** show: real conversion. That is what the accept/reject log
+(`data/feedback.jsonl`) is for in a pilot.
+
+## Structure
+
+```
+build.py            train, backtest, export JSON for the UI
+server.py           stdlib web server + /api/feedback
+src/data.py         A2Z loader, cleaning, ownership definition, synthetic fallback
+src/model.py        numpy logistic regression, explanations
+src/rules.py        Portuguese broker rules
+src/backtest.py     hide-one evaluation + learning curve
+app/index.html      broker dashboard (client table, model performance tab)
+app/customer.html   client widget (embeddable as iframe): recommendations, why, accept/reject
+```

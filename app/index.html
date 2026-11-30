@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cross-Sell Copilot · Broker dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Cross-Sell Copilot</h1>
+      <div class="muted">Which client should get which policy next — and why.</div>
+    </div>
+    <div class="muted small" id="source"></div>
+  </div>
+  <div id="banner"></div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="tabs">
+    <div class="tab active" data-tab="clients">Clients</div>
+    <div class="tab" data-tab="perf">Model performance</div>
+  </div>
+
+  <div id="tab-clients" class="card">
+    <table>
+      <thead><tr>
+        <th>Client</th><th>Age</th><th>Region</th><th>Current policies</th><th class="right">#</th>
+        <th>Top recommendation</th><th class="right">Upsell potential / yr</th><th>Status</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <div id="tab-perf" style="display:none">
+    <div class="card" style="margin-bottom:16px">
+      <h2>Backtest: hide one policy, can the model find it?</h2>
+      <p class="muted" style="margin-top:-6px">For every held-out client we hide one policy they really hold. The model only sees the rest
+        of the profile and must rank the missing policy among all policies the client does not hold.
+        <b>Hit@1</b> = the hidden policy is the #1 recommendation. <span id="ntasks"></span></p>
+      <div class="bars" id="versions"></div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h2>More data → better recommendations</h2>
+        <div id="curve"></div>
+        <div class="legend" style="margin-top:6px">
+          <span><span class="dot" style="background:var(--accent)"></span>v3 demographics + portfolio</span>
+          <span><span class="dot" style="background:#94a3b8"></span>v2 demographics only</span>
+          <span><span class="dot" style="background:#f59e0b"></span>v1 most popular</span>
+        </div>
+      </div>
+      <div class="card">
+        <h2>What the model learned</h2>
+        <p class="muted small" style="margin-top:-6px">Strongest signals per product (standardized weights, + = more likely to hold it)</p>
+        <div id="coefs"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="panel">
+    <header><b id="panel-title">Client</b><button onclick="closePanel()">Close ✕</button></header>
+    <iframe id="frame" title="Client detail"></iframe>
+  </div>
+</div>
+
+<script>
+const eur = v => "€" + Math.round(v).toLocaleString("en-US");
+const pct = v => Math.round(v * 100) + "%";
+let META, CLIENTS, STATE = {};
+
+const FEATURE_LABEL = {age: "Age", age_sq: "Life stage", tenure: "Years as client", educ: "Education",
+  log_salary: "Income", children: "Children", area_2: "Region 2", area_3: "Region 3", area_4: "Region 4"};
+
+async function load() {
+  [META, CLIENTS, STATE] = await Promise.all([
+    fetch("data/meta.json").then(r => r.json()),
+    fetch("data/clients.json").then(r => r.json()),
+    fetch("/api/feedback").then(r => r.ok ? r.json() : {}).catch(() => ({})),
+  ]);
+  render();
+}
+
+function render() {
+  document.getElementById("source").textContent = `Training data: ${META.source} · ${META.n_customers.toLocaleString()} customers`;
+  document.getElementById("banner").innerHTML = META.synthetic
+    ? `<div class="banner warn">SYNTHETIC development data. Do not use these numbers in the pitch.</div>` : "";
+  const b = META.book, decided = Object.values(STATE);
+  const acc = decided.filter(x => x === "accept").length, rej = decided.filter(x => x === "reject").length;
+  document.getElementById("kpis").innerHTML = [
+    [b.n_clients, "Clients in book"],
+    [`${b.products_per_client} → ${b.expected_products_per_client_after}`, "Policies per client (now → potential)"],
+    [eur(b.premium_volume), "Annual premium volume"],
+    [eur(b.expected_uplift), "Expected upsell potential / yr"],
+    [`${acc} ✓ · ${rej} ✕`, "Broker decisions logged (training signal)"],
+  ].map(([v, l]) => `<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
+
+  document.getElementById("rows").innerHTML = CLIENTS.map(c => {
+    const top = c.recommendations[0];
+    const st = top ? STATE[`${c.id}:${top.lob}`] : null;
+    const anyAcc = c.recommendations.some(r => STATE[`${c.id}:${r.lob}`] === "accept");
+    return `<tr onclick="openClient(${c.id})">
+      <td><b>${c.name}</b></td><td>${c.age}</td><td>Region ${c.area}</td>
+      <td>${c.products.map(p => `<span class="chip">${p.lob}</span>`).join("")}</td>
+      <td class="right">${c.n_products}</td>
+      <td>${top ? `<span class="chip rec">${top.lob} · ${pct(top.score)}</span>` : "—"}</td>
+      <td class="right">${eur(c.potential)}</td>
+      <td>${anyAcc ? '<span class="status accept">Accepted</span>' : st === "reject" ? '<span class="status reject">Rejected</span>' : '<span class="muted small">Open</span>'}</td>
+    </tr>`;
+  }).join("");
+  renderPerf();
+}
+
+function renderPerf() {
+  const bt = META.backtest;
+  document.getElementById("ntasks").textContent = `(${bt.n_test_tasks.toLocaleString()} test cases, model trained on ${bt.n_train.toLocaleString()} other clients.)`;
+  document.getElementById("versions").innerHTML =
+    `<div class="row small muted"><div></div><div></div><div class="right">Hit@1</div><div class="right">Hit@2</div></div>` +
+    bt.versions.map(v => `<div class="row"><div>${v.name}</div>
+      <div class="hbar"><span style="width:${v["hit@1"] * 100}%;${v.key === "random" ? "background:#cbd5e1" : v.key === "popularity" ? "background:#f59e0b" : v.key === "demographics" ? "background:#94a3b8" : ""}"></span></div>
+      <div class="right"><b>${pct(v["hit@1"])}</b></div><div class="right muted">${pct(v["hit@2"])}</div></div>`).join("");
+
+  // learning curve (log x)
+  const W = 520, H = 260, P = {l: 40, r: 12, t: 10, b: 34};
+  const pts = bt.learning_curve, xs = pts.map(p => p.train_size);
+  const pop = bt.versions.find(v => v.key === "popularity")["hit@1"];
+  const ys = pts.flatMap(p => [p.full, p.demographics]).concat([pop]);
+  const y0 = Math.max(0, Math.floor((Math.min(...ys) - .05) * 10) / 10), y1 = Math.min(1, Math.ceil((Math.max(...ys) + .03) * 10) / 10);
+  const X = v => P.l + (Math.log(v) - Math.log(xs[0])) / (Math.log(xs[xs.length - 1]) - Math.log(xs[0])) * (W - P.l - P.r);
+  const Y = v => H - P.b - (v - y0) / (y1 - y0) * (H - P.t - P.b);
+  const line = (k, col) => `<polyline fill="none" stroke="${col}" stroke-width="2.5" points="${pts.map(p => X(p.train_size) + "," + Y(p[k])).join(" ")}"/>` +
+    pts.map(p => `<circle cx="${X(p.train_size)}" cy="${Y(p[k])}" r="3.5" fill="${col}"><title>${p.train_size} clients: ${pct(p[k])}</title></circle>`).join("");
+  let grid = "";
+  for (let v = y0; v <= y1 + 1e-9; v += 0.1) grid += `<line x1="${P.l}" x2="${W - P.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#eef0f3"/><text x="${P.l - 6}" y="${Y(v) + 4}" font-size="11" text-anchor="end" fill="#6b7280">${Math.round(v * 100)}%</text>`;
+  const xt = xs.map(v => `<text x="${X(v)}" y="${H - P.b + 16}" font-size="11" text-anchor="middle" fill="#6b7280">${v >= 1000 ? (v / 1000).toFixed(v % 1000 ? 1 : 0) + "k" : v}</text>`).join("");
+  document.getElementById("curve").innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%">${grid}${xt}
+    <text x="${(W + P.l) / 2}" y="${H - 4}" font-size="11" text-anchor="middle" fill="#6b7280">clients used for training (log scale) → Hit@1</text>
+    <line x1="${P.l}" x2="${W - P.r}" y1="${Y(pop)}" y2="${Y(pop)}" stroke="#f59e0b" stroke-dasharray="5 4" stroke-width="2"/>
+    ${line("demographics", "#94a3b8")}${line("full", "#2f5bea")}</svg>`;
+
+  const co = META.coefficients;
+  document.getElementById("coefs").innerHTML = Object.keys(co).map(lob => {
+    const top = Object.entries(co[lob]).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 3);
+    return `<div style="padding:6px 0;border-bottom:1px solid var(--line)"><b>${META.lob_labels[lob]}</b><br>` +
+      top.map(([k, w]) => `<span class="chip" style="color:${w > 0 ? "var(--pos)" : "var(--neg)"}">${w > 0 ? "+" : "−"} ${k.startsWith("own_") ? "holds " + k.slice(4) : (FEATURE_LABEL[k] || k)}</span>`).join("") + `</div>`;
+  }).join("");
+}
+
+function openClient(id) {
+  const c = CLIENTS.find(c => c.id === id);
+  document.getElementById("panel-title").textContent = c.name;
+  document.getElementById("frame").src = `customer.html?id=${id}`;
+  document.getElementById("overlay").classList.add("open");
+}
+function closePanel() { document.getElementById("overlay").classList.remove("open"); }
+document.getElementById("overlay").addEventListener("click", e => { if (e.target.id === "overlay") closePanel(); });
+window.addEventListener("message", e => { if (e.data && e.data.type === "feedback") { STATE = e.data.state; render(); } });
+document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
+  document.querySelectorAll(".tab").forEach(x => x.classList.toggle("active", x === t));
+  document.getElementById("tab-clients").style.display = t.dataset.tab === "clients" ? "" : "none";
+  document.getElementById("tab-perf").style.display = t.dataset.tab === "perf" ? "" : "none";
+});
+load();
+</script>
+</body>
+</html>

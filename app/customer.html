@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client · Upsell potential</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div style="padding:14px" id="root">Loading…</div>
+<script>
+const eur = v => "€" + Math.round(v).toLocaleString("en-US");
+const pct = v => Math.round(v * 100) + "%";
+const EDUC = {1: "Basic", 2: "High school", 3: "BSc/MSc", 4: "PhD"};
+const id = Number(new URLSearchParams(location.search).get("id"));
+let C, STATE = {};
+
+async function load() {
+  const [clients, state] = await Promise.all([
+    fetch("data/clients.json").then(r => r.json()),
+    fetch("/api/feedback").then(r => r.ok ? r.json() : {}).catch(() => ({})),
+  ]);
+  C = clients.find(c => c.id === id) || clients[0];
+  STATE = state;
+  render();
+}
+
+async function decide(lob, action) {
+  try {
+    const r = await fetch("/api/feedback", {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({client_id: C.id, lob, action})});
+    STATE = await r.json();
+  } catch (e) {  // static hosting without server: keep it in the page
+    const k = `${C.id}:${lob}`; if (action === "reset") delete STATE[k]; else STATE[k] = action;
+  }
+  if (window.parent !== window) window.parent.postMessage({type: "feedback", state: STATE}, "*");
+  render();
+}
+
+function driverRow(d, maxAbs) {
+  const w = Math.min(50, Math.abs(d.contribution) / maxAbs * 50);
+  const pos = d.contribution > 0;
+  return `<div class="drv"><div>${pos ? "▲" : "▼"} ${d.label}</div>
+    <div class="drvbar"><div class="mid"></div><div class="b" style="${pos ? `left:50%;width:${w}%;background:var(--pos)` : `right:50%;width:${w}%;background:var(--neg)`}"></div></div></div>`;
+}
+
+function render() {
+  const c = C;
+  const recs = c.recommendations;
+  const maxAbs = Math.max(0.01, ...recs.flatMap(r => r.drivers.map(d => Math.abs(d.contribution))));
+  document.getElementById("root").innerHTML = `
+    <div class="card" style="margin-bottom:12px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline">
+        <h2 style="margin:0">${c.name}</h2><span class="muted small">Client #${c.id}</span></div>
+      <div class="profile" style="margin-top:10px">
+        <div><b>Age</b>${c.age}</div><div><b>Region</b>Region ${c.area}</div><div><b>Children</b>${c.children ? "Yes" : "No"}</div>
+        <div><b>Monthly income</b>${eur(c.salary)}</div><div><b>Client since</b>${c.tenure} years</div><div><b>Education</b>${EDUC[c.educ] || "-"}</div>
+        <div><b>Mortgage</b>${c.has_mortgage ? "Yes" : "No"}</div><div><b>Self-employed</b>${c.self_employed ? "Yes" : "No"}</div><div><b>Home owner</b>${c.owns_home ? "Yes" : "No"}</div>
+      </div>
+      <div style="margin-top:12px"><b class="small muted">CURRENT POLICIES · ${eur(c.premium_total)} / yr</b><br>
+        ${c.products.map(p => `<span class="chip">${p.label} · ${eur(p.premium)}</span>`).join("") || '<span class="muted">none</span>'}</div>
+    </div>
+
+    <h3 style="margin:4px 2px 10px">Upsell potential <span class="muted small">· ${eur(c.potential)} expected / yr</span></h3>
+    ${recs.length ? "" : '<div class="card muted">Client already holds every product line.</div>'}
+    ${recs.map((r, i) => {
+      const st = STATE[`${c.id}:${r.lob}`];
+      const mlShare = r.score > 0 ? r.ml_prob / r.score : 1;
+      return `<div class="rec-card ${st || ""}">
+        <div class="rec-head">
+          <div><span class="muted small">#${i + 1}</span> <b>${r.label}</b><br>
+            <span class="muted small">typical premium ${eur(r.expected_premium)} / yr</span></div>
+          <div class="score" title="Combined likelihood">${pct(r.score)}</div>
+        </div>
+        <div class="compbar"><div class="ml" style="width:${r.score * mlShare * 100}%"></div><div class="rl" style="width:${r.score * (1 - mlShare) * 100}%"></div></div>
+        <div class="legend"><span><span class="dot" style="background:var(--accent)"></span>ML model ${pct(r.ml_prob)}</span>
+          ${r.rule_boost > 0 ? `<span><span class="dot" style="background:var(--rule)"></span>Broker rules +${pct(r.score - r.ml_prob)}</span>` : ""}</div>
+        <div class="drivers"><div class="small muted" style="margin-bottom:3px">Why (vs. average client):</div>
+          ${r.drivers.filter(d => Math.abs(d.contribution) >= 0.03).slice(0, 4).map(d => driverRow(d, maxAbs)).join("")}</div>
+        ${r.rules.length ? `<div class="rules">${r.rules.map(t => "• " + t).join("<br>")}</div>` : ""}
+        <div class="actions">
+          ${st ? `<span class="status ${st}">${st === "accept" ? "✓ Accepted – added to pipeline" : "✕ Rejected"}</span>
+                  <button onclick="decide('${r.lob}','reset')">Undo</button>`
+               : `<button class="accept" onclick="decide('${r.lob}','accept')">✓ Accept</button>
+                  <button class="reject" onclick="decide('${r.lob}','reject')">✕ Reject</button>`}
+        </div>
+      </div>`;
+    }).join("")}
+    <p class="muted small">Score = 1 − (1 − ML probability) × (1 − broker rule boost). Every decision is logged and becomes training data for the next model version.</p>`;
+}
+load();
+</script>
+</body>
+</html>

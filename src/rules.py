@@ -1,0 +1,45 @@
+"""Broker rules for the Portuguese market. These use CRM fields a broker knows
+but the training data does not have (mortgage, self-employment, home ownership).
+They are shown separately from the ML score so the broker sees what is learned
+and what is expert knowledge.
+
+Combined score = 1 - (1 - ml_prob) * (1 - rule_strength)
+"""
+from __future__ import annotations
+
+RULES = [
+    {
+        "id": "mortgage_life", "lob": "Life", "strength": 0.5,
+        "when": lambda c: c["has_mortgage"],
+        "text": "Has a mortgage (crédito habitação): banks normally require life cover",
+    },
+    {
+        "id": "mortgage_household", "lob": "Household", "strength": 0.5,
+        "when": lambda c: c["has_mortgage"],
+        "text": "Has a mortgage: banks normally require multirriscos habitação",
+    },
+    {
+        "id": "self_employed_work", "lob": "Work", "strength": 0.6,
+        "when": lambda c: c["self_employed"],
+        "text": "Self-employed: acidentes de trabalho cover is mandatory for trabalhadores independentes",
+    },
+    {
+        "id": "children_life", "lob": "Life", "strength": 0.3,
+        "when": lambda c: c["children"] == 1,
+        "text": "Dependants: protect family income",
+    },
+    {
+        "id": "homeowner_household", "lob": "Household", "strength": 0.4,
+        "when": lambda c: c["owns_home"],
+        "text": "Owns their home without home insurance on file",
+    },
+]
+
+
+def apply_rules(client: dict, lob: str) -> tuple[float, list[str]]:
+    keep, texts = 1.0, []
+    for r in RULES:
+        if r["lob"] == lob and r["when"](client):
+            keep *= 1 - r["strength"]
+            texts.append(r["text"])
+    return 1 - keep, texts

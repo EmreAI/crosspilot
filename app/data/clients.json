@@ -1,0 +1,6897 @@
+[
+ {
+  "id": 2983,
+  "name": "Patrícia Martins",
+  "age": 78,
+  "tenure": 35,
+  "educ": 1,
+  "salary": 3419.0,
+  "area": 2,
+  "children": 0,
+  "has_mortgage": false,
+  "self_employed": false,
+  "owns_home": false,
+  "products": [
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "premium": 936.3
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "premium": 195.48
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "ml_prob": 0.881,
+    "rule_boost": 0.0,
+    "score": 0.881,
+    "expected_premium": 194.0,
+    "drivers": [
+     {
+      "feature": "age",
+      "label": "Age 78",
+      "contribution": 0.719
+     },
+     {
+      "feature": "own_Motor",
+      "label": "Does not have Motor",
+      "contribution": -0.698
+     },
+     {
+      "feature": "children",
+      "label": "No children",
+      "contribution": 0.544
+     },
+     {
+      "feature": "own_Life",
+      "label": "Already has Life (Vida)",
+      "contribution": 0.337
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.272
+     }
+    ],
+    "rules": []
+   },
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "ml_prob": 0.869,
+    "rule_boost": 0.0,
+    "score": 0.869,
+    "expected_premium": 60.0,
+    "drivers": [
+     {
+      "feature": "educ",
+      "label": "Education: Basic",
+      "contribution": 0.821
+     },
+     {
+      "feature": "own_Motor",
+      "label": "Does not have Motor",
+      "contribution": 0.778
+     },
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.483
+     },
+     {
+      "feature": "own_Life",
+      "label": "Already has Life (Vida)",
+      "contribution": 0.433
+     },
+     {
+      "feature": "own_Household",
+      "label": "Already has Household (Multirriscos Habitação)",
+      "contribution": 0.302
+     }
+    ],
+    "rules": []
+   },
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "ml_prob": 0.559,
+    "rule_boost": 0.0,
+    "score": 0.559,
+    "expected_premium": 333.0,
+    "drivers": [
+     {
+      "feature": "educ",
+      "label": "Education: Basic",
+      "contribution": -1.26
+     },
+     {
+      "feature": "age",
+      "label": "Age 78",
+      "contribution": -0.882
+     },
+     {
+      "feature": "children",
+      "label": "No children",
+      "contribution": -0.665
+     },
+     {
+      "feature": "own_Life",
+      "label": "Already has Life (Vida)",
+      "contribution": -0.554
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": 0.484
+     }
+    ],
+    "rules": []
+   }
+  ],
+  "n_products": 2,
+  "premium_total": 1131.78,
+  "potential": 409.0
+ },
+ {
+  "id": 10240,
+  "name": "Miguel Mendes",
+  "age": 38,
+  "tenure": 33,
+  "educ": 2,
+  "salary": 1928.0,
+  "area": 1,
+  "children": 1,
+  "has_mortgage": true,
+  "self_employed": false,
+  "owns_home": false,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 446.75
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "ml_prob": 0.164,
+    "rule_boost": 0.65,
+    "score": 0.707,
+    "expected_premium": 62.0,
+    "drivers": [
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.484
+     },
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.48
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.35
+     },
+     {
+      "feature": "educ",
+      "label": "Education: High school",
+      "contribution": 0.261
+     },
+     {
+      "feature": "own_Motor",
+      "label": "Already has Motor",
+      "contribution": -0.15
+     }
+    ],
+    "rules": [
+     "Has a mortgage (crédito habitação): banks normally require life cover",
+     "Dependants: protect family income"
+    ]
+   },
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "ml_prob": 0.327,
+    "rule_boost": 0.5,
+    "score": 0.663,
+    "expected_premium": 251.0,
+    "drivers": [
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.453
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.36
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.306
+     },
+     {
+      "feature": "educ",
+      "label": "Education: High school",
+      "contribution": 0.237
+     },
+     {
+      "feature": "age",
+      "label": "Age 38",
+      "contribution": -0.124
+     }
+    ],
+    "rules": [
+     "Has a mortgage: banks normally require multirriscos habitação"
+    ]
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "ml_prob": 0.445,
+    "rule_boost": 0.0,
+    "score": 0.445,
+    "expected_premium": 194.0,
+    "drivers": [
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.378
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.277
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.272
+     },
+     {
+      "feature": "children",
+      "label": "Has children",
+      "contribution": -0.228
+     },
+     {
+      "feature": "age",
+      "label": "Age 38",
+      "contribution": -0.218
+     }
+    ],
+    "rules": []
+   },
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "ml_prob": 0.188,
+    "rule_boost": 0.0,
+    "score": 0.188,
+    "expected_premium": 60.0,
+    "drivers": [
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.483
+     },
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.422
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.356
+     },
+     {
+      "feature": "educ",
+      "label": "Education: High school",
+      "contribution": 0.271
+     },
+     {
+      "feature": "own_Motor",
+      "label": "Already has Motor",
+      "contribution": -0.157
+     }
+    ],
+    "rules": []
+   }
+  ],
+  "n_products": 1,
+  "premium_total": 446.75,
+  "potential": 308.0
+ },
+ {
+  "id": 7849,
+  "name": "Beatriz Costa",
+  "age": 60,
+  "tenure": 30,
+  "educ": 2,
+  "salary": 3999.0,
+  "area": 1,
+  "children": 1,
+  "has_mortgage": false,
+  "self_employed": false,
+  "owns_home": false,
+  "products": [
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "premium": 127.25
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "premium": 243.6
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "premium": 84.46
+   },
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "premium": 139.36
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "ml_prob": 0.908,
+    "rule_boost": 0.0,
+    "score": 0.908,
+    "expected_premium": 333.0,
+    "drivers": [
+     {
+      "feature": "age",
+      "label": "Age 60",
+      "contribution": 0.962
+     },
+     {
+      "feature": "own_Work",
+      "label": "Already has Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.605
+     },
+     {
+      "feature": "own_Life",
+      "label": "Already has Life (Vida)",
+      "contribution": -0.554
+     },
+     {
+      "feature": "educ",
+      "label": "Education: High school",
+      "contribution": -0.416
+     },
+     {
+      "feature": "own_Household",
+      "label": "Already has Household (Multirriscos Habitação)",
+      "contribution": -0.303
+     }
+    ],
+    "rules": []
+   }
+  ],
+  "n_products": 4,
+  "premium_total": 594.67,
+  "potential": 302.0
+ },
+ {
+  "id": 5861,
+  "name": "Carolina Alves",
+  "age": 35,
+  "tenure": 29,
+  "educ": 4,
+  "salary": 1546.0,
+  "area": 4,
+  "children": 1,
+  "has_mortgage": false,
+  "self_employed": true,
+  "owns_home": true,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 501.65
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "ml_prob": 0.07,
+    "rule_boost": 0.6,
+    "score": 0.628,
+    "expected_premium": 60.0,
+    "drivers": [
+     {
+      "feature": "educ",
+      "label": "Education: PhD",
+      "contribution": -0.829
+     },
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.483
+     },
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.422
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.356
+     },
+     {
+      "feature": "own_Motor",
+      "label": "Already has Motor",
+      "contribution": -0.157
+     }
+    ],
+    "rules": [
+     "Self-employed: acidentes de trabalho cover is mandatory for trabalhadores independentes"
+    ]
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "ml_prob": 0.548,
+    "rule_boost": 0.0,
+    "score": 0.548,
+    "expected_premium": 194.0,
+    "drivers": [
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.378
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.277
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.272
+     },
+     {
+      "feature": "educ",
+      "label": "Education: PhD",
+      "contribution": 0.229
+     },
+     {
+      "feature": "children",
+      "label": "Has children",
+      "contribution": -0.228
+     }
+    ],
+    "rules": []
+   },
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "ml_prob": 0.181,
+    "rule_boost": 0.4,
+    "score": 0.509,
+    "expected_premium": 251.0,
+    "drivers": [
+     {
+      "feature": "educ",
+      "label": "Education: PhD",
+      "contribution": -0.723
+     },
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.453
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.36
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.306
+     },
+     {
+      "feature": "own_Motor",
+      "label": "Already has Motor",
+      "contribution": -0.101
+     }
+    ],
+    "rules": [
+     "Owns their home without home insurance on file"
+    ]
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "ml_prob": 0.074,
+    "rule_boost": 0.3,
+    "score": 0.352,
+    "expected_premium": 62.0,
+    "drivers": [
+     {
+      "feature": "educ",
+      "label": "Education: PhD",
+      "contribution": -0.798
+     },
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.484
+     },
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.48
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.35
+     },
+     {
+      "feature": "own_Motor",
+      "label": "Already has Motor",
+      "contribution": -0.15
+     }
+    ],
+    "rules": [
+     "Dependants: protect family income"
+    ]
+   }
+  ],
+  "n_products": 1,
+  "premium_total": 501.65,
+  "potential": 294.0
+ },
+ {
+  "id": 219,
+  "name": "Hugo Vieira",
+  "age": 49,
+  "tenure": 25,
+  "educ": 2,
+  "salary": 3012.0,
+  "area": 4,
+  "children": 1,
+  "has_mortgage": true,
+  "self_employed": false,
+  "owns_home": false,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 485.87
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "ml_prob": 0.155,
+    "rule_boost": 0.65,
+    "score": 0.704,
+    "expected_premium": 62.0,
+    "drivers": [
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.484
+     },
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.48
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.35
+     },
+     {
+      "feature": "educ",
+      "label": "Education: High school",
+      "contribution": 0.261
+     },
+     {
+      "feature": "own_Motor",
+      "label": "Already has Motor",
+      "contribution": -0.15
+     }
+    ],
+    "rules": [
+     "Has a mortgage (crédito habitação): banks normally require life cover",
+     "Dependants: protect family income"
+    ]
+   },
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "ml_prob": 0.303,
+    "rule_boost": 0.5,
+    "score": 0.651,
+    "expected_premium": 251.0,
+    "drivers": [
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.453
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.36
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.306
+     },
+     {
+      "feature": "educ",
+      "label": "Education: High school",
+      "contribution": 0.237
+     },
+     {
+      "feature": "age",
+      "label": "Age 49",
+      "contribution": -0.214
+     }
+    ],
+    "rules": [
+     "Has a mortgage: banks normally require multirriscos habitação"
+    ]
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "ml_prob": 0.384,
+    "rule_boost": 0.0,
+    "score": 0.384,
+    "expected_premium": 194.0,
+    "drivers": [
+     {
+      "feature": "age",
+      "label": "Age 49",
+      "contribution": -0.704
+     },
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.378
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.277
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.272
+     },
+     {
+      "feature": "children",
+      "label": "Has children",
+      "contribution": -0.228
+     }
+    ],
+    "rules": []
+   },
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "ml_prob": 0.152,
+    "rule_boost": 0.0,
+    "score": 0.152,
+    "expected_premium": 60.0,
+    "drivers": [
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.483
+     },
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.422
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.356
+     },
+     {
+      "feature": "educ",
+      "label": "Education: High school",
+      "contribution": 0.271
+     },
+     {
+      "feature": "age",
+      "label": "Age 49",
+      "contribution": -0.223
+     }
+    ],
+    "rules": []
+   }
+  ],
+  "n_products": 1,
+  "premium_total": 485.87,
+  "potential": 291.0
+ },
+ {
+  "id": 4727,
+  "name": "Ricardo Costa",
+  "age": 58,
+  "tenure": 32,
+  "educ": 2,
+  "salary": 3205.0,
+  "area": 4,
+  "children": 1,
+  "has_mortgage": false,
+  "self_employed": true,
+  "owns_home": true,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 505.65
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "ml_prob": 0.16,
+    "rule_boost": 0.6,
+    "score": 0.664,
+    "expected_premium": 60.0,
+    "drivers": [
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.483
+     },
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.422
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.356
+     },
+     {
+      "feature": "educ",
+      "label": "Education: High school",
+      "contribution": 0.271
+     },
+     {
+      "feature": "age",
+      "label": "Age 58",
+      "contribution": -0.213
+     }
+    ],
+    "rules": [
+     "Self-employed: acidentes de trabalho cover is mandatory for trabalhadores independentes"
+    ]
+   },
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "ml_prob": 0.311,
+    "rule_boost": 0.4,
+    "score": 0.586,
+    "expected_premium": 251.0,
+    "drivers": [
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.453
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.36
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.306
+     },
+     {
+      "feature": "educ",
+      "label": "Education: High school",
+      "contribution": 0.237
+     },
+     {
+      "feature": "age",
+      "label": "Age 58",
+      "contribution": -0.158
+     }
+    ],
+    "rules": [
+     "Owns their home without home insurance on file"
+    ]
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "ml_prob": 0.155,
+    "rule_boost": 0.3,
+    "score": 0.409,
+    "expected_premium": 62.0,
+    "drivers": [
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.484
+     },
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.48
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.35
+     },
+     {
+      "feature": "educ",
+      "label": "Education: High school",
+      "contribution": 0.261
+     },
+     {
+      "feature": "own_Motor",
+      "label": "Already has Motor",
+      "contribution": -0.15
+     }
+    ],
+    "rules": [
+     "Dependants: protect family income"
+    ]
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "ml_prob": 0.391,
+    "rule_boost": 0.0,
+    "score": 0.391,
+    "expected_premium": 194.0,
+    "drivers": [
+     {
+      "feature": "age",
+      "label": "Age 58",
+      "contribution": -0.682
+     },
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.378
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.277
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.272
+     },
+     {
+      "feature": "children",
+      "label": "Has children",
+      "contribution": -0.228
+     }
+    ],
+    "rules": []
+   }
+  ],
+  "n_products": 1,
+  "premium_total": 505.65,
+  "potential": 288.0
+ },
+ {
+  "id": 5106,
+  "name": "Inês Correia",
+  "age": 67,
+  "tenure": 35,
+  "educ": 3,
+  "salary": 3854.0,
+  "area": 4,
+  "children": 0,
+  "has_mortgage": false,
+  "self_employed": false,
+  "owns_home": true,
+  "products": [
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "premium": 222.25
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "premium": 356.4
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "premium": 40.34
+   },
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "premium": 43.34
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "ml_prob": 0.866,
+    "rule_boost": 0.0,
+    "score": 0.866,
+    "expected_premium": 333.0,
+    "drivers": [
+     {
+      "feature": "children",
+      "label": "No children",
+      "contribution": -0.665
+     },
+     {
+      "feature": "own_Work",
+      "label": "Already has Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.605
+     },
+     {
+      "feature": "own_Life",
+      "label": "Already has Life (Vida)",
+      "contribution": -0.554
+     },
+     {
+      "feature": "age",
+      "label": "Age 67",
+      "contribution": 0.503
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": 0.428
+     }
+    ],
+    "rules": []
+   }
+  ],
+  "n_products": 4,
+  "premium_total": 662.33,
+  "potential": 288.0
+ },
+ {
+  "id": 585,
+  "name": "Ana Costa",
+  "age": 48,
+  "tenure": 35,
+  "educ": 3,
+  "salary": 1912.0,
+  "area": 4,
+  "children": 1,
+  "has_mortgage": false,
+  "self_employed": false,
+  "owns_home": true,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 427.08
+   },
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "premium": 32.56
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "ml_prob": 0.369,
+    "rule_boost": 0.4,
+    "score": 0.621,
+    "expected_premium": 251.0,
+    "drivers": [
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.453
+     },
+     {
+      "feature": "own_Work",
+      "label": "Already has Work Compensation (Acidentes de Trabalho)",
+      "contribution": 0.382
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.36
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.243
+     },
+     {
+      "feature": "age",
+      "label": "Age 48",
+      "contribution": -0.213
+     }
+    ],
+    "rules": [
+     "Owns their home without home insurance on file"
+    ]
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "ml_prob": 0.511,
+    "rule_boost": 0.0,
+    "score": 0.511,
+    "expected_premium": 194.0,
+    "drivers": [
+     {
+      "feature": "age",
+      "label": "Age 48",
+      "contribution": -0.683
+     },
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.378
+     },
+     {
+      "feature": "own_Work",
+      "label": "Already has Work Compensation (Acidentes de Trabalho)",
+      "contribution": 0.34
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.277
+     },
+     {
+      "feature": "children",
+      "label": "Has children",
+      "contribution": -0.228
+     }
+    ],
+    "rules": []
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "ml_prob": 0.202,
+    "rule_boost": 0.3,
+    "score": 0.442,
+    "expected_premium": 62.0,
+    "drivers": [
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.484
+     },
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.48
+     },
+     {
+      "feature": "own_Work",
+      "label": "Already has Work Compensation (Acidentes de Trabalho)",
+      "contribution": 0.437
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.268
+     },
+     {
+      "feature": "own_Motor",
+      "label": "Already has Motor",
+      "contribution": -0.15
+     }
+    ],
+    "rules": [
+     "Dependants: protect family income"
+    ]
+   }
+  ],
+  "n_products": 2,
+  "premium_total": 459.64,
+  "potential": 282.0
+ },
+ {
+  "id": 9451,
+  "name": "Hugo Lopes",
+  "age": 45,
+  "tenure": 31,
+  "educ": 2,
+  "salary": 3062.0,
+  "area": 1,
+  "children": 1,
+  "has_mortgage": false,
+  "self_employed": false,
+  "owns_home": true,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 499.54
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "ml_prob": 0.29,
+    "rule_boost": 0.4,
+    "score": 0.574,
+    "expected_premium": 251.0,
+    "drivers": [
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.453
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.36
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.306
+     },
+     {
+      "feature": "educ",
+      "label": "Education: High school",
+      "contribution": 0.237
+     },
+     {
+      "feature": "age",
+      "label": "Age 45",
+      "contribution": -0.201
+     }
+    ],
+    "rules": [
+     "Owns their home without home insurance on file"
+    ]
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "ml_prob": 0.413,
+    "rule_boost": 0.0,
+    "score": 0.413,
+    "expected_premium": 194.0,
+    "drivers": [
+     {
+      "feature": "age",
+      "label": "Age 45",
+      "contribution": -0.592
+     },
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.378
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.277
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.272
+     },
+     {
+      "feature": "children",
+      "label": "Has children",
+      "contribution": -0.228
+     }
+    ],
+    "rules": []
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "ml_prob": 0.146,
+    "rule_boost": 0.3,
+    "score": 0.402,
+    "expected_premium": 62.0,
+    "drivers": [
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.484
+     },
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.48
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.35
+     },
+     {
+      "feature": "educ",
+      "label": "Education: High school",
+      "contribution": 0.261
+     },
+     {
+      "feature": "own_Motor",
+      "label": "Already has Motor",
+      "contribution": -0.15
+     }
+    ],
+    "rules": [
+     "Dependants: protect family income"
+    ]
+   },
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "ml_prob": 0.17,
+    "rule_boost": 0.0,
+    "score": 0.17,
+    "expected_premium": 60.0,
+    "drivers": [
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.483
+     },
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.422
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.356
+     },
+     {
+      "feature": "educ",
+      "label": "Education: High school",
+      "contribution": 0.271
+     },
+     {
+      "feature": "age",
+      "label": "Age 45",
+      "contribution": -0.19
+     }
+    ],
+    "rules": []
+   }
+  ],
+  "n_products": 1,
+  "premium_total": 499.54,
+  "potential": 259.0
+ },
+ {
+  "id": 4836,
+  "name": "Marta Rodrigues",
+  "age": 42,
+  "tenure": 31,
+  "educ": 3,
+  "salary": 1587.0,
+  "area": 3,
+  "children": 1,
+  "has_mortgage": true,
+  "self_employed": false,
+  "owns_home": true,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 456.53
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "premium": 129.69
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "ml_prob": 0.376,
+    "rule_boost": 0.7,
+    "score": 0.813,
+    "expected_premium": 251.0,
+    "drivers": [
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.36
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.306
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.243
+     },
+     {
+      "feature": "own_Health",
+      "label": "Already has Health (Saúde)",
+      "contribution": 0.179
+     },
+     {
+      "feature": "age",
+      "label": "Age 42",
+      "contribution": -0.177
+     }
+    ],
+    "rules": [
+     "Has a mortgage: banks normally require multirriscos habitação",
+     "Owns their home without home insurance on file"
+    ]
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "ml_prob": 0.183,
+    "rule_boost": 0.65,
+    "score": 0.714,
+    "expected_premium": 62.0,
+    "drivers": [
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.48
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.35
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.268
+     },
+     {
+      "feature": "own_Health",
+      "label": "Already has Health (Saúde)",
+      "contribution": 0.191
+     },
+     {
+      "feature": "own_Motor",
+      "label": "Already has Motor",
+      "contribution": -0.15
+     }
+    ],
+    "rules": [
+     "Has a mortgage (crédito habitação): banks normally require life cover",
+     "Dependants: protect family income"
+    ]
+   },
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "ml_prob": 0.179,
+    "rule_boost": 0.0,
+    "score": 0.179,
+    "expected_premium": 60.0,
+    "drivers": [
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.422
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.356
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.279
+     },
+     {
+      "feature": "own_Health",
+      "label": "Already has Health (Saúde)",
+      "contribution": 0.19
+     },
+     {
+      "feature": "own_Motor",
+      "label": "Already has Motor",
+      "contribution": -0.157
+     }
+    ],
+    "rules": []
+   }
+  ],
+  "n_products": 2,
+  "premium_total": 586.22,
+  "potential": 259.0
+ },
+ {
+  "id": 5845,
+  "name": "Rita Mendes",
+  "age": 25,
+  "tenure": 30,
+  "educ": 3,
+  "salary": 1113.0,
+  "area": 2,
+  "children": 1,
+  "has_mortgage": false,
+  "self_employed": false,
+  "owns_home": false,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 366.07
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "ml_prob": 0.715,
+    "rule_boost": 0.0,
+    "score": 0.715,
+    "expected_premium": 194.0,
+    "drivers": [
+     {
+      "feature": "age",
+      "label": "Age 25",
+      "contribution": 1.084
+     },
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.378
+     },
+     {
+      "feature": "log_salary",
+      "label": "Income €1,113/month",
+      "contribution": -0.368
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.277
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.272
+     }
+    ],
+    "rules": []
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "ml_prob": 0.147,
+    "rule_boost": 0.3,
+    "score": 0.403,
+    "expected_premium": 62.0,
+    "drivers": [
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.484
+     },
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.48
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.35
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.268
+     },
+     {
+      "feature": "age",
+      "label": "Age 25",
+      "contribution": 0.179
+     }
+    ],
+    "rules": [
+     "Dependants: protect family income"
+    ]
+   },
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "ml_prob": 0.328,
+    "rule_boost": 0.0,
+    "score": 0.328,
+    "expected_premium": 251.0,
+    "drivers": [
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.453
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.36
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.306
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.243
+     },
+     {
+      "feature": "age",
+      "label": "Age 25",
+      "contribution": 0.208
+     }
+    ],
+    "rules": []
+   },
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "ml_prob": 0.145,
+    "rule_boost": 0.0,
+    "score": 0.145,
+    "expected_premium": 60.0,
+    "drivers": [
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.483
+     },
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.422
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.356
+     },
+     {
+      "feature": "age",
+      "label": "Age 25",
+      "contribution": 0.335
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.279
+     }
+    ],
+    "rules": []
+   }
+  ],
+  "n_products": 1,
+  "premium_total": 366.07,
+  "potential": 255.0
+ },
+ {
+  "id": 6937,
+  "name": "Nuno Gonçalves",
+  "age": 48,
+  "tenure": 26,
+  "educ": 3,
+  "salary": 2567.0,
+  "area": 1,
+  "children": 1,
+  "has_mortgage": false,
+  "self_employed": false,
+  "owns_home": true,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 518.43
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "ml_prob": 0.207,
+    "rule_boost": 0.4,
+    "score": 0.524,
+    "expected_premium": 251.0,
+    "drivers": [
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.453
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.36
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.306
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.243
+     },
+     {
+      "feature": "age",
+      "label": "Age 48",
+      "contribution": -0.213
+     }
+    ],
+    "rules": [
+     "Owns their home without home insurance on file"
+    ]
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "ml_prob": 0.41,
+    "rule_boost": 0.0,
+    "score": 0.41,
+    "expected_premium": 194.0,
+    "drivers": [
+     {
+      "feature": "age",
+      "label": "Age 48",
+      "contribution": -0.683
+     },
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.378
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.277
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.272
+     },
+     {
+      "feature": "children",
+      "label": "Has children",
+      "contribution": -0.228
+     }
+    ],
+    "rules": []
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "ml_prob": 0.093,
+    "rule_boost": 0.3,
+    "score": 0.365,
+    "expected_premium": 62.0,
+    "drivers": [
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.484
+     },
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.48
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.35
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.268
+     },
+     {
+      "feature": "own_Motor",
+      "label": "Already has Motor",
+      "contribution": -0.15
+     }
+    ],
+    "rules": [
+     "Dependants: protect family income"
+    ]
+   },
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "ml_prob": 0.1,
+    "rule_boost": 0.0,
+    "score": 0.1,
+    "expected_premium": 60.0,
+    "drivers": [
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.483
+     },
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.422
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.356
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.279
+     },
+     {
+      "feature": "age",
+      "label": "Age 48",
+      "contribution": -0.217
+     }
+    ],
+    "rules": []
+   }
+  ],
+  "n_products": 1,
+  "premium_total": 518.43,
+  "potential": 240.0
+ },
+ {
+  "id": 5603,
+  "name": "João Ferreira",
+  "age": 30,
+  "tenure": 30,
+  "educ": 2,
+  "salary": 1311.0,
+  "area": 3,
+  "children": 1,
+  "has_mortgage": false,
+  "self_employed": false,
+  "owns_home": true,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 162.03
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "premium": 333.84
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "premium": 47.23
+   },
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "premium": 51.9
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "ml_prob": 0.849,
+    "rule_boost": 0.4,
+    "score": 0.91,
+    "expected_premium": 251.0,
+    "drivers": [
+     {
+      "feature": "own_Life",
+      "label": "Already has Life (Vida)",
+      "contribution": 0.437
+     },
+     {
+      "feature": "own_Work",
+      "label": "Already has Work Compensation (Acidentes de Trabalho)",
+      "contribution": 0.382
+     },
+     {
+      "feature": "educ",
+      "label": "Education: High school",
+      "contribution": 0.237
+     },
+     {
+      "feature": "own_Health",
+      "label": "Already has Health (Saúde)",
+      "contribution": 0.179
+     },
+     {
+      "feature": "log_salary",
+      "label": "Income €1,311/month",
+      "contribution": 0.119
+     }
+    ],
+    "rules": [
+     "Owns their home without home insurance on file"
+    ]
+   }
+  ],
+  "n_products": 4,
+  "premium_total": 595.0,
+  "potential": 228.0
+ },
+ {
+  "id": 4328,
+  "name": "Miguel Martins",
+  "age": 34,
+  "tenure": 31,
+  "educ": 2,
+  "salary": 1597.0,
+  "area": 1,
+  "children": 1,
+  "has_mortgage": false,
+  "self_employed": false,
+  "owns_home": true,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 257.27
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "premium": 192.48
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "premium": 71.68
+   },
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "premium": 46.01
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "ml_prob": 0.819,
+    "rule_boost": 0.4,
+    "score": 0.892,
+    "expected_premium": 251.0,
+    "drivers": [
+     {
+      "feature": "own_Life",
+      "label": "Already has Life (Vida)",
+      "contribution": 0.437
+     },
+     {
+      "feature": "own_Work",
+      "label": "Already has Work Compensation (Acidentes de Trabalho)",
+      "contribution": 0.382
+     },
+     {
+      "feature": "educ",
+      "label": "Education: High school",
+      "contribution": 0.237
+     },
+     {
+      "feature": "own_Health",
+      "label": "Already has Health (Saúde)",
+      "contribution": 0.179
+     },
+     {
+      "feature": "own_Motor",
+      "label": "Already has Motor",
+      "contribution": -0.101
+     }
+    ],
+    "rules": [
+     "Owns their home without home insurance on file"
+    ]
+   }
+  ],
+  "n_products": 4,
+  "premium_total": 567.44,
+  "potential": 224.0
+ },
+ {
+  "id": 2341,
+  "name": "Diogo Ribeiro",
+  "age": 22,
+  "tenure": 24,
+  "educ": 2,
+  "salary": 1537.0,
+  "area": 4,
+  "children": 1,
+  "has_mortgage": false,
+  "self_employed": false,
+  "owns_home": false,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 249.16
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "premium": 140.36
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "premium": 104.13
+   },
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "premium": 81.46
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "ml_prob": 0.877,
+    "rule_boost": 0.0,
+    "score": 0.877,
+    "expected_premium": 251.0,
+    "drivers": [
+     {
+      "feature": "own_Life",
+      "label": "Already has Life (Vida)",
+      "contribution": 0.437
+     },
+     {
+      "feature": "own_Work",
+      "label": "Already has Work Compensation (Acidentes de Trabalho)",
+      "contribution": 0.382
+     },
+     {
+      "feature": "age",
+      "label": "Age 22",
+      "contribution": 0.319
+     },
+     {
+      "feature": "educ",
+      "label": "Education: High school",
+      "contribution": 0.237
+     },
+     {
+      "feature": "own_Health",
+      "label": "Already has Health (Saúde)",
+      "contribution": 0.179
+     }
+    ],
+    "rules": []
+   }
+  ],
+  "n_products": 4,
+  "premium_total": 575.11,
+  "potential": 220.0
+ },
+ {
+  "id": 40,
+  "name": "Rui Alves",
+  "age": 78,
+  "tenure": 36,
+  "educ": 3,
+  "salary": 3858.0,
+  "area": 1,
+  "children": 0,
+  "has_mortgage": false,
+  "self_employed": false,
+  "owns_home": true,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 334.84
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "premium": 207.04
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "ml_prob": 0.506,
+    "rule_boost": 0.4,
+    "score": 0.704,
+    "expected_premium": 251.0,
+    "drivers": [
+     {
+      "feature": "age",
+      "label": "Age 78",
+      "contribution": 0.386
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.36
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.306
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.243
+     },
+     {
+      "feature": "own_Health",
+      "label": "Already has Health (Saúde)",
+      "contribution": 0.179
+     }
+    ],
+    "rules": [
+     "Owns their home without home insurance on file"
+    ]
+   },
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "ml_prob": 0.302,
+    "rule_boost": 0.0,
+    "score": 0.302,
+    "expected_premium": 60.0,
+    "drivers": [
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.422
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.356
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.279
+     },
+     {
+      "feature": "age",
+      "label": "Age 78",
+      "contribution": 0.241
+     },
+     {
+      "feature": "own_Health",
+      "label": "Already has Health (Saúde)",
+      "contribution": 0.19
+     }
+    ],
+    "rules": []
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "ml_prob": 0.276,
+    "rule_boost": 0.0,
+    "score": 0.276,
+    "expected_premium": 62.0,
+    "drivers": [
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.48
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.35
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.268
+     },
+     {
+      "feature": "children",
+      "label": "No children",
+      "contribution": 0.262
+     },
+     {
+      "feature": "age",
+      "label": "Age 78",
+      "contribution": 0.2
+     }
+    ],
+    "rules": []
+   }
+  ],
+  "n_products": 2,
+  "premium_total": 541.88,
+  "potential": 212.0
+ },
+ {
+  "id": 147,
+  "name": "Joana Moreira",
+  "age": 33,
+  "tenure": 24,
+  "educ": 3,
+  "salary": 2342.0,
+  "area": 4,
+  "children": 1,
+  "has_mortgage": false,
+  "self_employed": true,
+  "owns_home": true,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 272.72
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "premium": 177.7
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "premium": 48.12
+   },
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "premium": 57.79
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "ml_prob": 0.74,
+    "rule_boost": 0.4,
+    "score": 0.844,
+    "expected_premium": 251.0,
+    "drivers": [
+     {
+      "feature": "own_Life",
+      "label": "Already has Life (Vida)",
+      "contribution": 0.437
+     },
+     {
+      "feature": "own_Work",
+      "label": "Already has Work Compensation (Acidentes de Trabalho)",
+      "contribution": 0.382
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.243
+     },
+     {
+      "feature": "own_Health",
+      "label": "Already has Health (Saúde)",
+      "contribution": 0.179
+     },
+     {
+      "feature": "own_Motor",
+      "label": "Already has Motor",
+      "contribution": -0.101
+     }
+    ],
+    "rules": [
+     "Owns their home without home insurance on file"
+    ]
+   }
+  ],
+  "n_products": 4,
+  "premium_total": 556.33,
+  "potential": 212.0
+ },
+ {
+  "id": 6224,
+  "name": "Maria Gonçalves",
+  "age": 40,
+  "tenure": 28,
+  "educ": 3,
+  "salary": 2318.0,
+  "area": 1,
+  "children": 1,
+  "has_mortgage": false,
+  "self_employed": false,
+  "owns_home": true,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 361.4
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "premium": 189.48
+   },
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "premium": 32.56
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "ml_prob": 0.513,
+    "rule_boost": 0.4,
+    "score": 0.708,
+    "expected_premium": 251.0,
+    "drivers": [
+     {
+      "feature": "own_Work",
+      "label": "Already has Work Compensation (Acidentes de Trabalho)",
+      "contribution": 0.382
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.36
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.243
+     },
+     {
+      "feature": "own_Health",
+      "label": "Already has Health (Saúde)",
+      "contribution": 0.179
+     },
+     {
+      "feature": "age",
+      "label": "Age 40",
+      "contribution": -0.153
+     }
+    ],
+    "rules": [
+     "Owns their home without home insurance on file"
+    ]
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "ml_prob": 0.322,
+    "rule_boost": 0.3,
+    "score": 0.526,
+    "expected_premium": 62.0,
+    "drivers": [
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.48
+     },
+     {
+      "feature": "own_Work",
+      "label": "Already has Work Compensation (Acidentes de Trabalho)",
+      "contribution": 0.437
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.268
+     },
+     {
+      "feature": "own_Health",
+      "label": "Already has Health (Saúde)",
+      "contribution": 0.191
+     },
+     {
+      "feature": "own_Motor",
+      "label": "Already has Motor",
+      "contribution": -0.15
+     }
+    ],
+    "rules": [
+     "Dependants: protect family income"
+    ]
+   }
+  ],
+  "n_products": 3,
+  "premium_total": 583.44,
+  "potential": 210.0
+ },
+ {
+  "id": 1571,
+  "name": "Patrícia Pereira",
+  "age": 48,
+  "tenure": 28,
+  "educ": 2,
+  "salary": 2034.0,
+  "area": 4,
+  "children": 0,
+  "has_mortgage": false,
+  "self_employed": false,
+  "owns_home": false,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 357.29
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "premium": 135.58
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "premium": 63.9
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "ml_prob": 0.713,
+    "rule_boost": 0.0,
+    "score": 0.713,
+    "expected_premium": 251.0,
+    "drivers": [
+     {
+      "feature": "own_Life",
+      "label": "Already has Life (Vida)",
+      "contribution": 0.437
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.306
+     },
+     {
+      "feature": "educ",
+      "label": "Education: High school",
+      "contribution": 0.237
+     },
+     {
+      "feature": "age",
+      "label": "Age 48",
+      "contribution": -0.213
+     },
+     {
+      "feature": "own_Health",
+      "label": "Already has Health (Saúde)",
+      "contribution": 0.179
+     }
+    ],
+    "rules": []
+   },
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "ml_prob": 0.48,
+    "rule_boost": 0.0,
+    "score": 0.48,
+    "expected_premium": 60.0,
+    "drivers": [
+     {
+      "feature": "own_Life",
+      "label": "Already has Life (Vida)",
+      "contribution": 0.433
+     },
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.422
+     },
+     {
+      "feature": "educ",
+      "label": "Education: High school",
+      "contribution": 0.271
+     },
+     {
+      "feature": "age",
+      "label": "Age 48",
+      "contribution": -0.217
+     },
+     {
+      "feature": "own_Health",
+      "label": "Already has Health (Saúde)",
+      "contribution": 0.19
+     }
+    ],
+    "rules": []
+   }
+  ],
+  "n_products": 3,
+  "premium_total": 556.77,
+  "potential": 208.0
+ },
+ {
+  "id": 1464,
+  "name": "Hugo Costa",
+  "age": 48,
+  "tenure": 39,
+  "educ": 1,
+  "salary": 2685.0,
+  "area": 3,
+  "children": 0,
+  "has_mortgage": true,
+  "self_employed": false,
+  "owns_home": false,
+  "products": [
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "premium": 931.3
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "premium": 140.47
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "premium": 30.34
+   },
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "premium": 156.92
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "ml_prob": 0.609,
+    "rule_boost": 0.0,
+    "score": 0.609,
+    "expected_premium": 333.0,
+    "drivers": [
+     {
+      "feature": "educ",
+      "label": "Education: Basic",
+      "contribution": -1.26
+     },
+     {
+      "feature": "age",
+      "label": "Age 48",
+      "contribution": 0.982
+     },
+     {
+      "feature": "children",
+      "label": "No children",
+      "contribution": -0.665
+     },
+     {
+      "feature": "own_Work",
+      "label": "Already has Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.605
+     },
+     {
+      "feature": "own_Life",
+      "label": "Already has Life (Vida)",
+      "contribution": -0.554
+     }
+    ],
+    "rules": []
+   }
+  ],
+  "n_products": 4,
+  "premium_total": 1259.03,
+  "potential": 203.0
+ },
+ {
+  "id": 5798,
+  "name": "Rui Alves",
+  "age": 30,
+  "tenure": 26,
+  "educ": 1,
+  "salary": 760.0,
+  "area": 4,
+  "children": 1,
+  "has_mortgage": true,
+  "self_employed": false,
+  "owns_home": true,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 336.84
+   },
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "premium": 368.4
+   },
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "premium": 67.57
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "ml_prob": 0.706,
+    "rule_boost": 0.65,
+    "score": 0.897,
+    "expected_premium": 62.0,
+    "drivers": [
+     {
+      "feature": "educ",
+      "label": "Education: Basic",
+      "contribution": 0.79
+     },
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.484
+     },
+     {
+      "feature": "own_Work",
+      "label": "Already has Work Compensation (Acidentes de Trabalho)",
+      "contribution": 0.437
+     },
+     {
+      "feature": "own_Household",
+      "label": "Already has Household (Multirriscos Habitação)",
+      "contribution": 0.344
+     },
+     {
+      "feature": "log_salary",
+      "label": "Income €760/month",
+      "contribution": 0.178
+     }
+    ],
+    "rules": [
+     "Has a mortgage (crédito habitação): banks normally require life cover",
+     "Dependants: protect family income"
+    ]
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "ml_prob": 0.754,
+    "rule_boost": 0.0,
+    "score": 0.754,
+    "expected_premium": 194.0,
+    "drivers": [
+     {
+      "feature": "log_salary",
+      "label": "Income €760/month",
+      "contribution": -0.563
+     },
+     {
+      "feature": "age",
+      "label": "Age 30",
+      "contribution": 0.49
+     },
+     {
+      "feature": "own_Work",
+      "label": "Already has Work Compensation (Acidentes de Trabalho)",
+      "contribution": 0.34
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.277
+     },
+     {
+      "feature": "own_Household",
+      "label": "Already has Household (Multirriscos Habitação)",
+      "contribution": 0.271
+     }
+    ],
+    "rules": []
+   }
+  ],
+  "n_products": 3,
+  "premium_total": 772.81,
+  "potential": 202.0
+ },
+ {
+  "id": 4389,
+  "name": "Hugo Gomes",
+  "age": 45,
+  "tenure": 22,
+  "educ": 3,
+  "salary": 2118.0,
+  "area": 4,
+  "children": 1,
+  "has_mortgage": false,
+  "self_employed": false,
+  "owns_home": true,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 415.19
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "premium": 122.69
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "ml_prob": 0.356,
+    "rule_boost": 0.4,
+    "score": 0.614,
+    "expected_premium": 251.0,
+    "drivers": [
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.36
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.306
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.243
+     },
+     {
+      "feature": "age",
+      "label": "Age 45",
+      "contribution": -0.201
+     },
+     {
+      "feature": "own_Health",
+      "label": "Already has Health (Saúde)",
+      "contribution": 0.179
+     }
+    ],
+    "rules": [
+     "Owns their home without home insurance on file"
+    ]
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "ml_prob": 0.186,
+    "rule_boost": 0.3,
+    "score": 0.43,
+    "expected_premium": 62.0,
+    "drivers": [
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.48
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.35
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.268
+     },
+     {
+      "feature": "own_Health",
+      "label": "Already has Health (Saúde)",
+      "contribution": 0.191
+     },
+     {
+      "feature": "own_Motor",
+      "label": "Already has Motor",
+      "contribution": -0.15
+     }
+    ],
+    "rules": [
+     "Dependants: protect family income"
+    ]
+   },
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "ml_prob": 0.17,
+    "rule_boost": 0.0,
+    "score": 0.17,
+    "expected_premium": 60.0,
+    "drivers": [
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.422
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.356
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.279
+     },
+     {
+      "feature": "age",
+      "label": "Age 45",
+      "contribution": -0.19
+     },
+     {
+      "feature": "own_Health",
+      "label": "Already has Health (Saúde)",
+      "contribution": 0.19
+     }
+    ],
+    "rules": []
+   }
+  ],
+  "n_products": 2,
+  "premium_total": 537.88,
+  "potential": 191.0
+ },
+ {
+  "id": 3054,
+  "name": "Rui Marques",
+  "age": 30,
+  "tenure": 20,
+  "educ": 2,
+  "salary": 2054.0,
+  "area": 4,
+  "children": 1,
+  "has_mortgage": true,
+  "self_employed": true,
+  "owns_home": true,
+  "products": [
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "premium": 349.5
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "premium": 294.39
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "premium": 54.9
+   },
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "premium": 59.12
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "ml_prob": 0.575,
+    "rule_boost": 0.0,
+    "score": 0.575,
+    "expected_premium": 333.0,
+    "drivers": [
+     {
+      "feature": "age",
+      "label": "Age 30",
+      "contribution": -0.8
+     },
+     {
+      "feature": "own_Work",
+      "label": "Already has Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.605
+     },
+     {
+      "feature": "own_Life",
+      "label": "Already has Life (Vida)",
+      "contribution": -0.554
+     },
+     {
+      "feature": "educ",
+      "label": "Education: High school",
+      "contribution": -0.416
+     },
+     {
+      "feature": "own_Household",
+      "label": "Already has Household (Multirriscos Habitação)",
+      "contribution": -0.303
+     }
+    ],
+    "rules": []
+   }
+  ],
+  "n_products": 4,
+  "premium_total": 757.91,
+  "potential": 191.0
+ },
+ {
+  "id": 762,
+  "name": "João Ferreira",
+  "age": 24,
+  "tenure": 32,
+  "educ": 2,
+  "salary": 1476.0,
+  "area": 3,
+  "children": 1,
+  "has_mortgage": false,
+  "self_employed": false,
+  "owns_home": false,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 190.59
+   },
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "premium": 666.8
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "premium": 157.14
+   },
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "premium": 55.12
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "ml_prob": 0.949,
+    "rule_boost": 0.0,
+    "score": 0.949,
+    "expected_premium": 194.0,
+    "drivers": [
+     {
+      "feature": "age",
+      "label": "Age 24",
+      "contribution": 1.217
+     },
+     {
+      "feature": "own_Work",
+      "label": "Already has Work Compensation (Acidentes de Trabalho)",
+      "contribution": 0.34
+     },
+     {
+      "feature": "own_Life",
+      "label": "Already has Life (Vida)",
+      "contribution": 0.337
+     },
+     {
+      "feature": "own_Household",
+      "label": "Already has Household (Multirriscos Habitação)",
+      "contribution": 0.271
+     },
+     {
+      "feature": "children",
+      "label": "Has children",
+      "contribution": -0.228
+     }
+    ],
+    "rules": []
+   }
+  ],
+  "n_products": 4,
+  "premium_total": 1069.65,
+  "potential": 184.0
+ },
+ {
+  "id": 1013,
+  "name": "Luís Mendes",
+  "age": 73,
+  "tenure": 28,
+  "educ": 2,
+  "salary": 3748.0,
+  "area": 1,
+  "children": 0,
+  "has_mortgage": false,
+  "self_employed": false,
+  "owns_home": true,
+  "products": [
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "premium": 392.85
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "premium": 234.49
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "premium": 81.46
+   },
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "premium": 50.9
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "ml_prob": 0.548,
+    "rule_boost": 0.0,
+    "score": 0.548,
+    "expected_premium": 333.0,
+    "drivers": [
+     {
+      "feature": "children",
+      "label": "No children",
+      "contribution": -0.665
+     },
+     {
+      "feature": "own_Work",
+      "label": "Already has Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.605
+     },
+     {
+      "feature": "own_Life",
+      "label": "Already has Life (Vida)",
+      "contribution": -0.554
+     },
+     {
+      "feature": "educ",
+      "label": "Education: High school",
+      "contribution": -0.416
+     },
+     {
+      "feature": "own_Household",
+      "label": "Already has Household (Multirriscos Habitação)",
+      "contribution": -0.303
+     }
+    ],
+    "rules": []
+   }
+  ],
+  "n_products": 4,
+  "premium_total": 759.7,
+  "potential": 182.0
+ },
+ {
+  "id": 9819,
+  "name": "Beatriz Pinto",
+  "age": 74,
+  "tenure": 26,
+  "educ": 2,
+  "salary": 4170.0,
+  "area": 4,
+  "children": 1,
+  "has_mortgage": false,
+  "self_employed": false,
+  "owns_home": true,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 349.51
+   },
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "premium": 241.7
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "premium": 55.01
+   },
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "premium": 41.23
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "ml_prob": 0.928,
+    "rule_boost": 0.0,
+    "score": 0.928,
+    "expected_premium": 194.0,
+    "drivers": [
+     {
+      "feature": "own_Work",
+      "label": "Already has Work Compensation (Acidentes de Trabalho)",
+      "contribution": 0.34
+     },
+     {
+      "feature": "own_Life",
+      "label": "Already has Life (Vida)",
+      "contribution": 0.337
+     },
+     {
+      "feature": "log_salary",
+      "label": "Income €4,170/month",
+      "contribution": 0.306
+     },
+     {
+      "feature": "age",
+      "label": "Age 74",
+      "contribution": 0.29
+     },
+     {
+      "feature": "own_Household",
+      "label": "Already has Household (Multirriscos Habitação)",
+      "contribution": 0.271
+     }
+    ],
+    "rules": []
+   }
+  ],
+  "n_products": 4,
+  "premium_total": 687.45,
+  "potential": 180.0
+ },
+ {
+  "id": 178,
+  "name": "Pedro Pinto",
+  "age": 53,
+  "tenure": 29,
+  "educ": 2,
+  "salary": 2103.0,
+  "area": 3,
+  "children": 1,
+  "has_mortgage": false,
+  "self_employed": false,
+  "owns_home": false,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 455.42
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "ml_prob": 0.152,
+    "rule_boost": 0.3,
+    "score": 0.406,
+    "expected_premium": 62.0,
+    "drivers": [
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.484
+     },
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.48
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.35
+     },
+     {
+      "feature": "educ",
+      "label": "Education: High school",
+      "contribution": 0.261
+     },
+     {
+      "feature": "own_Motor",
+      "label": "Already has Motor",
+      "contribution": -0.15
+     }
+    ],
+    "rules": [
+     "Dependants: protect family income"
+    ]
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "ml_prob": 0.329,
+    "rule_boost": 0.0,
+    "score": 0.329,
+    "expected_premium": 194.0,
+    "drivers": [
+     {
+      "feature": "age",
+      "label": "Age 53",
+      "contribution": -0.741
+     },
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.378
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.277
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.272
+     },
+     {
+      "feature": "children",
+      "label": "Has children",
+      "contribution": -0.228
+     }
+    ],
+    "rules": []
+   },
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "ml_prob": 0.323,
+    "rule_boost": 0.0,
+    "score": 0.323,
+    "expected_premium": 251.0,
+    "drivers": [
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.453
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.36
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.306
+     },
+     {
+      "feature": "educ",
+      "label": "Education: High school",
+      "contribution": 0.237
+     },
+     {
+      "feature": "age",
+      "label": "Age 53",
+      "contribution": -0.203
+     }
+    ],
+    "rules": []
+   },
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "ml_prob": 0.15,
+    "rule_boost": 0.0,
+    "score": 0.15,
+    "expected_premium": 60.0,
+    "drivers": [
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.483
+     },
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.422
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.356
+     },
+     {
+      "feature": "educ",
+      "label": "Education: High school",
+      "contribution": 0.271
+     },
+     {
+      "feature": "age",
+      "label": "Age 53",
+      "contribution": -0.233
+     }
+    ],
+    "rules": []
+   }
+  ],
+  "n_products": 1,
+  "premium_total": 455.42,
+  "potential": 179.0
+ },
+ {
+  "id": 9147,
+  "name": "Inês Martins",
+  "age": 40,
+  "tenure": 35,
+  "educ": 3,
+  "salary": 2197.0,
+  "area": 4,
+  "children": 1,
+  "has_mortgage": false,
+  "self_employed": false,
+  "owns_home": false,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 487.98
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "ml_prob": 0.459,
+    "rule_boost": 0.0,
+    "score": 0.459,
+    "expected_premium": 194.0,
+    "drivers": [
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.378
+     },
+     {
+      "feature": "age",
+      "label": "Age 40",
+      "contribution": -0.348
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.277
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.272
+     },
+     {
+      "feature": "children",
+      "label": "Has children",
+      "contribution": -0.228
+     }
+    ],
+    "rules": []
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "ml_prob": 0.106,
+    "rule_boost": 0.3,
+    "score": 0.374,
+    "expected_premium": 62.0,
+    "drivers": [
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.484
+     },
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.48
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.35
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.268
+     },
+     {
+      "feature": "own_Motor",
+      "label": "Already has Motor",
+      "contribution": -0.15
+     }
+    ],
+    "rules": [
+     "Dependants: protect family income"
+    ]
+   },
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "ml_prob": 0.232,
+    "rule_boost": 0.0,
+    "score": 0.232,
+    "expected_premium": 251.0,
+    "drivers": [
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.453
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.36
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.306
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.243
+     },
+     {
+      "feature": "age",
+      "label": "Age 40",
+      "contribution": -0.153
+     }
+    ],
+    "rules": []
+   },
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "ml_prob": 0.109,
+    "rule_boost": 0.0,
+    "score": 0.109,
+    "expected_premium": 60.0,
+    "drivers": [
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.483
+     },
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.422
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.356
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.279
+     },
+     {
+      "feature": "own_Motor",
+      "label": "Already has Motor",
+      "contribution": -0.157
+     }
+    ],
+    "rules": []
+   }
+  ],
+  "n_products": 1,
+  "premium_total": 487.98,
+  "potential": 177.0
+ },
+ {
+  "id": 5393,
+  "name": "Marta Lopes",
+  "age": 36,
+  "tenure": 31,
+  "educ": 4,
+  "salary": 1563.0,
+  "area": 3,
+  "children": 1,
+  "has_mortgage": false,
+  "self_employed": false,
+  "owns_home": false,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 527.99
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "ml_prob": 0.526,
+    "rule_boost": 0.0,
+    "score": 0.526,
+    "expected_premium": 194.0,
+    "drivers": [
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.378
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.277
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.272
+     },
+     {
+      "feature": "educ",
+      "label": "Education: PhD",
+      "contribution": 0.229
+     },
+     {
+      "feature": "children",
+      "label": "Has children",
+      "contribution": -0.228
+     }
+    ],
+    "rules": []
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "ml_prob": 0.067,
+    "rule_boost": 0.3,
+    "score": 0.347,
+    "expected_premium": 62.0,
+    "drivers": [
+     {
+      "feature": "educ",
+      "label": "Education: PhD",
+      "contribution": -0.798
+     },
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.484
+     },
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.48
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.35
+     },
+     {
+      "feature": "own_Motor",
+      "label": "Already has Motor",
+      "contribution": -0.15
+     }
+    ],
+    "rules": [
+     "Dependants: protect family income"
+    ]
+   },
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "ml_prob": 0.179,
+    "rule_boost": 0.0,
+    "score": 0.179,
+    "expected_premium": 251.0,
+    "drivers": [
+     {
+      "feature": "educ",
+      "label": "Education: PhD",
+      "contribution": -0.723
+     },
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.453
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.36
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.306
+     },
+     {
+      "feature": "own_Motor",
+      "label": "Already has Motor",
+      "contribution": -0.101
+     }
+    ],
+    "rules": []
+   },
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "ml_prob": 0.068,
+    "rule_boost": 0.0,
+    "score": 0.068,
+    "expected_premium": 60.0,
+    "drivers": [
+     {
+      "feature": "educ",
+      "label": "Education: PhD",
+      "contribution": -0.829
+     },
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.483
+     },
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.422
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.356
+     },
+     {
+      "feature": "own_Motor",
+      "label": "Already has Motor",
+      "contribution": -0.157
+     }
+    ],
+    "rules": []
+   }
+  ],
+  "n_products": 1,
+  "premium_total": 527.99,
+  "potential": 173.0
+ },
+ {
+  "id": 7181,
+  "name": "Catarina Oliveira",
+  "age": 61,
+  "tenure": 26,
+  "educ": 3,
+  "salary": 3421.0,
+  "area": 1,
+  "children": 1,
+  "has_mortgage": false,
+  "self_employed": false,
+  "owns_home": false,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 470.31
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "ml_prob": 0.469,
+    "rule_boost": 0.0,
+    "score": 0.469,
+    "expected_premium": 194.0,
+    "drivers": [
+     {
+      "feature": "age",
+      "label": "Age 61",
+      "contribution": -0.591
+     },
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.378
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.277
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.272
+     },
+     {
+      "feature": "children",
+      "label": "Has children",
+      "contribution": -0.228
+     }
+    ],
+    "rules": []
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "ml_prob": 0.093,
+    "rule_boost": 0.3,
+    "score": 0.365,
+    "expected_premium": 62.0,
+    "drivers": [
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.484
+     },
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.48
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.35
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.268
+     },
+     {
+      "feature": "own_Motor",
+      "label": "Already has Motor",
+      "contribution": -0.15
+     }
+    ],
+    "rules": [
+     "Dependants: protect family income"
+    ]
+   },
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "ml_prob": 0.213,
+    "rule_boost": 0.0,
+    "score": 0.213,
+    "expected_premium": 251.0,
+    "drivers": [
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.453
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.36
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.306
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.243
+     },
+     {
+      "feature": "age",
+      "label": "Age 61",
+      "contribution": -0.113
+     }
+    ],
+    "rules": []
+   },
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "ml_prob": 0.104,
+    "rule_boost": 0.0,
+    "score": 0.104,
+    "expected_premium": 60.0,
+    "drivers": [
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.483
+     },
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.422
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.356
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.279
+     },
+     {
+      "feature": "age",
+      "label": "Age 61",
+      "contribution": -0.183
+     }
+    ],
+    "rules": []
+   }
+  ],
+  "n_products": 1,
+  "premium_total": 470.31,
+  "potential": 173.0
+ },
+ {
+  "id": 8313,
+  "name": "Joana Pinto",
+  "age": 45,
+  "tenure": 21,
+  "educ": 3,
+  "salary": 2492.0,
+  "area": 4,
+  "children": 1,
+  "has_mortgage": false,
+  "self_employed": false,
+  "owns_home": false,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 532.88
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "ml_prob": 0.427,
+    "rule_boost": 0.0,
+    "score": 0.427,
+    "expected_premium": 194.0,
+    "drivers": [
+     {
+      "feature": "age",
+      "label": "Age 45",
+      "contribution": -0.592
+     },
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.378
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.277
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.272
+     },
+     {
+      "feature": "children",
+      "label": "Has children",
+      "contribution": -0.228
+     }
+    ],
+    "rules": []
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "ml_prob": 0.102,
+    "rule_boost": 0.3,
+    "score": 0.371,
+    "expected_premium": 62.0,
+    "drivers": [
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.484
+     },
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.48
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.35
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.268
+     },
+     {
+      "feature": "own_Motor",
+      "label": "Already has Motor",
+      "contribution": -0.15
+     }
+    ],
+    "rules": [
+     "Dependants: protect family income"
+    ]
+   },
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "ml_prob": 0.221,
+    "rule_boost": 0.0,
+    "score": 0.221,
+    "expected_premium": 251.0,
+    "drivers": [
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.453
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.36
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.306
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.243
+     },
+     {
+      "feature": "age",
+      "label": "Age 45",
+      "contribution": -0.201
+     }
+    ],
+    "rules": []
+   },
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "ml_prob": 0.094,
+    "rule_boost": 0.0,
+    "score": 0.094,
+    "expected_premium": 60.0,
+    "drivers": [
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.483
+     },
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.422
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.356
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.279
+     },
+     {
+      "feature": "age",
+      "label": "Age 45",
+      "contribution": -0.19
+     }
+    ],
+    "rules": []
+   }
+  ],
+  "n_products": 1,
+  "premium_total": 532.88,
+  "potential": 167.0
+ },
+ {
+  "id": 10140,
+  "name": "Bruno Pinto",
+  "age": 45,
+  "tenure": 29,
+  "educ": 3,
+  "salary": 2367.0,
+  "area": 3,
+  "children": 1,
+  "has_mortgage": false,
+  "self_employed": false,
+  "owns_home": false,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 534.21
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "ml_prob": 0.413,
+    "rule_boost": 0.0,
+    "score": 0.413,
+    "expected_premium": 194.0,
+    "drivers": [
+     {
+      "feature": "age",
+      "label": "Age 45",
+      "contribution": -0.592
+     },
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.378
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.277
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.272
+     },
+     {
+      "feature": "children",
+      "label": "Has children",
+      "contribution": -0.228
+     }
+    ],
+    "rules": []
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "ml_prob": 0.095,
+    "rule_boost": 0.3,
+    "score": 0.366,
+    "expected_premium": 62.0,
+    "drivers": [
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.484
+     },
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.48
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.35
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.268
+     },
+     {
+      "feature": "own_Motor",
+      "label": "Already has Motor",
+      "contribution": -0.15
+     }
+    ],
+    "rules": [
+     "Dependants: protect family income"
+    ]
+   },
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "ml_prob": 0.224,
+    "rule_boost": 0.0,
+    "score": 0.224,
+    "expected_premium": 251.0,
+    "drivers": [
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.453
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.36
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.306
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.243
+     },
+     {
+      "feature": "age",
+      "label": "Age 45",
+      "contribution": -0.201
+     }
+    ],
+    "rules": []
+   },
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "ml_prob": 0.096,
+    "rule_boost": 0.0,
+    "score": 0.096,
+    "expected_premium": 60.0,
+    "drivers": [
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.483
+     },
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.422
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.356
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.279
+     },
+     {
+      "feature": "age",
+      "label": "Age 45",
+      "contribution": -0.19
+     }
+    ],
+    "rules": []
+   }
+  ],
+  "n_products": 1,
+  "premium_total": 534.21,
+  "potential": 165.0
+ },
+ {
+  "id": 9051,
+  "name": "Tiago Teixeira",
+  "age": 48,
+  "tenure": 32,
+  "educ": 3,
+  "salary": 2313.0,
+  "area": 1,
+  "children": 1,
+  "has_mortgage": false,
+  "self_employed": false,
+  "owns_home": false,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 528.32
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "ml_prob": 0.392,
+    "rule_boost": 0.0,
+    "score": 0.392,
+    "expected_premium": 194.0,
+    "drivers": [
+     {
+      "feature": "age",
+      "label": "Age 48",
+      "contribution": -0.683
+     },
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.378
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.277
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.272
+     },
+     {
+      "feature": "children",
+      "label": "Has children",
+      "contribution": -0.228
+     }
+    ],
+    "rules": []
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "ml_prob": 0.094,
+    "rule_boost": 0.3,
+    "score": 0.366,
+    "expected_premium": 62.0,
+    "drivers": [
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.484
+     },
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.48
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.35
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.268
+     },
+     {
+      "feature": "own_Motor",
+      "label": "Already has Motor",
+      "contribution": -0.15
+     }
+    ],
+    "rules": [
+     "Dependants: protect family income"
+    ]
+   },
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "ml_prob": 0.209,
+    "rule_boost": 0.0,
+    "score": 0.209,
+    "expected_premium": 251.0,
+    "drivers": [
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.453
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.36
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.306
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.243
+     },
+     {
+      "feature": "age",
+      "label": "Age 48",
+      "contribution": -0.213
+     }
+    ],
+    "rules": []
+   },
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "ml_prob": 0.103,
+    "rule_boost": 0.0,
+    "score": 0.103,
+    "expected_premium": 60.0,
+    "drivers": [
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.483
+     },
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.422
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.356
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.279
+     },
+     {
+      "feature": "age",
+      "label": "Age 48",
+      "contribution": -0.217
+     }
+    ],
+    "rules": []
+   }
+  ],
+  "n_products": 1,
+  "premium_total": 528.32,
+  "potential": 157.0
+ },
+ {
+  "id": 3524,
+  "name": "Diogo Pereira",
+  "age": 45,
+  "tenure": 34,
+  "educ": 2,
+  "salary": 2739.0,
+  "area": 4,
+  "children": 1,
+  "has_mortgage": false,
+  "self_employed": false,
+  "owns_home": false,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 482.98
+   },
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "premium": 123.9
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "ml_prob": 0.551,
+    "rule_boost": 0.0,
+    "score": 0.551,
+    "expected_premium": 194.0,
+    "drivers": [
+     {
+      "feature": "age",
+      "label": "Age 45",
+      "contribution": -0.592
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.277
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.272
+     },
+     {
+      "feature": "own_Household",
+      "label": "Already has Household (Multirriscos Habitação)",
+      "contribution": 0.271
+     },
+     {
+      "feature": "children",
+      "label": "Has children",
+      "contribution": -0.228
+     }
+    ],
+    "rules": []
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "ml_prob": 0.299,
+    "rule_boost": 0.3,
+    "score": 0.51,
+    "expected_premium": 62.0,
+    "drivers": [
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.484
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.35
+     },
+     {
+      "feature": "own_Household",
+      "label": "Already has Household (Multirriscos Habitação)",
+      "contribution": 0.344
+     },
+     {
+      "feature": "educ",
+      "label": "Education: High school",
+      "contribution": 0.261
+     },
+     {
+      "feature": "own_Motor",
+      "label": "Already has Motor",
+      "contribution": -0.15
+     }
+    ],
+    "rules": [
+     "Dependants: protect family income"
+    ]
+   },
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "ml_prob": 0.288,
+    "rule_boost": 0.0,
+    "score": 0.288,
+    "expected_premium": 60.0,
+    "drivers": [
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.483
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.356
+     },
+     {
+      "feature": "own_Household",
+      "label": "Already has Household (Multirriscos Habitação)",
+      "contribution": 0.302
+     },
+     {
+      "feature": "educ",
+      "label": "Education: High school",
+      "contribution": 0.271
+     },
+     {
+      "feature": "age",
+      "label": "Age 45",
+      "contribution": -0.19
+     }
+    ],
+    "rules": []
+   }
+  ],
+  "n_products": 2,
+  "premium_total": 606.88,
+  "potential": 156.0
+ },
+ {
+  "id": 6106,
+  "name": "Inês Sousa",
+  "age": 73,
+  "tenure": 28,
+  "educ": 3,
+  "salary": 3792.0,
+  "area": 2,
+  "children": 0,
+  "has_mortgage": false,
+  "self_employed": false,
+  "owns_home": false,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 339.62
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "premium": 212.93
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "ml_prob": 0.469,
+    "rule_boost": 0.0,
+    "score": 0.469,
+    "expected_premium": 251.0,
+    "drivers": [
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.36
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.306
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.243
+     },
+     {
+      "feature": "age",
+      "label": "Age 73",
+      "contribution": 0.196
+     },
+     {
+      "feature": "own_Health",
+      "label": "Already has Health (Saúde)",
+      "contribution": 0.179
+     }
+    ],
+    "rules": []
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "ml_prob": 0.269,
+    "rule_boost": 0.0,
+    "score": 0.269,
+    "expected_premium": 62.0,
+    "drivers": [
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.48
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.35
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.268
+     },
+     {
+      "feature": "children",
+      "label": "No children",
+      "contribution": 0.262
+     },
+     {
+      "feature": "own_Health",
+      "label": "Already has Health (Saúde)",
+      "contribution": 0.191
+     }
+    ],
+    "rules": []
+   },
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "ml_prob": 0.233,
+    "rule_boost": 0.0,
+    "score": 0.233,
+    "expected_premium": 60.0,
+    "drivers": [
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.422
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.356
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.279
+     },
+     {
+      "feature": "own_Health",
+      "label": "Already has Health (Saúde)",
+      "contribution": 0.19
+     },
+     {
+      "feature": "own_Motor",
+      "label": "Already has Motor",
+      "contribution": -0.157
+     }
+    ],
+    "rules": []
+   }
+  ],
+  "n_products": 2,
+  "premium_total": 552.55,
+  "potential": 148.0
+ },
+ {
+  "id": 4182,
+  "name": "Miguel Teixeira",
+  "age": 49,
+  "tenure": 40,
+  "educ": 2,
+  "salary": 2222.0,
+  "area": 1,
+  "children": 1,
+  "has_mortgage": false,
+  "self_employed": false,
+  "owns_home": false,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 498.87
+   },
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "premium": 147.25
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "ml_prob": 0.286,
+    "rule_boost": 0.3,
+    "score": 0.5,
+    "expected_premium": 62.0,
+    "drivers": [
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.484
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.35
+     },
+     {
+      "feature": "own_Household",
+      "label": "Already has Household (Multirriscos Habitação)",
+      "contribution": 0.344
+     },
+     {
+      "feature": "educ",
+      "label": "Education: High school",
+      "contribution": 0.261
+     },
+     {
+      "feature": "own_Motor",
+      "label": "Already has Motor",
+      "contribution": -0.15
+     }
+    ],
+    "rules": [
+     "Dependants: protect family income"
+    ]
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "ml_prob": 0.497,
+    "rule_boost": 0.0,
+    "score": 0.497,
+    "expected_premium": 194.0,
+    "drivers": [
+     {
+      "feature": "age",
+      "label": "Age 49",
+      "contribution": -0.704
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.277
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.272
+     },
+     {
+      "feature": "own_Household",
+      "label": "Already has Household (Multirriscos Habitação)",
+      "contribution": 0.271
+     },
+     {
+      "feature": "children",
+      "label": "Has children",
+      "contribution": -0.228
+     }
+    ],
+    "rules": []
+   },
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "ml_prob": 0.301,
+    "rule_boost": 0.0,
+    "score": 0.301,
+    "expected_premium": 60.0,
+    "drivers": [
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.483
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.356
+     },
+     {
+      "feature": "own_Household",
+      "label": "Already has Household (Multirriscos Habitação)",
+      "contribution": 0.302
+     },
+     {
+      "feature": "educ",
+      "label": "Education: High school",
+      "contribution": 0.271
+     },
+     {
+      "feature": "age",
+      "label": "Age 49",
+      "contribution": -0.223
+     }
+    ],
+    "rules": []
+   }
+  ],
+  "n_products": 2,
+  "premium_total": 646.12,
+  "potential": 145.0
+ },
+ {
+  "id": 2516,
+  "name": "André Carvalho",
+  "age": 32,
+  "tenure": 20,
+  "educ": 4,
+  "salary": 1393.0,
+  "area": 3,
+  "children": 1,
+  "has_mortgage": false,
+  "self_employed": true,
+  "owns_home": false,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 429.08
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "premium": 122.69
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "ml_prob": 0.129,
+    "rule_boost": 0.6,
+    "score": 0.652,
+    "expected_premium": 60.0,
+    "drivers": [
+     {
+      "feature": "educ",
+      "label": "Education: PhD",
+      "contribution": -0.829
+     },
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.422
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.356
+     },
+     {
+      "feature": "own_Health",
+      "label": "Already has Health (Saúde)",
+      "contribution": 0.19
+     },
+     {
+      "feature": "own_Motor",
+      "label": "Already has Motor",
+      "contribution": -0.157
+     }
+    ],
+    "rules": [
+     "Self-employed: acidentes de trabalho cover is mandatory for trabalhadores independentes"
+    ]
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "ml_prob": 0.135,
+    "rule_boost": 0.3,
+    "score": 0.394,
+    "expected_premium": 62.0,
+    "drivers": [
+     {
+      "feature": "educ",
+      "label": "Education: PhD",
+      "contribution": -0.798
+     },
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.48
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.35
+     },
+     {
+      "feature": "own_Health",
+      "label": "Already has Health (Saúde)",
+      "contribution": 0.191
+     },
+     {
+      "feature": "own_Motor",
+      "label": "Already has Motor",
+      "contribution": -0.15
+     }
+    ],
+    "rules": [
+     "Dependants: protect family income"
+    ]
+   },
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "ml_prob": 0.316,
+    "rule_boost": 0.0,
+    "score": 0.316,
+    "expected_premium": 251.0,
+    "drivers": [
+     {
+      "feature": "educ",
+      "label": "Education: PhD",
+      "contribution": -0.723
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.36
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.306
+     },
+     {
+      "feature": "own_Health",
+      "label": "Already has Health (Saúde)",
+      "contribution": 0.179
+     },
+     {
+      "feature": "log_salary",
+      "label": "Income €1,393/month",
+      "contribution": 0.106
+     }
+    ],
+    "rules": []
+   }
+  ],
+  "n_products": 2,
+  "premium_total": 551.77,
+  "potential": 143.0
+ },
+ {
+  "id": 1772,
+  "name": "Ricardo Teixeira",
+  "age": 50,
+  "tenure": 31,
+  "educ": 4,
+  "salary": 2142.0,
+  "area": 4,
+  "children": 1,
+  "has_mortgage": false,
+  "self_employed": false,
+  "owns_home": false,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 470.09
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "ml_prob": 0.406,
+    "rule_boost": 0.0,
+    "score": 0.406,
+    "expected_premium": 194.0,
+    "drivers": [
+     {
+      "feature": "age",
+      "label": "Age 50",
+      "contribution": -0.72
+     },
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.378
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.277
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.272
+     },
+     {
+      "feature": "educ",
+      "label": "Education: PhD",
+      "contribution": 0.229
+     }
+    ],
+    "rules": []
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "ml_prob": 0.063,
+    "rule_boost": 0.3,
+    "score": 0.344,
+    "expected_premium": 62.0,
+    "drivers": [
+     {
+      "feature": "educ",
+      "label": "Education: PhD",
+      "contribution": -0.798
+     },
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.484
+     },
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.48
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.35
+     },
+     {
+      "feature": "own_Motor",
+      "label": "Already has Motor",
+      "contribution": -0.15
+     }
+    ],
+    "rules": [
+     "Dependants: protect family income"
+    ]
+   },
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "ml_prob": 0.151,
+    "rule_boost": 0.0,
+    "score": 0.151,
+    "expected_premium": 251.0,
+    "drivers": [
+     {
+      "feature": "educ",
+      "label": "Education: PhD",
+      "contribution": -0.723
+     },
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.453
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.36
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.306
+     },
+     {
+      "feature": "age",
+      "label": "Age 50",
+      "contribution": -0.213
+     }
+    ],
+    "rules": []
+   },
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "ml_prob": 0.058,
+    "rule_boost": 0.0,
+    "score": 0.058,
+    "expected_premium": 60.0,
+    "drivers": [
+     {
+      "feature": "educ",
+      "label": "Education: PhD",
+      "contribution": -0.829
+     },
+     {
+      "feature": "own_Health",
+      "label": "Does not have Health (Saúde)",
+      "contribution": -0.483
+     },
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.422
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.356
+     },
+     {
+      "feature": "age",
+      "label": "Age 50",
+      "contribution": -0.228
+     }
+    ],
+    "rules": []
+   }
+  ],
+  "n_products": 1,
+  "premium_total": 470.09,
+  "potential": 141.0
+ },
+ {
+  "id": 4879,
+  "name": "João Teixeira",
+  "age": 51,
+  "tenure": 31,
+  "educ": 3,
+  "salary": 2019.0,
+  "area": 2,
+  "children": 1,
+  "has_mortgage": false,
+  "self_employed": false,
+  "owns_home": false,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 405.52
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "premium": 131.47
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "ml_prob": 0.182,
+    "rule_boost": 0.3,
+    "score": 0.427,
+    "expected_premium": 62.0,
+    "drivers": [
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.48
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.35
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.268
+     },
+     {
+      "feature": "own_Health",
+      "label": "Already has Health (Saúde)",
+      "contribution": 0.191
+     },
+     {
+      "feature": "own_Motor",
+      "label": "Already has Motor",
+      "contribution": -0.15
+     }
+    ],
+    "rules": [
+     "Dependants: protect family income"
+    ]
+   },
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "ml_prob": 0.346,
+    "rule_boost": 0.0,
+    "score": 0.346,
+    "expected_premium": 251.0,
+    "drivers": [
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.36
+     },
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.306
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.243
+     },
+     {
+      "feature": "age",
+      "label": "Age 51",
+      "contribution": -0.212
+     },
+     {
+      "feature": "own_Health",
+      "label": "Already has Health (Saúde)",
+      "contribution": 0.179
+     }
+    ],
+    "rules": []
+   },
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "ml_prob": 0.162,
+    "rule_boost": 0.0,
+    "score": 0.162,
+    "expected_premium": 60.0,
+    "drivers": [
+     {
+      "feature": "own_Household",
+      "label": "Does not have Household (Multirriscos Habitação)",
+      "contribution": -0.422
+     },
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.356
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.279
+     },
+     {
+      "feature": "age",
+      "label": "Age 51",
+      "contribution": -0.231
+     },
+     {
+      "feature": "own_Health",
+      "label": "Already has Health (Saúde)",
+      "contribution": 0.19
+     }
+    ],
+    "rules": []
+   }
+  ],
+  "n_products": 2,
+  "premium_total": 536.99,
+  "potential": 123.0
+ },
+ {
+  "id": 3559,
+  "name": "Luís Gonçalves",
+  "age": 24,
+  "tenure": 31,
+  "educ": 2,
+  "salary": 1248.0,
+  "area": 4,
+  "children": 1,
+  "has_mortgage": false,
+  "self_employed": false,
+  "owns_home": false,
+  "products": [
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "premium": 530.1
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "premium": 185.59
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "premium": 70.68
+   },
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "premium": 174.7
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "ml_prob": 0.3,
+    "rule_boost": 0.0,
+    "score": 0.3,
+    "expected_premium": 333.0,
+    "drivers": [
+     {
+      "feature": "age",
+      "label": "Age 24",
+      "contribution": -1.878
+     },
+     {
+      "feature": "own_Work",
+      "label": "Already has Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.605
+     },
+     {
+      "feature": "own_Life",
+      "label": "Already has Life (Vida)",
+      "contribution": -0.554
+     },
+     {
+      "feature": "educ",
+      "label": "Education: High school",
+      "contribution": -0.416
+     },
+     {
+      "feature": "own_Household",
+      "label": "Already has Household (Multirriscos Habitação)",
+      "contribution": -0.303
+     }
+    ],
+    "rules": []
+   }
+  ],
+  "n_products": 4,
+  "premium_total": 961.07,
+  "potential": 100.0
+ },
+ {
+  "id": 3294,
+  "name": "Miguel Oliveira",
+  "age": 81,
+  "tenure": 25,
+  "educ": 2,
+  "salary": 3859.0,
+  "area": 3,
+  "children": 0,
+  "has_mortgage": false,
+  "self_employed": false,
+  "owns_home": true,
+  "products": [
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "premium": 358.95
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "premium": 178.59
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "premium": 166.03
+   },
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "premium": 50.01
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "ml_prob": 0.25,
+    "rule_boost": 0.0,
+    "score": 0.25,
+    "expected_premium": 333.0,
+    "drivers": [
+     {
+      "feature": "age",
+      "label": "Age 81",
+      "contribution": -1.401
+     },
+     {
+      "feature": "children",
+      "label": "No children",
+      "contribution": -0.665
+     },
+     {
+      "feature": "own_Work",
+      "label": "Already has Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.605
+     },
+     {
+      "feature": "own_Life",
+      "label": "Already has Life (Vida)",
+      "contribution": -0.554
+     },
+     {
+      "feature": "educ",
+      "label": "Education: High school",
+      "contribution": -0.416
+     }
+    ],
+    "rules": []
+   }
+  ],
+  "n_products": 4,
+  "premium_total": 753.58,
+  "potential": 83.0
+ },
+ {
+  "id": 4506,
+  "name": "Rui Carvalho",
+  "age": 35,
+  "tenure": 23,
+  "educ": 2,
+  "salary": 1887.0,
+  "area": 1,
+  "children": 1,
+  "has_mortgage": true,
+  "self_employed": false,
+  "owns_home": true,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 306.28
+   },
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "premium": 151.7
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "premium": 199.37
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "ml_prob": 0.482,
+    "rule_boost": 0.65,
+    "score": 0.819,
+    "expected_premium": 62.0,
+    "drivers": [
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.35
+     },
+     {
+      "feature": "own_Household",
+      "label": "Already has Household (Multirriscos Habitação)",
+      "contribution": 0.344
+     },
+     {
+      "feature": "educ",
+      "label": "Education: High school",
+      "contribution": 0.261
+     },
+     {
+      "feature": "own_Health",
+      "label": "Already has Health (Saúde)",
+      "contribution": 0.191
+     },
+     {
+      "feature": "own_Motor",
+      "label": "Already has Motor",
+      "contribution": -0.15
+     }
+    ],
+    "rules": [
+     "Has a mortgage (crédito habitação): banks normally require life cover",
+     "Dependants: protect family income"
+    ]
+   },
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "ml_prob": 0.486,
+    "rule_boost": 0.0,
+    "score": 0.486,
+    "expected_premium": 60.0,
+    "drivers": [
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.356
+     },
+     {
+      "feature": "own_Household",
+      "label": "Already has Household (Multirriscos Habitação)",
+      "contribution": 0.302
+     },
+     {
+      "feature": "educ",
+      "label": "Education: High school",
+      "contribution": 0.271
+     },
+     {
+      "feature": "own_Health",
+      "label": "Already has Health (Saúde)",
+      "contribution": 0.19
+     },
+     {
+      "feature": "own_Motor",
+      "label": "Already has Motor",
+      "contribution": -0.157
+     }
+    ],
+    "rules": []
+   }
+  ],
+  "n_products": 3,
+  "premium_total": 657.35,
+  "potential": 80.0
+ },
+ {
+  "id": 3763,
+  "name": "Vasco Almeida",
+  "age": 22,
+  "tenure": 30,
+  "educ": 2,
+  "salary": 1533.0,
+  "area": 1,
+  "children": 1,
+  "has_mortgage": false,
+  "self_employed": false,
+  "owns_home": false,
+  "products": [
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "premium": 383.4
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "premium": 131.69
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "premium": 238.6
+   },
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "premium": 37.45
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "ml_prob": 0.215,
+    "rule_boost": 0.0,
+    "score": 0.215,
+    "expected_premium": 333.0,
+    "drivers": [
+     {
+      "feature": "age",
+      "label": "Age 22",
+      "contribution": -2.29
+     },
+     {
+      "feature": "own_Work",
+      "label": "Already has Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.605
+     },
+     {
+      "feature": "own_Life",
+      "label": "Already has Life (Vida)",
+      "contribution": -0.554
+     },
+     {
+      "feature": "educ",
+      "label": "Education: High school",
+      "contribution": -0.416
+     },
+     {
+      "feature": "own_Household",
+      "label": "Already has Household (Multirriscos Habitação)",
+      "contribution": -0.303
+     }
+    ],
+    "rules": []
+   }
+  ],
+  "n_products": 4,
+  "premium_total": 791.14,
+  "potential": 72.0
+ },
+ {
+  "id": 4636,
+  "name": "Diogo Correia",
+  "age": 35,
+  "tenure": 39,
+  "educ": 3,
+  "salary": 2008.0,
+  "area": 4,
+  "children": 1,
+  "has_mortgage": false,
+  "self_employed": false,
+  "owns_home": false,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 419.3
+   },
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "premium": 212.25
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "premium": 126.69
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "ml_prob": 0.365,
+    "rule_boost": 0.3,
+    "score": 0.555,
+    "expected_premium": 62.0,
+    "drivers": [
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.35
+     },
+     {
+      "feature": "own_Household",
+      "label": "Already has Household (Multirriscos Habitação)",
+      "contribution": 0.344
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.268
+     },
+     {
+      "feature": "own_Health",
+      "label": "Already has Health (Saúde)",
+      "contribution": 0.191
+     },
+     {
+      "feature": "own_Motor",
+      "label": "Already has Motor",
+      "contribution": -0.15
+     }
+    ],
+    "rules": [
+     "Dependants: protect family income"
+    ]
+   },
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "ml_prob": 0.361,
+    "rule_boost": 0.0,
+    "score": 0.361,
+    "expected_premium": 60.0,
+    "drivers": [
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.356
+     },
+     {
+      "feature": "own_Household",
+      "label": "Already has Household (Multirriscos Habitação)",
+      "contribution": 0.302
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.279
+     },
+     {
+      "feature": "own_Health",
+      "label": "Already has Health (Saúde)",
+      "contribution": 0.19
+     },
+     {
+      "feature": "own_Motor",
+      "label": "Already has Motor",
+      "contribution": -0.157
+     }
+    ],
+    "rules": []
+   }
+  ],
+  "n_products": 3,
+  "premium_total": 758.24,
+  "potential": 56.0
+ },
+ {
+  "id": 1655,
+  "name": "Rita Alves",
+  "age": 29,
+  "tenure": 22,
+  "educ": 2,
+  "salary": 1390.0,
+  "area": 4,
+  "children": 1,
+  "has_mortgage": true,
+  "self_employed": false,
+  "owns_home": false,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 365.29
+   },
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "premium": 143.35
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "premium": 179.7
+   },
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "premium": 32.56
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "ml_prob": 0.721,
+    "rule_boost": 0.65,
+    "score": 0.902,
+    "expected_premium": 62.0,
+    "drivers": [
+     {
+      "feature": "own_Work",
+      "label": "Already has Work Compensation (Acidentes de Trabalho)",
+      "contribution": 0.437
+     },
+     {
+      "feature": "own_Household",
+      "label": "Already has Household (Multirriscos Habitação)",
+      "contribution": 0.344
+     },
+     {
+      "feature": "educ",
+      "label": "Education: High school",
+      "contribution": 0.261
+     },
+     {
+      "feature": "own_Health",
+      "label": "Already has Health (Saúde)",
+      "contribution": 0.191
+     },
+     {
+      "feature": "own_Motor",
+      "label": "Already has Motor",
+      "contribution": -0.15
+     }
+    ],
+    "rules": [
+     "Has a mortgage (crédito habitação): banks normally require life cover",
+     "Dependants: protect family income"
+    ]
+   }
+  ],
+  "n_products": 4,
+  "premium_total": 720.9,
+  "potential": 56.0
+ },
+ {
+  "id": 3881,
+  "name": "Nuno Teixeira",
+  "age": 38,
+  "tenure": 33,
+  "educ": 3,
+  "salary": 1977.0,
+  "area": 4,
+  "children": 1,
+  "has_mortgage": false,
+  "self_employed": false,
+  "owns_home": true,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 207.93
+   },
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "premium": 335.05
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "premium": 301.28
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "ml_prob": 0.357,
+    "rule_boost": 0.3,
+    "score": 0.55,
+    "expected_premium": 62.0,
+    "drivers": [
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.35
+     },
+     {
+      "feature": "own_Household",
+      "label": "Already has Household (Multirriscos Habitação)",
+      "contribution": 0.344
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.268
+     },
+     {
+      "feature": "own_Health",
+      "label": "Already has Health (Saúde)",
+      "contribution": 0.191
+     },
+     {
+      "feature": "own_Motor",
+      "label": "Already has Motor",
+      "contribution": -0.15
+     }
+    ],
+    "rules": [
+     "Dependants: protect family income"
+    ]
+   },
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "ml_prob": 0.336,
+    "rule_boost": 0.0,
+    "score": 0.336,
+    "expected_premium": 60.0,
+    "drivers": [
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.356
+     },
+     {
+      "feature": "own_Household",
+      "label": "Already has Household (Multirriscos Habitação)",
+      "contribution": 0.302
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.279
+     },
+     {
+      "feature": "own_Health",
+      "label": "Already has Health (Saúde)",
+      "contribution": 0.19
+     },
+     {
+      "feature": "own_Motor",
+      "label": "Already has Motor",
+      "contribution": -0.157
+     }
+    ],
+    "rules": []
+   }
+  ],
+  "n_products": 3,
+  "premium_total": 844.26,
+  "potential": 54.0
+ },
+ {
+  "id": 3574,
+  "name": "Carolina Moreira",
+  "age": 44,
+  "tenure": 41,
+  "educ": 2,
+  "salary": 2234.0,
+  "area": 4,
+  "children": 0,
+  "has_mortgage": false,
+  "self_employed": true,
+  "owns_home": true,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 238.49
+   },
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "premium": 283.4
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "premium": 185.59
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "premium": 80.57
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "ml_prob": 0.682,
+    "rule_boost": 0.6,
+    "score": 0.873,
+    "expected_premium": 60.0,
+    "drivers": [
+     {
+      "feature": "own_Life",
+      "label": "Already has Life (Vida)",
+      "contribution": 0.433
+     },
+     {
+      "feature": "own_Household",
+      "label": "Already has Household (Multirriscos Habitação)",
+      "contribution": 0.302
+     },
+     {
+      "feature": "educ",
+      "label": "Education: High school",
+      "contribution": 0.271
+     },
+     {
+      "feature": "own_Health",
+      "label": "Already has Health (Saúde)",
+      "contribution": 0.19
+     },
+     {
+      "feature": "age",
+      "label": "Age 44",
+      "contribution": -0.177
+     }
+    ],
+    "rules": [
+     "Self-employed: acidentes de trabalho cover is mandatory for trabalhadores independentes"
+    ]
+   }
+  ],
+  "n_products": 4,
+  "premium_total": 788.05,
+  "potential": 52.0
+ },
+ {
+  "id": 8857,
+  "name": "Rita Silva",
+  "age": 57,
+  "tenure": 33,
+  "educ": 3,
+  "salary": 2443.0,
+  "area": 4,
+  "children": 0,
+  "has_mortgage": false,
+  "self_employed": false,
+  "owns_home": true,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 326.95
+   },
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "premium": 172.25
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "premium": 195.26
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "ml_prob": 0.422,
+    "rule_boost": 0.0,
+    "score": 0.422,
+    "expected_premium": 62.0,
+    "drivers": [
+     {
+      "feature": "own_Work",
+      "label": "Does not have Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.35
+     },
+     {
+      "feature": "own_Household",
+      "label": "Already has Household (Multirriscos Habitação)",
+      "contribution": 0.344
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.268
+     },
+     {
+      "feature": "children",
+      "label": "No children",
+      "contribution": 0.262
+     },
+     {
+      "feature": "own_Health",
+      "label": "Already has Health (Saúde)",
+      "contribution": 0.191
+     }
+    ],
+    "rules": []
+   },
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "ml_prob": 0.34,
+    "rule_boost": 0.0,
+    "score": 0.34,
+    "expected_premium": 60.0,
+    "drivers": [
+     {
+      "feature": "own_Life",
+      "label": "Does not have Life (Vida)",
+      "contribution": -0.356
+     },
+     {
+      "feature": "own_Household",
+      "label": "Already has Household (Multirriscos Habitação)",
+      "contribution": 0.302
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.279
+     },
+     {
+      "feature": "age",
+      "label": "Age 57",
+      "contribution": -0.22
+     },
+     {
+      "feature": "own_Health",
+      "label": "Already has Health (Saúde)",
+      "contribution": 0.19
+     }
+    ],
+    "rules": []
+   }
+  ],
+  "n_products": 3,
+  "premium_total": 694.46,
+  "potential": 47.0
+ },
+ {
+  "id": 1033,
+  "name": "Maria Pinto",
+  "age": 64,
+  "tenure": 25,
+  "educ": 2,
+  "salary": 2759.0,
+  "area": 4,
+  "children": 1,
+  "has_mortgage": false,
+  "self_employed": false,
+  "owns_home": true,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 298.39
+   },
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "premium": 368.95
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "premium": 149.25
+   },
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "premium": 60.01
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "ml_prob": 0.664,
+    "rule_boost": 0.3,
+    "score": 0.765,
+    "expected_premium": 62.0,
+    "drivers": [
+     {
+      "feature": "own_Work",
+      "label": "Already has Work Compensation (Acidentes de Trabalho)",
+      "contribution": 0.437
+     },
+     {
+      "feature": "own_Household",
+      "label": "Already has Household (Multirriscos Habitação)",
+      "contribution": 0.344
+     },
+     {
+      "feature": "educ",
+      "label": "Education: High school",
+      "contribution": 0.261
+     },
+     {
+      "feature": "own_Health",
+      "label": "Already has Health (Saúde)",
+      "contribution": 0.191
+     },
+     {
+      "feature": "own_Motor",
+      "label": "Already has Motor",
+      "contribution": -0.15
+     }
+    ],
+    "rules": [
+     "Dependants: protect family income"
+    ]
+   }
+  ],
+  "n_products": 4,
+  "premium_total": 876.6,
+  "potential": 47.0
+ },
+ {
+  "id": 313,
+  "name": "André Almeida",
+  "age": 61,
+  "tenure": 25,
+  "educ": 3,
+  "salary": 2896.0,
+  "area": 4,
+  "children": 1,
+  "has_mortgage": false,
+  "self_employed": false,
+  "owns_home": false,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 388.74
+   },
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "premium": 132.25
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "premium": 129.69
+   },
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "premium": 32.56
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "ml_prob": 0.528,
+    "rule_boost": 0.3,
+    "score": 0.67,
+    "expected_premium": 62.0,
+    "drivers": [
+     {
+      "feature": "own_Work",
+      "label": "Already has Work Compensation (Acidentes de Trabalho)",
+      "contribution": 0.437
+     },
+     {
+      "feature": "own_Household",
+      "label": "Already has Household (Multirriscos Habitação)",
+      "contribution": 0.344
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.268
+     },
+     {
+      "feature": "own_Health",
+      "label": "Already has Health (Saúde)",
+      "contribution": 0.191
+     },
+     {
+      "feature": "own_Motor",
+      "label": "Already has Motor",
+      "contribution": -0.15
+     }
+    ],
+    "rules": [
+     "Dependants: protect family income"
+    ]
+   }
+  ],
+  "n_products": 4,
+  "premium_total": 683.24,
+  "potential": 42.0
+ },
+ {
+  "id": 5441,
+  "name": "Miguel Santos",
+  "age": 63,
+  "tenure": 25,
+  "educ": 2,
+  "salary": 3021.0,
+  "area": 1,
+  "children": 1,
+  "has_mortgage": false,
+  "self_employed": false,
+  "owns_home": true,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 297.28
+   },
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "premium": 248.95
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "premium": 145.14
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "premium": 34.23
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "ml_prob": 0.646,
+    "rule_boost": 0.0,
+    "score": 0.646,
+    "expected_premium": 60.0,
+    "drivers": [
+     {
+      "feature": "own_Life",
+      "label": "Already has Life (Vida)",
+      "contribution": 0.433
+     },
+     {
+      "feature": "own_Household",
+      "label": "Already has Household (Multirriscos Habitação)",
+      "contribution": 0.302
+     },
+     {
+      "feature": "educ",
+      "label": "Education: High school",
+      "contribution": 0.271
+     },
+     {
+      "feature": "own_Health",
+      "label": "Already has Health (Saúde)",
+      "contribution": 0.19
+     },
+     {
+      "feature": "own_Motor",
+      "label": "Already has Motor",
+      "contribution": -0.157
+     }
+    ],
+    "rules": []
+   }
+  ],
+  "n_products": 4,
+  "premium_total": 725.6,
+  "potential": 39.0
+ },
+ {
+  "id": 9516,
+  "name": "Catarina Lopes",
+  "age": 77,
+  "tenure": 30,
+  "educ": 3,
+  "salary": 4449.0,
+  "area": 4,
+  "children": 0,
+  "has_mortgage": false,
+  "self_employed": false,
+  "owns_home": true,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 211.15
+   },
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "premium": 416.2
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "premium": 182.48
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "premium": 69.68
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "ml_prob": 0.633,
+    "rule_boost": 0.0,
+    "score": 0.633,
+    "expected_premium": 60.0,
+    "drivers": [
+     {
+      "feature": "own_Life",
+      "label": "Already has Life (Vida)",
+      "contribution": 0.433
+     },
+     {
+      "feature": "own_Household",
+      "label": "Already has Household (Multirriscos Habitação)",
+      "contribution": 0.302
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.279
+     },
+     {
+      "feature": "age",
+      "label": "Age 77",
+      "contribution": 0.204
+     },
+     {
+      "feature": "own_Health",
+      "label": "Already has Health (Saúde)",
+      "contribution": 0.19
+     }
+    ],
+    "rules": []
+   }
+  ],
+  "n_products": 4,
+  "premium_total": 879.51,
+  "potential": 38.0
+ },
+ {
+  "id": 6124,
+  "name": "Mariana Teixeira",
+  "age": 21,
+  "tenure": 22,
+  "educ": 2,
+  "salary": 350.0,
+  "area": 1,
+  "children": 1,
+  "has_mortgage": false,
+  "self_employed": false,
+  "owns_home": false,
+  "products": [
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "premium": 359.5
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "premium": 278.72
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "premium": 71.57
+   },
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "premium": 68.79
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "ml_prob": 0.109,
+    "rule_boost": 0.0,
+    "score": 0.109,
+    "expected_premium": 333.0,
+    "drivers": [
+     {
+      "feature": "age",
+      "label": "Age 21",
+      "contribution": -2.507
+     },
+     {
+      "feature": "log_salary",
+      "label": "Income €350/month",
+      "contribution": -0.654
+     },
+     {
+      "feature": "own_Work",
+      "label": "Already has Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.605
+     },
+     {
+      "feature": "own_Life",
+      "label": "Already has Life (Vida)",
+      "contribution": -0.554
+     },
+     {
+      "feature": "educ",
+      "label": "Education: High school",
+      "contribution": -0.416
+     }
+    ],
+    "rules": []
+   }
+  ],
+  "n_products": 4,
+  "premium_total": 778.58,
+  "potential": 36.0
+ },
+ {
+  "id": 4271,
+  "name": "Gonçalo Mendes",
+  "age": 55,
+  "tenure": 22,
+  "educ": 2,
+  "salary": 3408.0,
+  "area": 3,
+  "children": 1,
+  "has_mortgage": false,
+  "self_employed": false,
+  "owns_home": true,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 239.6
+   },
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "premium": 300.6
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "premium": 247.49
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "premium": 39.34
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "ml_prob": 0.604,
+    "rule_boost": 0.0,
+    "score": 0.604,
+    "expected_premium": 60.0,
+    "drivers": [
+     {
+      "feature": "own_Life",
+      "label": "Already has Life (Vida)",
+      "contribution": 0.433
+     },
+     {
+      "feature": "own_Household",
+      "label": "Already has Household (Multirriscos Habitação)",
+      "contribution": 0.302
+     },
+     {
+      "feature": "educ",
+      "label": "Education: High school",
+      "contribution": 0.271
+     },
+     {
+      "feature": "age",
+      "label": "Age 55",
+      "contribution": -0.23
+     },
+     {
+      "feature": "own_Health",
+      "label": "Already has Health (Saúde)",
+      "contribution": 0.19
+     }
+    ],
+    "rules": []
+   }
+  ],
+  "n_products": 4,
+  "premium_total": 827.03,
+  "potential": 36.0
+ },
+ {
+  "id": 4664,
+  "name": "Helena Silva",
+  "age": 67,
+  "tenure": 40,
+  "educ": 3,
+  "salary": 3423.0,
+  "area": 2,
+  "children": 0,
+  "has_mortgage": false,
+  "self_employed": false,
+  "owns_home": true,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 303.39
+   },
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "premium": 172.25
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "premium": 183.48
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "premium": 43.23
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "ml_prob": 0.56,
+    "rule_boost": 0.0,
+    "score": 0.56,
+    "expected_premium": 60.0,
+    "drivers": [
+     {
+      "feature": "own_Life",
+      "label": "Already has Life (Vida)",
+      "contribution": 0.433
+     },
+     {
+      "feature": "own_Household",
+      "label": "Already has Household (Multirriscos Habitação)",
+      "contribution": 0.302
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.279
+     },
+     {
+      "feature": "own_Health",
+      "label": "Already has Health (Saúde)",
+      "contribution": 0.19
+     },
+     {
+      "feature": "own_Motor",
+      "label": "Already has Motor",
+      "contribution": -0.157
+     }
+    ],
+    "rules": []
+   }
+  ],
+  "n_products": 4,
+  "premium_total": 702.35,
+  "potential": 34.0
+ },
+ {
+  "id": 9599,
+  "name": "Leonor Ferreira",
+  "age": 46,
+  "tenure": 21,
+  "educ": 3,
+  "salary": 2456.0,
+  "area": 4,
+  "children": 0,
+  "has_mortgage": true,
+  "self_employed": false,
+  "owns_home": true,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 360.18
+   },
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "premium": 215.6
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "premium": 129.47
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "premium": 30.45
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "ml_prob": 0.518,
+    "rule_boost": 0.0,
+    "score": 0.518,
+    "expected_premium": 60.0,
+    "drivers": [
+     {
+      "feature": "own_Life",
+      "label": "Already has Life (Vida)",
+      "contribution": 0.433
+     },
+     {
+      "feature": "own_Household",
+      "label": "Already has Household (Multirriscos Habitação)",
+      "contribution": 0.302
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.279
+     },
+     {
+      "feature": "age",
+      "label": "Age 46",
+      "contribution": -0.2
+     },
+     {
+      "feature": "own_Health",
+      "label": "Already has Health (Saúde)",
+      "contribution": 0.19
+     }
+    ],
+    "rules": []
+   }
+  ],
+  "n_products": 4,
+  "premium_total": 735.7,
+  "potential": 31.0
+ },
+ {
+  "id": 4139,
+  "name": "João Ferreira",
+  "age": 59,
+  "tenure": 23,
+  "educ": 3,
+  "salary": 2991.0,
+  "area": 1,
+  "children": 1,
+  "has_mortgage": false,
+  "self_employed": false,
+  "owns_home": true,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 324.84
+   },
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "premium": 256.15
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "premium": 181.7
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "premium": 44.23
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "ml_prob": 0.498,
+    "rule_boost": 0.0,
+    "score": 0.498,
+    "expected_premium": 60.0,
+    "drivers": [
+     {
+      "feature": "own_Life",
+      "label": "Already has Life (Vida)",
+      "contribution": 0.433
+     },
+     {
+      "feature": "own_Household",
+      "label": "Already has Household (Multirriscos Habitação)",
+      "contribution": 0.302
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.279
+     },
+     {
+      "feature": "age",
+      "label": "Age 59",
+      "contribution": -0.204
+     },
+     {
+      "feature": "own_Health",
+      "label": "Already has Health (Saúde)",
+      "contribution": 0.19
+     }
+    ],
+    "rules": []
+   }
+  ],
+  "n_products": 4,
+  "premium_total": 806.92,
+  "potential": 30.0
+ },
+ {
+  "id": 1413,
+  "name": "Tiago Almeida",
+  "age": 56,
+  "tenure": 27,
+  "educ": 3,
+  "salary": 2310.0,
+  "area": 1,
+  "children": 1,
+  "has_mortgage": true,
+  "self_employed": false,
+  "owns_home": true,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 350.62
+   },
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "premium": 236.7
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "premium": 165.03
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "premium": 34.23
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "ml_prob": 0.497,
+    "rule_boost": 0.0,
+    "score": 0.497,
+    "expected_premium": 60.0,
+    "drivers": [
+     {
+      "feature": "own_Life",
+      "label": "Already has Life (Vida)",
+      "contribution": 0.433
+     },
+     {
+      "feature": "own_Household",
+      "label": "Already has Household (Multirriscos Habitação)",
+      "contribution": 0.302
+     },
+     {
+      "feature": "educ",
+      "label": "Education: BSc/MSc",
+      "contribution": -0.279
+     },
+     {
+      "feature": "age",
+      "label": "Age 56",
+      "contribution": -0.225
+     },
+     {
+      "feature": "own_Health",
+      "label": "Already has Health (Saúde)",
+      "contribution": 0.19
+     }
+    ],
+    "rules": []
+   }
+  ],
+  "n_products": 4,
+  "premium_total": 786.58,
+  "potential": 30.0
+ },
+ {
+  "id": 6979,
+  "name": "Hugo Mendes",
+  "age": 22,
+  "tenure": 30,
+  "educ": 2,
+  "salary": 1041.0,
+  "area": 1,
+  "children": 0,
+  "has_mortgage": false,
+  "self_employed": false,
+  "owns_home": false,
+  "products": [
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "premium": 327.85
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "premium": 131.69
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "premium": 199.15
+   },
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "premium": 51.12
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "ml_prob": 0.085,
+    "rule_boost": 0.0,
+    "score": 0.085,
+    "expected_premium": 333.0,
+    "drivers": [
+     {
+      "feature": "age",
+      "label": "Age 22",
+      "contribution": -2.29
+     },
+     {
+      "feature": "children",
+      "label": "No children",
+      "contribution": -0.665
+     },
+     {
+      "feature": "own_Work",
+      "label": "Already has Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.605
+     },
+     {
+      "feature": "own_Life",
+      "label": "Already has Life (Vida)",
+      "contribution": -0.554
+     },
+     {
+      "feature": "educ",
+      "label": "Education: High school",
+      "contribution": -0.416
+     }
+    ],
+    "rules": []
+   }
+  ],
+  "n_products": 4,
+  "premium_total": 709.81,
+  "potential": 28.0
+ },
+ {
+  "id": 463,
+  "name": "Catarina Sousa",
+  "age": 19,
+  "tenure": 24,
+  "educ": 1,
+  "salary": 864.0,
+  "area": 4,
+  "children": 0,
+  "has_mortgage": false,
+  "self_employed": false,
+  "owns_home": false,
+  "products": [
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "premium": 505.1
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "premium": 263.94
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "premium": 83.35
+   },
+   {
+    "lob": "Work",
+    "label": "Work Compensation (Acidentes de Trabalho)",
+    "premium": 60.68
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "ml_prob": 0.02,
+    "rule_boost": 0.0,
+    "score": 0.02,
+    "expected_premium": 333.0,
+    "drivers": [
+     {
+      "feature": "age",
+      "label": "Age 19",
+      "contribution": -2.96
+     },
+     {
+      "feature": "educ",
+      "label": "Education: Basic",
+      "contribution": -1.26
+     },
+     {
+      "feature": "children",
+      "label": "No children",
+      "contribution": -0.665
+     },
+     {
+      "feature": "own_Work",
+      "label": "Already has Work Compensation (Acidentes de Trabalho)",
+      "contribution": -0.605
+     },
+     {
+      "feature": "own_Life",
+      "label": "Already has Life (Vida)",
+      "contribution": -0.554
+     }
+    ],
+    "rules": []
+   }
+  ],
+  "n_products": 4,
+  "premium_total": 913.07,
+  "potential": 7.0
+ }
+]

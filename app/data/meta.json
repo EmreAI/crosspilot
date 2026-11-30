@@ -1,0 +1,184 @@
+{
+ "source": "A2Z Insurance (Portuguese insurer, 2016)",
+ "file": "a2z_insurance.sas7bdat",
+ "synthetic": false,
+ "n_customers": 10084,
+ "ownership_rate": {
+  "Motor": 0.835,
+  "Household": 0.58,
+  "Health": 0.71,
+  "Life": 0.445,
+  "Work": 0.441
+ },
+ "products_per_customer": 3.01,
+ "backtest": {
+  "n_train": 7563,
+  "n_test_tasks": 2273,
+  "versions": [
+   {
+    "name": "Random guess",
+    "key": "random",
+    "hit@1": 0.3469716967297258,
+    "hit@2": 0.6939433934594516
+   },
+   {
+    "name": "v1 · Most popular product",
+    "key": "popularity",
+    "hit@1": 0.6744390673119226,
+    "hit@2": 0.9326880774307084
+   },
+   {
+    "name": "v2 · ML on demographics",
+    "key": "demographics",
+    "hit@1": 0.7487901451825781,
+    "hit@2": 0.959524857017158
+   },
+   {
+    "name": "v3 · ML on demographics + current portfolio",
+    "key": "full",
+    "hit@1": 0.7712274527056753,
+    "hit@2": 0.9560052793664761
+   }
+  ],
+  "learning_curve": [
+   {
+    "train_size": 50,
+    "demographics": 0.6686317641882973,
+    "full": 0.6864056313242412
+   },
+   {
+    "train_size": 100,
+    "demographics": 0.7132424109106907,
+    "full": 0.724945006599208
+   },
+   {
+    "train_size": 250,
+    "demographics": 0.7369995600527937,
+    "full": 0.7511658600967883
+   },
+   {
+    "train_size": 500,
+    "demographics": 0.7480862296524418,
+    "full": 0.763484381874175
+   },
+   {
+    "train_size": 1000,
+    "demographics": 0.7539815222173338,
+    "full": 0.7703475582930048
+   },
+   {
+    "train_size": 2500,
+    "demographics": 0.7517817861856576,
+    "full": 0.7701715794104708
+   },
+   {
+    "train_size": 5000,
+    "demographics": 0.7517817861856576,
+    "full": 0.7716673999120106
+   },
+   {
+    "train_size": 7563,
+    "demographics": 0.7487901451825781,
+    "full": 0.7712274527056753
+   }
+  ]
+ },
+ "coefficients": {
+  "Motor": {
+   "age": 1.009,
+   "age_sq": -0.97,
+   "tenure": 0.061,
+   "educ": 0.659,
+   "log_salary": 0.162,
+   "children": 0.431,
+   "area_2": 0.052,
+   "area_3": -0.011,
+   "area_4": 0.047,
+   "own_Household": -0.359,
+   "own_Health": -0.146,
+   "own_Life": -0.503,
+   "own_Work": -0.541
+  },
+  "Household": {
+   "age": -0.103,
+   "age_sq": 0.209,
+   "tenure": -0.006,
+   "educ": -0.375,
+   "log_salary": -0.099,
+   "children": -0.107,
+   "area_2": 0.01,
+   "area_3": 0.03,
+   "area_4": 0.033,
+   "own_Motor": -0.226,
+   "own_Health": 0.284,
+   "own_Life": 0.397,
+   "own_Work": 0.342
+  },
+  "Health": {
+   "age": -0.639,
+   "age_sq": 0.674,
+   "tenure": -0.024,
+   "educ": 0.119,
+   "log_salary": 0.237,
+   "children": -0.352,
+   "area_2": -0.013,
+   "area_3": -0.011,
+   "area_4": -0.011,
+   "own_Motor": 0.313,
+   "own_Household": 0.32,
+   "own_Life": 0.305,
+   "own_Work": 0.304
+  },
+  "Life": {
+   "age": -0.1,
+   "age_sq": 0.137,
+   "tenure": -0.007,
+   "educ": -0.414,
+   "log_salary": -0.075,
+   "children": -0.169,
+   "area_2": 0.02,
+   "area_3": -0.002,
+   "area_4": 0.037,
+   "own_Motor": -0.334,
+   "own_Household": 0.406,
+   "own_Health": 0.304,
+   "own_Work": 0.391
+  },
+  "Work": {
+   "age": -0.196,
+   "age_sq": 0.214,
+   "tenure": 0.04,
+   "educ": -0.43,
+   "log_salary": 0.011,
+   "children": -0.072,
+   "area_2": -0.041,
+   "area_3": -0.035,
+   "area_4": -0.031,
+   "own_Motor": -0.349,
+   "own_Household": 0.357,
+   "own_Health": 0.303,
+   "own_Life": 0.393
+  }
+ },
+ "lob_labels": {
+  "Motor": "Motor",
+  "Household": "Household (Multirriscos Habitação)",
+  "Health": "Health (Saúde)",
+  "Life": "Life (Vida)",
+  "Work": "Work Compensation (Acidentes de Trabalho)"
+ },
+ "median_premium": {
+  "Motor": 332.95,
+  "Household": 251.15,
+  "Health": 194.48,
+  "Life": 61.9,
+  "Work": 59.955
+ },
+ "book": {
+  "n_clients": 60,
+  "products_per_client": 2.8,
+  "expected_products_per_client_after": 3.42,
+  "premium_volume": 39875.0,
+  "expected_uplift": 9367.0
+ }
+}
