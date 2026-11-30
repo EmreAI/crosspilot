@@ -49,6 +49,7 @@ async function save(lob, action, extra = {}) {
     STATE = await r.json();
     if (NOTE[lob] === sent || action === "reset") delete NOTE[lob];
     ERR = null;
+    if (window.parent !== window) window.parent.postMessage({type: "feedback"}, "*");  // refreshes the calendar
     if (action !== "note") PICK = null;
     if (action === "reset") OPEN.delete(lob);
   } catch (e) { ERR = lob; }

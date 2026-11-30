@@ -79,5 +79,6 @@ src/model.py        numpy logistic regression, explanations
 src/rules.py        Portuguese broker rules
 src/backtest.py     hide-one evaluation + learning curve
 app/index.html      broker dashboard (client table; model performance tab with #model)
+app/calendar.js     month view of the reminders ("Calendar" tab)
 app/customer.html   client widget (embeddable as iframe): suggestions, insurers, why
 ```
