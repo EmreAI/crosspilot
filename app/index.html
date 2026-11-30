@@ -25,8 +25,7 @@
         <label class="search"><span data-ic="search"></span><input class="input" id="f-q" type="search" placeholder="Search client" aria-label="Search client"></label>
         <select class="input" id="f-rec" aria-label="Recommendation"></select>
         <select class="input" id="f-has" aria-label="Current policy"></select>
-        <select class="input" id="f-status" aria-label="Status"></select>
-        <button class="btn ghost" id="f-clear" hidden>Clear</button>
+          <button class="btn ghost" id="f-clear" hidden>Clear</button>
         <span class="muted count" id="count" aria-live="polite"></span>
         <select class="input" id="f-sort" aria-label="Sort by"></select>
       </div>
@@ -87,12 +86,11 @@ const COLS = {
   age: ["Age", c => c.age, false],
   policies: ["Policies", c => c.n_products, true],
   rec: ["Crosspilot Recommendation", c => Math.max(0, ...c.recommendations.map(r => r.score)), true],
-  status: ["Status", c => Object.keys(STATUS).indexOf(clientStatus(STATE, c)), false],
   potential: ["Potential / yr", c => c.recommendations.length ? c.potential : 0, true],
 };
-const SORTS = [["potential", true, "Highest potential"], ["rec", true, "Best fit"], ["status", false, "Status"], ["name", false, "Name A–Z"], ["name", true, "Name Z–A"],
+const SORTS = [["potential", true, "Highest potential"], ["rec", true, "Best fit"], ["name", false, "Name A–Z"], ["name", true, "Name Z–A"],
   ["age", false, "Youngest"], ["age", true, "Oldest"], ["policies", true, "Most policies"], ["policies", false, "Fewest policies"], ["rec", false, "Lowest fit"],
-  ["potential", false, "Lowest potential"], ["status", true, "Status, reversed"]];
+  ["potential", false, "Lowest potential"]];
 let sort = {key: "potential", desc: true};
 try {  // remember the order per browser
   const s = JSON.parse(localStorage.getItem("crosspilot.sort"));
@@ -125,7 +123,6 @@ function render() {
   const lobs = Object.keys(SHORT).filter(l => CLIENTS.some(c => c.recommendations.some(r => r.lob === l)));
   $("f-rec").innerHTML = opts("All recommendations", [["any", "With recommendation"], ["none", "Without recommendation"], ["gap", "Missing details"], ...lobs.map(l => [l, SHORT[l]])]);
   $("f-has").innerHTML = opts("All policies", Object.entries(SHORT).map(([l, n]) => [l, `Has ${n}`]));
-  $("f-status").innerHTML = opts("All statuses", Object.entries(STATUS));
   $("f-sort").innerHTML = SORTS.map(([k, d, l], i) => `<option value="${i}">${l}</option>`).join("");
   renderRows();
   renderPerf();
@@ -147,13 +144,11 @@ function setSort(key, desc) {
 
 const plain = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 function visible() {
-  const q = plain($("f-q").value.trim()), rec = $("f-rec").value, has = $("f-has").value, st = $("f-status").value, val = COLS[sort.key][1];
+  const q = plain($("f-q").value.trim()), rec = $("f-rec").value, has = $("f-has").value, val = COLS[sort.key][1];
   return CLIENTS.filter(c => (!q || plain(c.name).includes(q))
     && (!rec || (rec === "any" ? c.recommendations.length : rec === "none" ? !c.recommendations.length : rec === "gap" ? c.missing.length : c.recommendations.some(r => r.lob === rec)))
-    && (!has || c.products.some(p => p.lob === has))
-    && (!st || c.recommendations.some(r => recStatus(STATE, c.id, r.lob) === st)))
+    && (!has || c.products.some(p => p.lob === has)))
     .sort((a, b) => {
-      if (sort.key === "status" && !a.recommendations.length !== !b.recommendations.length) return a.recommendations.length ? -1 : 1;
       const x = val(a), y = val(b), d = typeof x === "string" ? x.localeCompare(y, "pt") : x - y;
       return (sort.desc ? -d : d) || a.name.localeCompare(b.name, "pt");
     });
@@ -166,19 +161,17 @@ function renderRows() {
     <button data-sort="${k}">${label}<span class="arrow ${sort.key === k ? (sort.desc ? "on" : "on up") : ""}">${icon("chevron")}</span></button></th>`).join("");
   if (focused) document.querySelector(`[data-sort="${focused}"]`).focus();
   $("f-sort").value = SORTS.findIndex(([k, d]) => k === sort.key && d === sort.desc);
-  const list = visible(), filtered = ["f-q", "f-rec", "f-has", "f-status"].some(i => $(i).value);
+  const list = visible(), filtered = ["f-q", "f-rec", "f-has"].some(i => $(i).value);
   $("count").textContent = filtered ? `${list.length} of ${CLIENTS.length}` : "";
   $("f-clear").hidden = !filtered;
   $("rows").innerHTML = list.map(c => {
-    const st = clientStatus(STATE, c);
     return `<tr data-id="${c.id}">
       <td class="c-name"><button class="rowlink"><span class="avatar sm">${esc(initials(c.name))}</span><b>${esc(c.name)}</b>${c.missing.length ? `<span class="gap ${c.missing.some(m => m.improves.length) ? "" : "minor"}" title="Missing: ${c.missing.map(m => CRM[m.field]).join(", ")}">${c.missing.length}</span>` : ""}</button></td>
       <td class="c-age">${c.age}</td>
       <td class="c-policies">${c.products.map(p => `<span class="badge gray">${SHORT[p.lob]}</span>`).join("")}</td>
       <td class="c-rec" title="${esc(recNames(c))}">${c.recommendations.map(r => `<span class="badge blue">${icon(r.lob)}${SHORT[r.lob]}</span>`).join("")}</td>
-      <td class="c-status">${st ? `<span class="badge ${TONE[st]}">${STATUS[st]}</span>` : ""}</td>
       <td class="c-potential">${c.recommendations.length ? eur(c.potential) : ""}</td></tr>`;
-  }).join("") || `<tr class="none"><td colspan="6">No clients match these filters.</td></tr>`;
+  }).join("") || `<tr class="none"><td colspan="5">No clients match these filters.</td></tr>`;
 }
 
 function renderPerf() {
@@ -241,10 +234,10 @@ $("head").onclick = e => {
   const k = e.target.closest("[data-sort]")?.dataset.sort;
   if (k) setSort(k, sort.key === k ? !sort.desc : COLS[k][2]);
 };
-["f-rec", "f-has", "f-status"].forEach(i => $(i).onchange = renderRows);
+["f-rec", "f-has"].forEach(i => $(i).onchange = renderRows);
 $("f-q").oninput = renderRows;
 $("f-sort").onchange = e => setSort(...SORTS[e.target.value].slice(0, 2));
-$("f-clear").onclick = () => { ["f-q", "f-rec", "f-has", "f-status"].forEach(i => $(i).value = ""); renderRows(); $("f-q").focus(); };
+$("f-clear").onclick = () => { ["f-q", "f-rec", "f-has"].forEach(i => $(i).value = ""); renderRows(); $("f-q").focus(); };
 $("close").onclick = closePanel;
 $("overlay").onclick = e => { if (e.target.id === "overlay") closePanel(); };
 addEventListener("keydown", e => { if (e.key === "Escape") closePanel(); });

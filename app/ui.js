@@ -4,8 +4,6 @@ const eur = v => "€" + Math.round(v).toLocaleString("en-US");
 const SHORT = {Motor: "Motor", Household: "Home", Health: "Health", Life: "Life", Work: "Work"};
 const KIND = {callback: "Callback", contract_end: "Contract ends"};
 const CRM = {has_mortgage: "Mortgage", owns_home: "Home owner", self_employed: "Self-employed"};
-const STATUS = {overdue: "Overdue", reminder: "Reminder", accept: "In progress", won: "Won", lost: "Lost", new: "New"};
-const TONE = {overdue: "red", reminder: "blue", accept: "yellow", won: "green", lost: "gray", new: "outline"};
 
 const two = n => String(n).padStart(2, "0");
 const dayOf = d => `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
@@ -25,14 +23,3 @@ const icon = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path 
 
 const getClients = () => fetch("/api/clients").then(r => { if (!r.ok) throw new Error(); return r.json(); })
   .catch(() => fetch("data/clients.json").then(r => r.json()));  // static hosting: without edits
-
-// What needs attention first decides the status of a client with several recommendations.
-function recStatus(state, id, lob) {
-  const s = state[`${id}:${lob}`];
-  if (!s || !STATUS[s.action]) return "new";
-  return s.action === "reminder" && new Date(s.when) < new Date() ? "overdue" : s.action;
-}
-function clientStatus(state, c) {
-  const all = c.recommendations.map(r => recStatus(state, c.id, r.lob));
-  return ["overdue", "reminder", "accept", "won", "lost", "new"].find(s => all.includes(s)) || "";
-}
