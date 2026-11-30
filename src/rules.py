@@ -43,3 +43,19 @@ def apply_rules(client: dict, lob: str) -> tuple[float, list[str]]:
             keep *= 1 - r["strength"]
             texts.append(r["text"])
     return 1 - keep, texts
+
+
+def suggest_level(score: float, profile_fits: bool, has_rule: bool, sellable: bool) -> int:
+    """Fit on a 1-5 scale as shown to the broker; 0 = do not suggest this line at all."""
+    if score < 0.5 or not (profile_fits or has_rule) or not sellable:
+        return 0
+    return 5 if score >= 0.8 else 4 if score >= 0.65 else 3
+
+
+if __name__ == "__main__":  # python3 -m src.rules
+    assert suggest_level(0.88, True, False, True) == 5
+    assert suggest_level(0.56, False, False, True) == 0  # all drivers negative, no rule
+    assert suggest_level(0.66, False, True, True) == 4  # broker rule carries it
+    assert suggest_level(0.40, True, True, True) == 0
+    assert suggest_level(0.88, True, False, False) == 0  # no product accepts the client
+    print("ok")

@@ -10,68 +10,58 @@
 <div style="padding:14px" id="root">Loading…</div>
 <script>
 const eur = v => "€" + Math.round(v).toLocaleString("en-US");
-const pct = v => Math.round(v * 100) + "%";
+const FIT = {3: "Possible fit", 4: "Good fit", 5: "Very good fit"};
 const EDUC = {1: "Basic", 2: "High school", 3: "BSc/MSc", 4: "PhD"};
 const id = Number(new URLSearchParams(location.search).get("id"));
-let C, STATE = {};
+let C;
 
 async function load() {
-  const [clients, state] = await Promise.all([
-    fetch("data/clients.json").then(r => r.json()),
-    fetch("/api/feedback").then(r => r.ok ? r.json() : {}).catch(() => ({})),
-  ]);
+  const clients = await fetch("data/clients.json").then(r => r.json());
   C = clients.find(c => c.id === id) || clients[0];
-  STATE = state;
   render();
-}
-
-async function decide(lob, action) {
-  try {
-    const r = await fetch("/api/feedback", {method: "POST", headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({client_id: C.id, lob, action})});
-    STATE = await r.json();
-  } catch (e) {  // static hosting without server: keep it in the page
-    const k = `${C.id}:${lob}`; if (action === "reset") delete STATE[k]; else STATE[k] = action;
-  }
-  if (window.parent !== window) window.parent.postMessage({type: "feedback", state: STATE}, "*");
-  render();
-}
-
-function driverRow(d, maxAbs) {
-  const w = Math.min(50, Math.abs(d.contribution) / maxAbs * 50);
-  const pos = d.contribution > 0;
-  return `<div class="drv"><div>${pos ? "▲" : "▼"} ${d.label}</div>
-    <div class="drvbar"><div class="mid"></div><div class="b" style="${pos ? `left:50%;width:${w}%;background:var(--pos)` : `right:50%;width:${w}%;background:var(--neg)`}"></div></div></div>`;
 }
 
 const ageLimit = p => p.max_age == null ? `from ${p.min_age}, no upper joining limit` : `joining ${p.min_age}–${p.max_age}`;
 const priceTxt = p => p.price == null ? "price on request" : `${p.price_approx ? "≈ " : ""}${eur(p.price)} / yr`;
 
+function productRow(p) {
+  return `<div class="prow">
+    <div><b>${p.insurer}</b><br>${p.product}<br>
+      <span class="small muted">${ageLimit(p)}${p.note ? " · " + p.note : ""} · <a href="${p.url}" target="_blank" rel="noopener">${p.source}</a></span></div>
+    <div class="price">${priceTxt(p)}</div>
+  </div>`;
+}
+
 function productBlock(r) {
   const m = r.products;
-  if (!m || !m.has_catalog)
-    return `<div class="prod muted small">No partner products in the catalogue for this line yet.</div>`;
-  if (!m.best)
-    return `<div class="prod"><b class="neg">No product in the catalogue accepts this client.</b>
-      ${m.excluded.map(p => `<div class="small muted">✕ ${p.product}: ${p.reason}</div>`).join("")}</div>`;
-  const b = m.best, others = m.eligible.slice(1, 4);
+  if (!m.has_catalog)
+    return `<div class="prod muted small">No products stored for this line yet.</div>`;
+  const more = m.eligible.slice(3);
   return `<div class="prod">
-    <div class="small muted" style="margin-bottom:4px">BEST PRODUCT MATCH</div>
-    <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline">
-      <div><b>${b.product}</b> <span class="muted">· ${b.insurer}</span><br>
-        <span class="small muted">✓ eligible (${ageLimit(b)})${b.note ? " · " + b.note : ""} · <a href="${b.url}" target="_blank">source: ${b.source}</a></span></div>
-      <div style="white-space:nowrap"><b>${priceTxt(b)}</b></div>
-    </div>
-    ${others.length ? `<div class="small" style="margin-top:6px"><span class="muted">Also eligible:</span> ${others.map(p => `${p.product} (${priceTxt(p)})`).join(" · ")}</div>` : ""}
-    ${m.excluded.length ? `<details class="small" style="margin-top:6px"><summary class="muted">${m.excluded.length} product${m.excluded.length > 1 ? "s" : ""} not available for this client</summary>
-      ${m.excluded.map(p => `<div class="muted">✕ ${p.product} (${p.insurer}): ${p.reason}</div>`).join("")}</details>` : ""}
+    <div class="small muted">AVAILABLE FROM</div>
+    ${m.eligible.slice(0, 3).map(productRow).join("")}
+    ${more.length ? `<details class="small"><summary class="muted">${more.length} more</summary>${more.map(productRow).join("")}</details>` : ""}
+    ${m.excluded.length ? `<details class="small"><summary class="muted">${m.excluded.length} not available for this client</summary>
+      ${m.excluded.map(p => `<div class="muted">${p.insurer}, ${p.product}: ${p.reason}</div>`).join("")}</details>` : ""}
+  </div>`;
+}
+
+function fitBadge(n) {
+  return `<div class="fit" role="img" aria-label="${FIT[n]}, score ${n} of 5">${FIT[n]}
+    <span class="dots">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= n ? "on" : ""}"></i>`).join("")}</span></div>`;
+}
+
+function why(r) {
+  return `<div class="why"><b class="small muted">WHY IT COULD FIT</b>
+    ${r.rules.map(t => `<div>${t}</div>`).join("")}
+    ${r.drivers.length ? `<div>Clients with a similar profile hold this cover more often than average:</div>
+      <div>${r.drivers.map(d => `<span class="chip">${d.label}</span>`).join("")}</div>` : ""}
   </div>`;
 }
 
 function render() {
   const c = C;
   const recs = c.recommendations;
-  const maxAbs = Math.max(0.01, ...recs.flatMap(r => r.drivers.map(d => Math.abs(d.contribution))));
   document.getElementById("root").innerHTML = `
     <div class="card" style="margin-bottom:12px">
       <div style="display:flex;justify-content:space-between;align-items:baseline">
@@ -85,33 +75,14 @@ function render() {
         ${c.products.map(p => `<span class="chip">${p.label} · ${eur(p.premium)}</span>`).join("") || '<span class="muted">none</span>'}</div>
     </div>
 
-    <h3 style="margin:4px 2px 10px">Upsell potential <span class="muted small">· ${eur(c.potential)} expected / yr</span></h3>
-    ${recs.length ? "" : '<div class="card muted">Client already holds every product line.</div>'}
-    ${recs.map((r, i) => {
-      const st = STATE[`${c.id}:${r.lob}`];
-      const mlShare = r.score > 0 ? r.ml_prob / r.score : 1;
-      return `<div class="rec-card ${st || ""}">
-        <div class="rec-head">
-          <div><span class="muted small">#${i + 1}</span> <b>${r.label}</b><br>
-            <span class="muted small">avg. premium in training data (2016): ${eur(r.expected_premium)} / yr</span></div>
-          <div class="score" title="Combined likelihood">${pct(r.score)}</div>
-        </div>
-        <div class="compbar"><div class="ml" style="width:${r.score * mlShare * 100}%"></div><div class="rl" style="width:${r.score * (1 - mlShare) * 100}%"></div></div>
-        <div class="legend"><span><span class="dot" style="background:var(--accent)"></span>ML model ${pct(r.ml_prob)}</span>
-          ${r.rule_boost > 0 ? `<span><span class="dot" style="background:var(--rule)"></span>Broker rules +${pct(r.score - r.ml_prob)}</span>` : ""}</div>
-        <div class="drivers"><div class="small muted" style="margin-bottom:3px">Why (vs. average client):</div>
-          ${r.drivers.filter(d => Math.abs(d.contribution) >= 0.03).slice(0, 4).map(d => driverRow(d, maxAbs)).join("")}</div>
-        ${r.rules.length ? `<div class="rules">${r.rules.map(t => "• " + t).join("<br>")}</div>` : ""}
+    <h3 style="margin:4px 2px 10px">Worth discussing</h3>
+    ${recs.length ? "" : '<div class="card muted">Nothing to suggest for this client at the moment.</div>'}
+    ${recs.map(r => `<div class="rec-card">
+        <div class="rec-head"><b>${r.label}</b>${fitBadge(r.fit)}</div>
         ${productBlock(r)}
-        <div class="actions">
-          ${st ? `<span class="status ${st}">${st === "accept" ? "✓ Accepted – added to pipeline" : "✕ Rejected"}</span>
-                  <button onclick="decide('${r.lob}','reset')">Undo</button>`
-               : `<button class="accept" onclick="decide('${r.lob}','accept')">✓ Accept</button>
-                  <button class="reject" onclick="decide('${r.lob}','reject')">✕ Reject</button>`}
-        </div>
-      </div>`;
-    }).join("")}
-    <p class="muted small">Score = 1 − (1 − ML probability) × (1 − broker rule boost). Every decision is logged and becomes training data for the next model version.</p>`;
+        ${why(r)}
+      </div>`).join("")}
+    ${recs.some(r => r.products.has_catalog) ? '<p class="muted small">Prices are indicative. Check them with the insurer before quoting.</p>' : ""}`;
 }
 load();
 </script>

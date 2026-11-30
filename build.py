@@ -14,7 +14,7 @@ from src.backtest import run_all
 from src.data import LOB_LABEL, LOBS, load
 from src.model import CrossSellModel
 from src.products import load_catalog, match
-from src.rules import apply_rules
+from src.rules import apply_rules, suggest_level
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "app" / "data"
@@ -74,13 +74,22 @@ def main() -> None:
             p = float(probs.loc[i, l])
             boost, rule_texts = apply_rules(c, l)
             score = 1 - (1 - p) * (1 - boost)
+            # better than the average client = net push of all drivers is positive
+            profile_fits = bool(np.log(p / (1 - p)) > model.models[l]["w"][0])
+            products = match(c, l, catalog)
+            sellable = bool(products["best"]) or not products["has_catalog"]
+            level = suggest_level(score, profile_fits, bool(rule_texts), sellable)
+            if not level:
+                continue
+            drivers = [d for d in model.explain(row, l, top=99)
+                       if d["contribution"] >= 0.03 and not d["label"].startswith("Does not have")]
             recs.append({
                 "lob": l, "label": LOB_LABEL[l],
-                "ml_prob": round(p, 3), "rule_boost": round(boost, 3), "score": round(score, 3),
+                "ml_prob": round(p, 3), "rule_boost": round(boost, 3), "score": round(score, 3), "fit": level,
                 "expected_premium": round(med_prem[l], 0),
-                "drivers": model.explain(row, l),
+                "drivers": drivers[:4] if profile_fits else [],
                 "rules": rule_texts,
-                "products": match(c, l, catalog),
+                "products": products,
             })
         recs.sort(key=lambda r: -r["score"])
         c["recommendations"] = recs
@@ -99,7 +108,7 @@ def main() -> None:
             "n_clients": len(clients),
             "products_per_client": round(float(np.mean([c["n_products"] for c in clients])), 2),
             "expected_products_per_client_after": round(float(np.mean(
-                [c["n_products"] + sum(r["score"] for r in c["recommendations"] if r["score"] >= 0.5)
+                [c["n_products"] + sum(r["score"] for r in c["recommendations"])
                  for c in clients])), 2),
             "premium_volume": round(sum(c["premium_total"] for c in clients), 0),
             "expected_uplift": round(sum(c["potential"] for c in clients), 0),

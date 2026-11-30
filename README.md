@@ -1,8 +1,8 @@
 # Cross-Sell Copilot for insurance brokers (hackathon demo)
 
 Recommends the next policy for each client of an insurance broker (Portuguese
-market), explains why, and lets the broker accept or reject it. Every decision
-is logged as training data.
+market), explains why, and shows which insurer offers it. Clients get as many
+suggestions as make sense: several, one or none.
 
 **Why it matters:** 50 policies on 5 clients are worth more than 50 policies on
 50 clients. Every additional policy deepens the relationship and makes the
@@ -40,6 +40,11 @@ premiums, so they would leak the answer.
 * Broker rules for Portugal (mortgage → Vida/Multirriscos, self-employed → Acidentes de Trabalho, …),
   shown separately from the ML score: `score = 1 − (1 − p_ml)(1 − rule_boost)`.
 
+* A line is only suggested if its score is at least 0.5, **and** the profile speaks for it (net push of
+  all drivers above the average client) or a broker rule applies, **and** a catalogue product accepts the
+  client (if the line has a catalogue). The broker sees a 1-5 fit (3: ≥0.5, 4: ≥0.65, 5: ≥0.8), never the
+  probability, because the score is P(holds), not P(buys). Check: `python3 -m src.rules`.
+
 ## Product matching
 
 `data/products_pt.json` is a hand-curated catalogue of Portuguese products with joining-age
@@ -58,8 +63,10 @@ Hit@1 / Hit@2 are reported against these baselines: random and "most popular pro
 Clients holding all 5 lines are excluded (after hiding one, only one candidate would be left).
 Learning curve: hit@1 vs. number of training clients.
 
-What this does **not** show: real conversion. That is what the accept/reject log
-(`data/feedback.jsonl`) is for in a pilot.
+The results are in the dashboard under `http://localhost:8000/#model` (hidden from brokers).
+
+What this does **not** show: real conversion. The UI has no accept/reject buttons; the
+`/api/feedback` endpoint and its log (`data/feedback.jsonl`) are still there for a pilot.
 
 ## Structure
 
@@ -70,6 +77,6 @@ src/data.py         A2Z loader, cleaning, ownership definition, synthetic fallba
 src/model.py        numpy logistic regression, explanations
 src/rules.py        Portuguese broker rules
 src/backtest.py     hide-one evaluation + learning curve
-app/index.html      broker dashboard (client table, model performance tab)
-app/customer.html   client widget (embeddable as iframe): recommendations, why, accept/reject
+app/index.html      broker dashboard (client table; model performance tab with #model)
+app/customer.html   client widget (embeddable as iframe): suggestions, insurers, why
 ```

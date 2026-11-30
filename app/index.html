@@ -11,15 +11,14 @@
   <div class="top">
     <div>
       <h1>Cross-Sell Copilot</h1>
-      <div class="muted">Which client should get which policy next — and why.</div>
+      <div class="muted">Cover worth discussing with each client, and where to get it.</div>
     </div>
-    <div class="muted small" id="source"></div>
   </div>
   <div id="banner"></div>
 
   <div class="kpis" id="kpis"></div>
 
-  <div class="tabs">
+  <div class="tabs" id="tabs" hidden>
     <div class="tab active" data-tab="clients">Clients</div>
     <div class="tab" data-tab="perf">Model performance</div>
   </div>
@@ -28,7 +27,7 @@
     <table>
       <thead><tr>
         <th>Client</th><th>Age</th><th>Region</th><th>Current policies</th><th class="right">#</th>
-        <th>Top recommendation</th><th class="right">Upsell potential / yr</th><th>Status</th>
+        <th>Worth discussing</th><th class="right">Upsell potential / yr</th>
       </tr></thead>
       <tbody id="rows"></tbody>
     </table>
@@ -71,45 +70,37 @@
 <script>
 const eur = v => "€" + Math.round(v).toLocaleString("en-US");
 const pct = v => Math.round(v * 100) + "%";
-let META, CLIENTS, STATE = {};
+let META, CLIENTS;
 
 const FEATURE_LABEL = {age: "Age", age_sq: "Life stage", tenure: "Years as client", educ: "Education",
   log_salary: "Income", children: "Children", area_2: "Region 2", area_3: "Region 3", area_4: "Region 4"};
 
 async function load() {
-  [META, CLIENTS, STATE] = await Promise.all([
+  [META, CLIENTS] = await Promise.all([
     fetch("data/meta.json").then(r => r.json()),
     fetch("data/clients.json").then(r => r.json()),
-    fetch("/api/feedback").then(r => r.ok ? r.json() : {}).catch(() => ({})),
   ]);
   render();
 }
 
 function render() {
-  document.getElementById("source").textContent = `Training data: ${META.source} · ${META.n_customers.toLocaleString()} customers`;
   document.getElementById("banner").innerHTML = META.synthetic
     ? `<div class="banner warn">SYNTHETIC development data. Do not use these numbers in the pitch.</div>` : "";
-  const b = META.book, decided = Object.values(STATE);
-  const acc = decided.filter(x => x === "accept").length, rej = decided.filter(x => x === "reject").length;
+  const b = META.book;
   document.getElementById("kpis").innerHTML = [
     [b.n_clients, "Clients in book"],
     [`${b.products_per_client} → ${b.expected_products_per_client_after}`, "Policies per client (now → potential)"],
     [eur(b.premium_volume), "Annual premium volume"],
-    [eur(b.expected_uplift), "Expected upsell potential / yr"],
-    [`${acc} ✓ · ${rej} ✕`, "Broker decisions logged (training signal)"],
+    [eur(b.expected_uplift), "Upsell potential / yr"],
   ].map(([v, l]) => `<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
 
   document.getElementById("rows").innerHTML = CLIENTS.map(c => {
-    const top = c.recommendations[0];
-    const st = top ? STATE[`${c.id}:${top.lob}`] : null;
-    const anyAcc = c.recommendations.some(r => STATE[`${c.id}:${r.lob}`] === "accept");
     return `<tr onclick="openClient(${c.id})">
       <td><b>${c.name}</b></td><td>${c.age}</td><td>Region ${c.area}</td>
       <td>${c.products.map(p => `<span class="chip">${p.lob}</span>`).join("")}</td>
       <td class="right">${c.n_products}</td>
-      <td>${top ? `<span class="chip rec">${top.lob} · ${pct(top.score)}</span>${top.products && top.products.best ? `<div class="small muted">→ ${top.products.best.product}</div>` : ""}` : "—"}</td>
-      <td class="right">${eur(c.potential)}</td>
-      <td>${anyAcc ? '<span class="status accept">Accepted</span>' : st === "reject" ? '<span class="status reject">Rejected</span>' : '<span class="muted small">Open</span>'}</td>
+      <td>${c.recommendations.map(r => `<div><span class="chip rec">${r.lob}</span>${r.products.best ? ` <span class="small muted">${r.products.best.insurer}</span>` : ""}</div>`).join("") || '<span class="muted">—</span>'}</td>
+      <td class="right">${c.recommendations.length ? eur(c.potential) : '<span class="muted">—</span>'}</td>
     </tr>`;
   }).join("");
   renderPerf();
@@ -158,12 +149,12 @@ function openClient(id) {
 }
 function closePanel() { document.getElementById("overlay").classList.remove("open"); }
 document.getElementById("overlay").addEventListener("click", e => { if (e.target.id === "overlay") closePanel(); });
-window.addEventListener("message", e => { if (e.data && e.data.type === "feedback") { STATE = e.data.state; render(); } });
 document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
   document.querySelectorAll(".tab").forEach(x => x.classList.toggle("active", x === t));
   document.getElementById("tab-clients").style.display = t.dataset.tab === "clients" ? "" : "none";
   document.getElementById("tab-perf").style.display = t.dataset.tab === "perf" ? "" : "none";
 });
+document.getElementById("tabs").hidden = location.hash !== "#model";  // model numbers are for the pitch, not for brokers
 load();
 </script>
 </body>
