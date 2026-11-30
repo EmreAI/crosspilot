@@ -107,7 +107,7 @@ function render() {
       <td><b>${c.name}</b></td><td>${c.age}</td><td>Region ${c.area}</td>
       <td>${c.products.map(p => `<span class="chip">${p.lob}</span>`).join("")}</td>
       <td class="right">${c.n_products}</td>
-      <td>${top ? `<span class="chip rec">${top.lob} · ${pct(top.score)}</span>` : "—"}</td>
+      <td>${top ? `<span class="chip rec">${top.lob} · ${pct(top.score)}</span>${top.products && top.products.best ? `<div class="small muted">→ ${top.products.best.product}</div>` : ""}` : "—"}</td>
       <td class="right">${eur(c.potential)}</td>
       <td>${anyAcc ? '<span class="status accept">Accepted</span>' : st === "reject" ? '<span class="status reject">Rejected</span>' : '<span class="muted small">Open</span>'}</td>
     </tr>`;

@@ -13,6 +13,7 @@ import pandas as pd
 from src.backtest import run_all
 from src.data import LOB_LABEL, LOBS, load
 from src.model import CrossSellModel
+from src.products import load_catalog, match
 from src.rules import apply_rules
 
 ROOT = Path(__file__).resolve().parent
@@ -46,6 +47,7 @@ def main() -> None:
     pool = test[(n_own >= 1) & (n_own <= 4)]
     book = pool.sample(n=min(N_CLIENTS, len(pool)), random_state=11).reset_index(drop=True)
     probs = model.predict_proba(book)
+    catalog = load_catalog()
 
     clients = []
     for i, row in book.iterrows():
@@ -78,6 +80,7 @@ def main() -> None:
                 "expected_premium": round(med_prem[l], 0),
                 "drivers": model.explain(row, l),
                 "rules": rule_texts,
+                "products": match(c, l, catalog),
             })
         recs.sort(key=lambda r: -r["score"])
         c["recommendations"] = recs

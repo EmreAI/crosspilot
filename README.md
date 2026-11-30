@@ -40,6 +40,16 @@ premiums, so they would leak the answer.
 * Broker rules for Portugal (mortgage → Vida/Multirriscos, self-employed → Acidentes de Trabalho, …),
   shown separately from the ML score: `score = 1 − (1 − p_ml)(1 − rule_boost)`.
 
+## Product matching
+
+`data/products_pt.json` is a hand-curated catalogue of Portuguese products with joining-age
+limits and indicative premiums (sources: DECO Proteste comparison of senior health
+insurance, insurer/bank product sheets; every entry links its source). For each
+recommendation `src/products.py` excludes products the client is too old/young for
+(with the reason) and ranks the rest: senior products first for 55+, then cheapest.
+Lines without catalogue entries yet: Motor, Household, Work. In production this is the
+broker's own partner catalogue. Prices are indicative. Check them before quoting.
+
 ## Evaluation (hide-one backtest)
 
 25 % of clients are held out. For each of them one held policy is hidden, and the

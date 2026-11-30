@@ -44,6 +44,30 @@ function driverRow(d, maxAbs) {
     <div class="drvbar"><div class="mid"></div><div class="b" style="${pos ? `left:50%;width:${w}%;background:var(--pos)` : `right:50%;width:${w}%;background:var(--neg)`}"></div></div></div>`;
 }
 
+const ageLimit = p => p.max_age == null ? `from ${p.min_age}, no upper joining limit` : `joining ${p.min_age}–${p.max_age}`;
+const priceTxt = p => p.price == null ? "price on request" : `${p.price_approx ? "≈ " : ""}${eur(p.price)} / yr`;
+
+function productBlock(r) {
+  const m = r.products;
+  if (!m || !m.has_catalog)
+    return `<div class="prod muted small">No partner products in the catalogue for this line yet.</div>`;
+  if (!m.best)
+    return `<div class="prod"><b class="neg">No product in the catalogue accepts this client.</b>
+      ${m.excluded.map(p => `<div class="small muted">✕ ${p.product}: ${p.reason}</div>`).join("")}</div>`;
+  const b = m.best, others = m.eligible.slice(1, 4);
+  return `<div class="prod">
+    <div class="small muted" style="margin-bottom:4px">BEST PRODUCT MATCH</div>
+    <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline">
+      <div><b>${b.product}</b> <span class="muted">· ${b.insurer}</span><br>
+        <span class="small muted">✓ eligible (${ageLimit(b)})${b.note ? " · " + b.note : ""} · <a href="${b.url}" target="_blank">source: ${b.source}</a></span></div>
+      <div style="white-space:nowrap"><b>${priceTxt(b)}</b></div>
+    </div>
+    ${others.length ? `<div class="small" style="margin-top:6px"><span class="muted">Also eligible:</span> ${others.map(p => `${p.product} (${priceTxt(p)})`).join(" · ")}</div>` : ""}
+    ${m.excluded.length ? `<details class="small" style="margin-top:6px"><summary class="muted">${m.excluded.length} product${m.excluded.length > 1 ? "s" : ""} not available for this client</summary>
+      ${m.excluded.map(p => `<div class="muted">✕ ${p.product} (${p.insurer}): ${p.reason}</div>`).join("")}</details>` : ""}
+  </div>`;
+}
+
 function render() {
   const c = C;
   const recs = c.recommendations;
@@ -69,7 +93,7 @@ function render() {
       return `<div class="rec-card ${st || ""}">
         <div class="rec-head">
           <div><span class="muted small">#${i + 1}</span> <b>${r.label}</b><br>
-            <span class="muted small">typical premium ${eur(r.expected_premium)} / yr</span></div>
+            <span class="muted small">avg. premium in training data (2016): ${eur(r.expected_premium)} / yr</span></div>
           <div class="score" title="Combined likelihood">${pct(r.score)}</div>
         </div>
         <div class="compbar"><div class="ml" style="width:${r.score * mlShare * 100}%"></div><div class="rl" style="width:${r.score * (1 - mlShare) * 100}%"></div></div>
@@ -78,6 +102,7 @@ function render() {
         <div class="drivers"><div class="small muted" style="margin-bottom:3px">Why (vs. average client):</div>
           ${r.drivers.filter(d => Math.abs(d.contribution) >= 0.03).slice(0, 4).map(d => driverRow(d, maxAbs)).join("")}</div>
         ${r.rules.length ? `<div class="rules">${r.rules.map(t => "• " + t).join("<br>")}</div>` : ""}
+        ${productBlock(r)}
         <div class="actions">
           ${st ? `<span class="status ${st}">${st === "accept" ? "✓ Accepted – added to pipeline" : "✕ Rejected"}</span>
                   <button onclick="decide('${r.lob}','reset')">Undo</button>`

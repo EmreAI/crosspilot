@@ -51,6 +51,10 @@ button.reject { background: #fff; color: var(--neg); border-color: #fca5a5; }
 .drvbar .mid { position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: #cbd5e1; }
 .drvbar .b { position: absolute; top: 0; bottom: 0; border-radius: 3px; }
 .rules { margin: 8px 0 0; padding: 8px 10px; background: var(--rule-soft); border-radius: 8px; font-size: 12.5px; }
+.prod { margin-top: 10px; padding: 10px 12px; border: 1px dashed #c7d2fe; background: #f8faff; border-radius: 8px; font-size: 13px; }
+.prod a { color: var(--accent); }
+.neg { color: var(--neg); }
+details summary { cursor: pointer; }
 .actions { display: flex; gap: 8px; margin-top: 12px; align-items: center; }
 .profile { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 14px; font-size: 13px; }
 .profile b { display: block; font-size: 11px; color: var(--muted); font-weight: 600; }
