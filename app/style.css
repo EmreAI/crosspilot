@@ -6,7 +6,13 @@
 body { margin: 0; font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; background: var(--bg); color: var(--text); }
 h1 { font-size: 20px; margin: 0; } h2 { font-size: 16px; margin: 0 0 12px; } h3 { font-size: 14px; margin: 0; }
 .muted { color: var(--muted); } .small { font-size: 12px; }
-.wrap { max-width: 1200px; margin: 0 auto; padding: 20px; }
+.shell { display: flex; min-height: 100vh; }
+.side { flex: 0 0 190px; padding: 20px 12px; background: var(--card); border-right: 1px solid var(--line); }
+.brand { font-weight: 700; font-size: 16px; padding: 0 10px 14px; }
+.nav { display: block; padding: 8px 10px; border-radius: 8px; margin-bottom: 2px; }
+.nav[aria-disabled] { color: #9ca3af; cursor: not-allowed; user-select: none; }
+.nav.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.wrap { flex: 1; min-width: 0; max-width: 1200px; margin: 0 auto; padding: 20px; }
 .top { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 16px; }
 .banner { padding: 8px 12px; border-radius: 8px; font-size: 13px; margin-bottom: 14px; }
 .banner.warn { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; font-weight: 600; }
@@ -54,4 +60,4 @@ details summary { cursor: pointer; }
 .hbar { height: 14px; background: #f1f3f6; border-radius: 4px; position: relative; overflow: hidden; }
 .hbar span { position: absolute; left: 0; top: 0; bottom: 0; background: var(--accent); border-radius: 4px; }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-@media (max-width: 900px) { .kpis { grid-template-columns: repeat(2, 1fr); } .grid2 { grid-template-columns: 1fr; } .bars .row { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .side { display: none; } .kpis { grid-template-columns: repeat(2, 1fr); } .grid2 { grid-template-columns: 1fr; } .bars .row { grid-template-columns: 1fr; } }

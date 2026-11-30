@@ -2,8 +2,11 @@
 own and ask: does the model rank the hidden product first among the products
 the customer (apparently) does not have?
 
-Customers who own all products are skipped after hiding one there would be
-only a single candidate, which would inflate the score.
+Lines the app never suggests (Motor) are neither hidden nor candidates; they stay
+visible to the model as part of the portfolio. Customers who own all remaining lines
+are skipped: after hiding one there would be only a single candidate, which would
+inflate the score. Not covered: broker rules and the self-employed filter for Work
+(no CRM fields in the data).
 """
 from __future__ import annotations
 
@@ -12,26 +15,28 @@ import pandas as pd
 
 from .data import LOBS
 from .model import CrossSellModel
+from .rules import NEVER_SUGGESTED
 
 OWN = [f"own_{l}" for l in LOBS]
+CAND = np.array([l not in NEVER_SUGGESTED for l in LOBS])
 
 
 def make_tasks(test: pd.DataFrame, seed: int = 0) -> tuple[pd.DataFrame, pd.DataFrame, np.ndarray]:
     """Returns (customers, masked ownership, index of hidden LOB)."""
     rng = np.random.default_rng(seed)
     own = test[OWN].to_numpy()
-    n_own = own.sum(axis=1)
-    keep = (n_own >= 1) & (n_own < len(LOBS))
+    n_own = own[:, CAND].sum(axis=1)
+    keep = (n_own >= 1) & (n_own < CAND.sum())
     cust = test[keep]
     own = own[keep]
-    hidden = np.array([rng.choice(np.flatnonzero(r)) for r in own])
+    hidden = np.array([rng.choice(np.flatnonzero(r & CAND)) for r in own])
     masked = own.copy()
     masked[np.arange(len(own)), hidden] = 0
     return cust, pd.DataFrame(masked, columns=OWN, index=cust.index), hidden
 
 
 def _hits(scores: np.ndarray, masked: np.ndarray, hidden: np.ndarray, k: int) -> float:
-    s = np.where(masked == 1, -np.inf, scores)  # only products not owned are candidates
+    s = np.where((masked == 1) | ~CAND, -np.inf, scores)  # only suggestable products not owned are candidates
     topk = np.argsort(-s, axis=1)[:, :k]
     return float((topk == hidden[:, None]).any(1).mean())
 
@@ -49,7 +54,7 @@ def evaluate(model: CrossSellModel | None, train: pd.DataFrame, tasks, ks=(1, 2)
 
 def random_baseline(tasks, ks=(1, 2)) -> dict:
     _, masked, _ = tasks
-    n_cand = (len(LOBS) - masked.to_numpy().sum(axis=1)).astype(float)
+    n_cand = (CAND.sum() - masked.to_numpy()[:, CAND].sum(axis=1)).astype(float)
     return {f"hit@{k}": float(np.minimum(k / n_cand, 1).mean()) for k in ks}
 
 

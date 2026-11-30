@@ -13,73 +13,73 @@
  "products_per_customer": 3.01,
  "backtest": {
   "n_train": 7563,
-  "n_test_tasks": 2273,
+  "n_test_tasks": 1597,
   "versions": [
    {
     "name": "Random guess",
     "key": "random",
-    "hit@1": 0.3469716967297258,
-    "hit@2": 0.6939433934594516
+    "hit@1": 0.38702776038405345,
+    "hit@2": 0.7740555207681069
    },
    {
     "name": "v1 · Most popular product",
     "key": "popularity",
-    "hit@1": 0.6744390673119226,
-    "hit@2": 0.9326880774307084
+    "hit@1": 0.6380713838447089,
+    "hit@2": 0.9292423293675642
    },
    {
     "name": "v2 · ML on demographics",
     "key": "demographics",
-    "hit@1": 0.7487901451825781,
-    "hit@2": 0.959524857017158
+    "hit@1": 0.6430807764558547,
+    "hit@2": 0.9248591108328115
    },
    {
     "name": "v3 · ML on demographics + current portfolio",
     "key": "full",
-    "hit@1": 0.7712274527056753,
-    "hit@2": 0.9560052793664761
+    "hit@1": 0.654351909830933,
+    "hit@2": 0.9298685034439574
    }
   ],
   "learning_curve": [
    {
     "train_size": 50,
-    "demographics": 0.6686317641882973,
-    "full": 0.6864056313242412
+    "demographics": 0.5539135879774577,
+    "full": 0.5462742642454603
    },
    {
     "train_size": 100,
-    "demographics": 0.7132424109106907,
-    "full": 0.724945006599208
+    "demographics": 0.5878522229179712,
+    "full": 0.5906073888541015
    },
    {
     "train_size": 250,
-    "demographics": 0.7369995600527937,
-    "full": 0.7511658600967883
+    "demographics": 0.6216656230432059,
+    "full": 0.6278021289918596
    },
    {
     "train_size": 500,
-    "demographics": 0.7480862296524418,
-    "full": 0.763484381874175
+    "demographics": 0.6380713838447089,
+    "full": 0.6448340638697558
    },
    {
     "train_size": 1000,
-    "demographics": 0.7539815222173338,
-    "full": 0.7703475582930048
+    "demographics": 0.6467125860989354,
+    "full": 0.6541014402003757
    },
    {
     "train_size": 2500,
-    "demographics": 0.7517817861856576,
-    "full": 0.7701715794104708
+    "demographics": 0.6425798371947403,
+    "full": 0.6538509705698183
    },
    {
     "train_size": 5000,
-    "demographics": 0.7517817861856576,
-    "full": 0.7716673999120106
+    "demographics": 0.6433312460864119,
+    "full": 0.6571070757670633
    },
    {
     "train_size": 7563,
-    "demographics": 0.7487901451825781,
-    "full": 0.7712274527056753
+    "demographics": 0.6430807764558547,
+    "full": 0.654351909830933
    }
   ]
  },

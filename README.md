@@ -59,9 +59,10 @@ broker's own partner catalogue. Prices are indicative. Check them before quoting
 ## Evaluation (hide-one backtest)
 
 25 % of clients are held out. For each of them one held policy is hidden, and the
-model must rank it among all products the client (apparently) doesn't hold.
+model must rank it among all products the client (apparently) doesn't hold. Motor is left
+out, because the app never suggests it (it stays visible as part of the portfolio).
 Hit@1 / Hit@2 are reported against these baselines: random and "most popular product".
-Clients holding all 5 lines are excluded (after hiding one, only one candidate would be left).
+Clients holding all 4 other lines are excluded (after hiding one, only one candidate would be left).
 Learning curve: hit@1 vs. number of training clients.
 
 The results are in the dashboard under `http://localhost:8000/#model` (hidden from brokers).
@@ -74,6 +75,7 @@ What this does **not** show: real conversion. The UI has no accept/reject button
 ```
 build.py            train, backtest, export JSON for the UI
 server.py           stdlib web server + /api/feedback
+pitch_numbers.py    prints pitch numbers that are not in the UI (lift, 20 splits, value per policy count)
 src/data.py         A2Z loader, cleaning, ownership definition, synthetic fallback
 src/model.py        numpy logistic regression, explanations
 src/rules.py        Portuguese broker rules

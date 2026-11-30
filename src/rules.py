@@ -7,6 +7,8 @@ Combined score = 1 - (1 - ml_prob) * (1 - rule_strength)
 """
 from __future__ import annotations
 
+NEVER_SUGGESTED = ["Motor"]  # also left out of the backtest
+
 RULES = [
     {
         "id": "mortgage_life", "lob": "Life", "strength": 0.5,
@@ -47,7 +49,7 @@ def apply_rules(client: dict, lob: str) -> tuple[float, list[str]]:
 
 def applicable(client: dict, lob: str) -> bool:
     """Lines we never suggest, whatever the model says."""
-    if lob == "Motor":
+    if lob in NEVER_SUGGESTED:
         return False
     # employees are insured through their employer; only the self-employed buy this themselves
     return lob != "Work" or client["self_employed"]

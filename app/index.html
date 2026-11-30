@@ -7,6 +7,19 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="shell">
+  <nav class="side" aria-label="Main">
+    <div class="brand">Broker</div>
+    <span class="nav" aria-disabled="true">Dashboard</span>
+    <span class="nav" aria-disabled="true">Leads</span>
+    <span class="nav" aria-disabled="true">Clients</span>
+    <span class="nav" aria-disabled="true">Policies</span>
+    <span class="nav active" aria-current="page">Cross-selling</span>
+    <span class="nav" aria-disabled="true">Claims</span>
+    <span class="nav" aria-disabled="true">Commissions</span>
+    <span class="nav" aria-disabled="true">Calendar</span>
+    <span class="nav" aria-disabled="true">Settings</span>
+  </nav>
 <div class="wrap">
   <div class="top">
     <div>
@@ -37,13 +50,13 @@
     <div class="card" style="margin-bottom:16px">
       <h2>Backtest: hide one policy, can the model find it?</h2>
       <p class="muted" style="margin-top:-6px">For every held-out client we hide one policy they really hold. The model only sees the rest
-        of the profile and must rank the missing policy among all policies the client does not hold.
+        of the profile and must rank the missing policy among all policies the client does not hold (without Motor, which is never suggested).
         <b>Hit@1</b> = the hidden policy is the #1 recommendation. <span id="ntasks"></span></p>
       <div class="bars" id="versions"></div>
     </div>
     <div class="grid2">
       <div class="card">
-        <h2>More data → better recommendations</h2>
+        <h2>Accuracy levels off at about 1,000 clients</h2>
         <div id="curve"></div>
         <div class="legend" style="margin-top:6px">
           <span><span class="dot" style="background:var(--accent)"></span>v3 demographics + portfolio</span>
@@ -58,6 +71,7 @@
       </div>
     </div>
   </div>
+</div>
 </div>
 
 <div class="overlay" id="overlay">
@@ -155,6 +169,7 @@ document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
   document.getElementById("tab-perf").style.display = t.dataset.tab === "perf" ? "" : "none";
 });
 document.getElementById("tabs").hidden = location.hash !== "#model";  // model numbers are for the pitch, not for brokers
+addEventListener("hashchange", () => location.reload());
 load();
 </script>
 </body>
