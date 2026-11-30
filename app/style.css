@@ -73,7 +73,7 @@ button.primary { background: var(--accent); border-color: var(--accent); color: 
 .results .on { font-weight: 600; border-color: currentColor; } .on.reminder, .status.reminder { color: var(--accent); }
 .on.won, .status.won { color: var(--pos); } .on.lost, .status.lost { color: var(--muted); } .err { color: var(--neg); margin-top: 6px; }
 .reset { margin-left: auto; border-color: transparent; background: none; color: var(--muted); }
-.reminder { margin-top: 8px; padding: 4px 10px 10px; background: var(--bg); border-radius: 8px; }
+form.reminder { margin-top: 8px; padding: 4px 10px 10px; background: var(--bg); border-radius: 8px; }
 .kind { display: flex; align-items: center; gap: 6px; padding: 5px 10px 5px 0; cursor: pointer; }
 .note { margin-top: 10px; } .note textarea { display: block; width: 100%; font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; resize: vertical; }
 .note button { margin-top: 6px; }
