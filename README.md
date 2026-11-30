@@ -52,7 +52,8 @@ limits and indicative premiums (sources: DECO Proteste comparison of senior heal
 insurance, insurer/bank product sheets; every entry links its source). For each
 recommendation `src/products.py` excludes products the client is too old/young for
 (with the reason) and ranks the rest: senior products first for 55+, then cheapest.
-Lines without catalogue entries yet: Motor, Household, Work. In production this is the
+Motor is never suggested, and Work only to the self-employed (employees are insured through their
+employer): `src/rules.py: applicable`. Products without a price are listed alphabetically by insurer. In production this is the
 broker's own partner catalogue. Prices are indicative. Check them before quoting.
 
 ## Evaluation (hide-one backtest)

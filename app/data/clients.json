@@ -38,9 +38,87 @@
      "Owns their home without home insurance on file"
     ],
     "products": {
-     "has_catalog": false,
-     "best": null,
-     "eligible": [],
+     "has_catalog": true,
+     "best": {
+      "id": "ageas_casa",
+      "insurer": "Ageas Seguros",
+      "product": "Casa Segura",
+      "segment": "general",
+      "note": "Owners and tenants; 28 base covers",
+      "source": "Ageas",
+      "url": "https://www.ageas.pt/particulares/produtos/casa/",
+      "min_age": null,
+      "max_age": null,
+      "price": null,
+      "price_approx": false
+     },
+     "eligible": [
+      {
+       "id": "ageas_casa",
+       "insurer": "Ageas Seguros",
+       "product": "Casa Segura",
+       "segment": "general",
+       "note": "Owners and tenants; 28 base covers",
+       "source": "Ageas",
+       "url": "https://www.ageas.pt/particulares/produtos/casa/",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "allianz_casa",
+       "insurer": "Allianz",
+       "product": "Allianz Casa",
+       "segment": "general",
+       "note": "Building, contents or both",
+       "source": "Allianz product sheet",
+       "url": "https://www.allianz.pt/content/dam/onemarketing/iberolatam/allianz-pt/seguros-/casa/docs/DISPS_Casa_PT.pdf",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "fidelidade_casa",
+       "insurer": "Fidelidade (via CGD)",
+       "product": "Fidelidade Casa",
+       "segment": "general",
+       "note": "Owners and tenants; Casa 1 plan only without a mortgage",
+       "source": "CGD",
+       "url": "https://www.cgd.pt/Particulares/Seguros/Pages/Fidelidade-Casa.aspx",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "generali_multirrisco",
+       "insurer": "Generali Seguros (via CTT)",
+       "product": "Multirrisco Casa",
+       "segment": "general",
+       "note": "Check that the product is still sold",
+       "source": "Product sheet, 2022",
+       "url": "https://www.ctt.pt/application/themes/pdfs/particulares/dinheiro-e-seguros/ipc-dds-multirrisco-casa.pdf",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "mapfre_casa",
+       "insurer": "MAPFRE",
+       "product": "MAPFRE Casa",
+       "segment": "general",
+       "note": "Building and/or contents; main home, second home or long-term let",
+       "source": "MAPFRE product sheet",
+       "url": "https://mapfre.pt/media/DIPS_340_MAPFRE_CASA_01102024.pdf",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      }
+     ],
      "excluded": []
     }
    },
@@ -60,19 +138,58 @@
     "products": {
      "has_catalog": true,
      "best": {
-      "id": "gamalife_vida",
-      "insurer": "GamaLife (Novo Banco dos Açores)",
-      "product": "Vida Segura",
+      "id": "ageas_ritmo",
+      "insurer": "Ageas Seguros",
+      "product": "Ritmo Vida Família",
       "segment": "general",
-      "note": "Disability/critical illness add-ons only up to 60",
-      "source": "Product terms",
-      "url": "https://www.novobancodosacores.pt/content/dam/NBA/pdfs/seguros/seguros-vida/condicoes-gerais-vida-segura-nbac.pdf.coredownload.inline.pdf",
+      "note": "Premium recalculated yearly by age",
+      "source": "Ageas",
+      "url": "https://www.ageas.pt/particulares/produtos/vida/ritmo-vida-familia/",
       "min_age": 18,
-      "max_age": 64,
+      "max_age": 66,
       "price": null,
       "price_approx": false
      },
      "eligible": [
+      {
+       "id": "ageas_ritmo",
+       "insurer": "Ageas Seguros",
+       "product": "Ritmo Vida Família",
+       "segment": "general",
+       "note": "Premium recalculated yearly by age",
+       "source": "Ageas",
+       "url": "https://www.ageas.pt/particulares/produtos/vida/ritmo-vida-familia/",
+       "min_age": 18,
+       "max_age": 66,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "ageas_viva_plus",
+       "insurer": "Ageas Seguros",
+       "product": "Viva Plus (Vida Top)",
+       "segment": "general",
+       "note": "Includes critical illness",
+       "source": "Ageas",
+       "url": "https://www.ageas.pt/particulares/produtos/vida/viva-plus/",
+       "min_age": 18,
+       "max_age": 64,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "fidelidade_geracoes",
+       "insurer": "Fidelidade (via CGD)",
+       "product": "Vida Risco Gerações Mais",
+       "segment": "general",
+       "note": "Not usable as mortgage security; check age limit with insurer",
+       "source": "CGD",
+       "url": "https://www.cgd.pt/particulares/seguros/pages/seguro-vida-risco-geracoes.aspx",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
       {
        "id": "gamalife_vida",
        "insurer": "GamaLife (Novo Banco dos Açores)",
@@ -106,7 +223,7 @@
        "insurer": "Fidelidade (via CGD)",
        "product": "Proteção Vital 65+",
        "segment": "senior",
-       "note": "Designed for residents aged 65+",
+       "note": "Funeral cover for residents aged 65+, not a death benefit for the family",
        "source": "CGD",
        "url": "https://www.cgd.pt/particulares/seguros/pages/protecao-vital65.aspx",
        "min_age": 65,
@@ -190,9 +307,87 @@
      "Owns their home without home insurance on file"
     ],
     "products": {
-     "has_catalog": false,
-     "best": null,
-     "eligible": [],
+     "has_catalog": true,
+     "best": {
+      "id": "ageas_casa",
+      "insurer": "Ageas Seguros",
+      "product": "Casa Segura",
+      "segment": "general",
+      "note": "Owners and tenants; 28 base covers",
+      "source": "Ageas",
+      "url": "https://www.ageas.pt/particulares/produtos/casa/",
+      "min_age": null,
+      "max_age": null,
+      "price": null,
+      "price_approx": false
+     },
+     "eligible": [
+      {
+       "id": "ageas_casa",
+       "insurer": "Ageas Seguros",
+       "product": "Casa Segura",
+       "segment": "general",
+       "note": "Owners and tenants; 28 base covers",
+       "source": "Ageas",
+       "url": "https://www.ageas.pt/particulares/produtos/casa/",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "allianz_casa",
+       "insurer": "Allianz",
+       "product": "Allianz Casa",
+       "segment": "general",
+       "note": "Building, contents or both",
+       "source": "Allianz product sheet",
+       "url": "https://www.allianz.pt/content/dam/onemarketing/iberolatam/allianz-pt/seguros-/casa/docs/DISPS_Casa_PT.pdf",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "fidelidade_casa",
+       "insurer": "Fidelidade (via CGD)",
+       "product": "Fidelidade Casa",
+       "segment": "general",
+       "note": "Owners and tenants; Casa 1 plan only without a mortgage",
+       "source": "CGD",
+       "url": "https://www.cgd.pt/Particulares/Seguros/Pages/Fidelidade-Casa.aspx",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "generali_multirrisco",
+       "insurer": "Generali Seguros (via CTT)",
+       "product": "Multirrisco Casa",
+       "segment": "general",
+       "note": "Check that the product is still sold",
+       "source": "Product sheet, 2022",
+       "url": "https://www.ctt.pt/application/themes/pdfs/particulares/dinheiro-e-seguros/ipc-dds-multirrisco-casa.pdf",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "mapfre_casa",
+       "insurer": "MAPFRE",
+       "product": "MAPFRE Casa",
+       "segment": "general",
+       "note": "Building and/or contents; main home, second home or long-term let",
+       "source": "MAPFRE product sheet",
+       "url": "https://mapfre.pt/media/DIPS_340_MAPFRE_CASA_01102024.pdf",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      }
+     ],
      "excluded": []
     }
    }
@@ -270,9 +465,87 @@
      "Owns their home without home insurance on file"
     ],
     "products": {
-     "has_catalog": false,
-     "best": null,
-     "eligible": [],
+     "has_catalog": true,
+     "best": {
+      "id": "ageas_casa",
+      "insurer": "Ageas Seguros",
+      "product": "Casa Segura",
+      "segment": "general",
+      "note": "Owners and tenants; 28 base covers",
+      "source": "Ageas",
+      "url": "https://www.ageas.pt/particulares/produtos/casa/",
+      "min_age": null,
+      "max_age": null,
+      "price": null,
+      "price_approx": false
+     },
+     "eligible": [
+      {
+       "id": "ageas_casa",
+       "insurer": "Ageas Seguros",
+       "product": "Casa Segura",
+       "segment": "general",
+       "note": "Owners and tenants; 28 base covers",
+       "source": "Ageas",
+       "url": "https://www.ageas.pt/particulares/produtos/casa/",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "allianz_casa",
+       "insurer": "Allianz",
+       "product": "Allianz Casa",
+       "segment": "general",
+       "note": "Building, contents or both",
+       "source": "Allianz product sheet",
+       "url": "https://www.allianz.pt/content/dam/onemarketing/iberolatam/allianz-pt/seguros-/casa/docs/DISPS_Casa_PT.pdf",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "fidelidade_casa",
+       "insurer": "Fidelidade (via CGD)",
+       "product": "Fidelidade Casa",
+       "segment": "general",
+       "note": "Owners and tenants; Casa 1 plan only without a mortgage",
+       "source": "CGD",
+       "url": "https://www.cgd.pt/Particulares/Seguros/Pages/Fidelidade-Casa.aspx",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "generali_multirrisco",
+       "insurer": "Generali Seguros (via CTT)",
+       "product": "Multirrisco Casa",
+       "segment": "general",
+       "note": "Check that the product is still sold",
+       "source": "Product sheet, 2022",
+       "url": "https://www.ctt.pt/application/themes/pdfs/particulares/dinheiro-e-seguros/ipc-dds-multirrisco-casa.pdf",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "mapfre_casa",
+       "insurer": "MAPFRE",
+       "product": "MAPFRE Casa",
+       "segment": "general",
+       "note": "Building and/or contents; main home, second home or long-term let",
+       "source": "MAPFRE product sheet",
+       "url": "https://mapfre.pt/media/DIPS_340_MAPFRE_CASA_01102024.pdf",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      }
+     ],
      "excluded": []
     }
    }
@@ -280,311 +553,6 @@
   "n_products": 4,
   "premium_total": 567.44,
   "potential": 224.0
- },
- {
-  "id": 2983,
-  "name": "Patrícia Martins",
-  "age": 78,
-  "tenure": 35,
-  "educ": 1,
-  "salary": 3419.0,
-  "area": 2,
-  "children": 0,
-  "has_mortgage": false,
-  "self_employed": false,
-  "owns_home": false,
-  "products": [
-   {
-    "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
-    "premium": 936.3
-   },
-   {
-    "lob": "Life",
-    "label": "Life (Vida)",
-    "premium": 195.48
-   }
-  ],
-  "recommendations": [
-   {
-    "lob": "Health",
-    "label": "Health (Saúde)",
-    "ml_prob": 0.881,
-    "rule_boost": 0.0,
-    "score": 0.881,
-    "fit": 5,
-    "expected_premium": 194.0,
-    "drivers": [
-     {
-      "feature": "age",
-      "label": "Age 78",
-      "contribution": 0.719
-     },
-     {
-      "feature": "children",
-      "label": "No children",
-      "contribution": 0.544
-     },
-     {
-      "feature": "own_Life",
-      "label": "Already has Life (Vida)",
-      "contribution": 0.337
-     },
-     {
-      "feature": "own_Household",
-      "label": "Already has Household (Multirriscos Habitação)",
-      "contribution": 0.271
-     }
-    ],
-    "rules": [],
-    "products": {
-     "has_catalog": true,
-     "best": {
-      "id": "tranq_55",
-      "insurer": "Generali Tranquilidade",
-      "product": "Tranquilidade Saúde +55 Valor Mais",
-      "segment": "senior",
-      "note": null,
-      "source": "DECO Proteste",
-      "url": "https://www.deco.proteste.pt/saude/seguro-saude/noticias/seguros-saude-seniores-caros-muito-restritos",
-      "min_age": 55,
-      "max_age": null,
-      "price": 480,
-      "price_approx": true
-     },
-     "eligible": [
-      {
-       "id": "tranq_55",
-       "insurer": "Generali Tranquilidade",
-       "product": "Tranquilidade Saúde +55 Valor Mais",
-       "segment": "senior",
-       "note": null,
-       "source": "DECO Proteste",
-       "url": "https://www.deco.proteste.pt/saude/seguro-saude/noticias/seguros-saude-seniores-caros-muito-restritos",
-       "min_age": 55,
-       "max_age": null,
-       "price": 480,
-       "price_approx": true
-      },
-      {
-       "id": "planicare_50",
-       "insurer": "Planicare",
-       "product": "Planicare Easy 50+",
-       "segment": "senior",
-       "note": null,
-       "source": "DECO Proteste",
-       "url": "https://www.deco.proteste.pt/saude/seguro-saude/noticias/seguros-saude-seniores-caros-muito-restritos",
-       "min_age": 50,
-       "max_age": null,
-       "price": 577,
-       "price_approx": true
-      },
-      {
-       "id": "acp_idade",
-       "insurer": "ACP",
-       "product": "ACP \"A Idade Não Conta\"",
-       "segment": "senior",
-       "note": "No joining-age limit",
-       "source": "e-konomista",
-       "url": "https://www.e-konomista.pt/idade-limite-para-seguro-saude/",
-       "min_age": 18,
-       "max_age": null,
-       "price": null,
-       "price_approx": false
-      },
-      {
-       "id": "mgen_essencial",
-       "insurer": "MGEN",
-       "product": "MGEN Essencial",
-       "segment": "general",
-       "note": "Whole household must be included",
-       "source": "DECO Proteste",
-       "url": "https://www.deco.proteste.pt/saude/seguro-saude/noticias/seguros-saude-seniores-caros-muito-restritos",
-       "min_age": 18,
-       "max_age": null,
-       "price": 1736,
-       "price_approx": true
-      },
-      {
-       "id": "mgen_ideal",
-       "insurer": "MGEN",
-       "product": "MGEN Ideal",
-       "segment": "general",
-       "note": "Whole household must be included",
-       "source": "DECO Proteste",
-       "url": "https://www.deco.proteste.pt/saude/seguro-saude/noticias/seguros-saude-seniores-caros-muito-restritos",
-       "min_age": 18,
-       "max_age": null,
-       "price": 2917,
-       "price_approx": true
-      }
-     ],
-     "excluded": [
-      {
-       "id": "medis_vintage",
-       "insurer": "Médis (Ageas)",
-       "product": "Médis Saúde Vintage",
-       "segment": "senior",
-       "note": "Fixed price, no medical questionnaire",
-       "source": "DECO Proteste",
-       "url": "https://www.deco.proteste.pt/saude/seguro-saude/noticias/seguros-saude-seniores-caros-muito-restritos",
-       "min_age": 55,
-       "max_age": 75,
-       "reason": "Joining only up to age 75; client is 78"
-      },
-      {
-       "id": "medis_vintage_plus",
-       "insurer": "Médis (Ageas)",
-       "product": "Médis Saúde Vintage Plus",
-       "segment": "senior",
-       "note": null,
-       "source": "DECO Proteste",
-       "url": "https://www.deco.proteste.pt/saude/seguro-saude/noticias/seguros-saude-seniores-caros-muito-restritos",
-       "min_age": 55,
-       "max_age": 75,
-       "reason": "Joining only up to age 75; client is 78"
-      },
-      {
-       "id": "multicare60_1",
-       "insurer": "Multicare (Fidelidade)",
-       "product": "Multicare 60+ · Multicare 1",
-       "segment": "senior",
-       "note": "Out-of-network use allowed",
-       "source": "DECO Proteste",
-       "url": "https://www.deco.proteste.pt/saude/seguro-saude/noticias/seguros-saude-seniores-caros-muito-restritos",
-       "min_age": 61,
-       "max_age": 70,
-       "reason": "Joining only up to age 70; client is 78"
-      },
-      {
-       "id": "multicare60_2",
-       "insurer": "Multicare (Fidelidade)",
-       "product": "Multicare 60+ · Multicare 2",
-       "segment": "senior",
-       "note": null,
-       "source": "DECO Proteste",
-       "url": "https://www.deco.proteste.pt/saude/seguro-saude/noticias/seguros-saude-seniores-caros-muito-restritos",
-       "min_age": 61,
-       "max_age": 70,
-       "reason": "Joining only up to age 70; client is 78"
-      },
-      {
-       "id": "una_base",
-       "insurer": "UNA Seguros",
-       "product": "UNA Saúde Sénior Ativo · Plano Base",
-       "segment": "senior",
-       "note": null,
-       "source": "DECO Proteste",
-       "url": "https://www.deco.proteste.pt/saude/seguro-saude/noticias/seguros-saude-seniores-caros-muito-restritos",
-       "min_age": 55,
-       "max_age": 74,
-       "reason": "Joining only up to age 74; client is 78"
-      },
-      {
-       "id": "una_1",
-       "insurer": "UNA Seguros",
-       "product": "UNA Saúde Sénior Ativo · Plano 1",
-       "segment": "senior",
-       "note": null,
-       "source": "DECO Proteste",
-       "url": "https://www.deco.proteste.pt/saude/seguro-saude/noticias/seguros-saude-seniores-caros-muito-restritos",
-       "min_age": 55,
-       "max_age": 74,
-       "reason": "Joining only up to age 74; client is 78"
-      },
-      {
-       "id": "mudum_senior",
-       "insurer": "Mudum",
-       "product": "Mudum Fórmula Sénior",
-       "segment": "senior",
-       "note": null,
-       "source": "DECO Proteste",
-       "url": "https://www.deco.proteste.pt/saude/seguro-saude/noticias/seguros-saude-seniores-caros-muito-restritos",
-       "min_age": 55,
-       "max_age": 75,
-       "reason": "Joining only up to age 75; client is 78"
-      },
-      {
-       "id": "asisa_plus",
-       "insurer": "ASISA",
-       "product": "ASISA Plus",
-       "segment": "general",
-       "note": null,
-       "source": "DECO Proteste",
-       "url": "https://www.deco.proteste.pt/saude/seguro-saude/noticias/seguros-saude-seniores-caros-muito-restritos",
-       "min_age": 18,
-       "max_age": 69,
-       "reason": "Joining only up to age 69; client is 78"
-      },
-      {
-       "id": "medis_opcao3",
-       "insurer": "Médis (Ageas)",
-       "product": "Médis Opção 3",
-       "segment": "general",
-       "note": null,
-       "source": "DECO Proteste",
-       "url": "https://www.deco.proteste.pt/saude/seguro-saude/noticias/seguros-saude-seniores-caros-muito-restritos",
-       "min_age": 18,
-       "max_age": 70,
-       "reason": "Joining only up to age 70; client is 78"
-      },
-      {
-       "id": "montepio_vital",
-       "insurer": "Lusitania (Montepio, AdvanceCare network)",
-       "product": "Seguro Montepio Saúde Vital",
-       "segment": "general",
-       "note": "Only for Montepio Saúde members",
-       "source": "Montepio",
-       "url": "https://www.montepio.org/seguro-montepio-saude/",
-       "min_age": 18,
-       "max_age": 65,
-       "reason": "Joining only up to age 65; client is 78"
-      }
-     ]
-    }
-   },
-   {
-    "lob": "Work",
-    "label": "Work Compensation (Acidentes de Trabalho)",
-    "ml_prob": 0.869,
-    "rule_boost": 0.0,
-    "score": 0.869,
-    "fit": 5,
-    "expected_premium": 60.0,
-    "drivers": [
-     {
-      "feature": "educ",
-      "label": "Education: Basic",
-      "contribution": 0.821
-     },
-     {
-      "feature": "own_Life",
-      "label": "Already has Life (Vida)",
-      "contribution": 0.433
-     },
-     {
-      "feature": "own_Household",
-      "label": "Already has Household (Multirriscos Habitação)",
-      "contribution": 0.302
-     },
-     {
-      "feature": "age",
-      "label": "Age 78",
-      "contribution": 0.241
-     }
-    ],
-    "rules": [],
-    "products": {
-     "has_catalog": false,
-     "best": null,
-     "eligible": [],
-     "excluded": []
-    }
-   }
-  ],
-  "n_products": 2,
-  "premium_total": 1131.78,
-  "potential": 223.0
  },
  {
   "id": 2341,
@@ -653,9 +621,87 @@
     ],
     "rules": [],
     "products": {
-     "has_catalog": false,
-     "best": null,
-     "eligible": [],
+     "has_catalog": true,
+     "best": {
+      "id": "ageas_casa",
+      "insurer": "Ageas Seguros",
+      "product": "Casa Segura",
+      "segment": "general",
+      "note": "Owners and tenants; 28 base covers",
+      "source": "Ageas",
+      "url": "https://www.ageas.pt/particulares/produtos/casa/",
+      "min_age": null,
+      "max_age": null,
+      "price": null,
+      "price_approx": false
+     },
+     "eligible": [
+      {
+       "id": "ageas_casa",
+       "insurer": "Ageas Seguros",
+       "product": "Casa Segura",
+       "segment": "general",
+       "note": "Owners and tenants; 28 base covers",
+       "source": "Ageas",
+       "url": "https://www.ageas.pt/particulares/produtos/casa/",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "allianz_casa",
+       "insurer": "Allianz",
+       "product": "Allianz Casa",
+       "segment": "general",
+       "note": "Building, contents or both",
+       "source": "Allianz product sheet",
+       "url": "https://www.allianz.pt/content/dam/onemarketing/iberolatam/allianz-pt/seguros-/casa/docs/DISPS_Casa_PT.pdf",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "fidelidade_casa",
+       "insurer": "Fidelidade (via CGD)",
+       "product": "Fidelidade Casa",
+       "segment": "general",
+       "note": "Owners and tenants; Casa 1 plan only without a mortgage",
+       "source": "CGD",
+       "url": "https://www.cgd.pt/Particulares/Seguros/Pages/Fidelidade-Casa.aspx",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "generali_multirrisco",
+       "insurer": "Generali Seguros (via CTT)",
+       "product": "Multirrisco Casa",
+       "segment": "general",
+       "note": "Check that the product is still sold",
+       "source": "Product sheet, 2022",
+       "url": "https://www.ctt.pt/application/themes/pdfs/particulares/dinheiro-e-seguros/ipc-dds-multirrisco-casa.pdf",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "mapfre_casa",
+       "insurer": "MAPFRE",
+       "product": "MAPFRE Casa",
+       "segment": "general",
+       "note": "Building and/or contents; main home, second home or long-term let",
+       "source": "MAPFRE product sheet",
+       "url": "https://mapfre.pt/media/DIPS_340_MAPFRE_CASA_01102024.pdf",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      }
+     ],
      "excluded": []
     }
    }
@@ -733,9 +779,87 @@
      "Owns their home without home insurance on file"
     ],
     "products": {
-     "has_catalog": false,
-     "best": null,
-     "eligible": [],
+     "has_catalog": true,
+     "best": {
+      "id": "ageas_casa",
+      "insurer": "Ageas Seguros",
+      "product": "Casa Segura",
+      "segment": "general",
+      "note": "Owners and tenants; 28 base covers",
+      "source": "Ageas",
+      "url": "https://www.ageas.pt/particulares/produtos/casa/",
+      "min_age": null,
+      "max_age": null,
+      "price": null,
+      "price_approx": false
+     },
+     "eligible": [
+      {
+       "id": "ageas_casa",
+       "insurer": "Ageas Seguros",
+       "product": "Casa Segura",
+       "segment": "general",
+       "note": "Owners and tenants; 28 base covers",
+       "source": "Ageas",
+       "url": "https://www.ageas.pt/particulares/produtos/casa/",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "allianz_casa",
+       "insurer": "Allianz",
+       "product": "Allianz Casa",
+       "segment": "general",
+       "note": "Building, contents or both",
+       "source": "Allianz product sheet",
+       "url": "https://www.allianz.pt/content/dam/onemarketing/iberolatam/allianz-pt/seguros-/casa/docs/DISPS_Casa_PT.pdf",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "fidelidade_casa",
+       "insurer": "Fidelidade (via CGD)",
+       "product": "Fidelidade Casa",
+       "segment": "general",
+       "note": "Owners and tenants; Casa 1 plan only without a mortgage",
+       "source": "CGD",
+       "url": "https://www.cgd.pt/Particulares/Seguros/Pages/Fidelidade-Casa.aspx",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "generali_multirrisco",
+       "insurer": "Generali Seguros (via CTT)",
+       "product": "Multirrisco Casa",
+       "segment": "general",
+       "note": "Check that the product is still sold",
+       "source": "Product sheet, 2022",
+       "url": "https://www.ctt.pt/application/themes/pdfs/particulares/dinheiro-e-seguros/ipc-dds-multirrisco-casa.pdf",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "mapfre_casa",
+       "insurer": "MAPFRE",
+       "product": "MAPFRE Casa",
+       "segment": "general",
+       "note": "Building and/or contents; main home, second home or long-term let",
+       "source": "MAPFRE product sheet",
+       "url": "https://mapfre.pt/media/DIPS_340_MAPFRE_CASA_01102024.pdf",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      }
+     ],
      "excluded": []
     }
    }
@@ -780,19 +904,58 @@
     "products": {
      "has_catalog": true,
      "best": {
-      "id": "gamalife_vida",
-      "insurer": "GamaLife (Novo Banco dos Açores)",
-      "product": "Vida Segura",
+      "id": "ageas_ritmo",
+      "insurer": "Ageas Seguros",
+      "product": "Ritmo Vida Família",
       "segment": "general",
-      "note": "Disability/critical illness add-ons only up to 60",
-      "source": "Product terms",
-      "url": "https://www.novobancodosacores.pt/content/dam/NBA/pdfs/seguros/seguros-vida/condicoes-gerais-vida-segura-nbac.pdf.coredownload.inline.pdf",
+      "note": "Premium recalculated yearly by age",
+      "source": "Ageas",
+      "url": "https://www.ageas.pt/particulares/produtos/vida/ritmo-vida-familia/",
       "min_age": 18,
-      "max_age": 64,
+      "max_age": 66,
       "price": null,
       "price_approx": false
      },
      "eligible": [
+      {
+       "id": "ageas_ritmo",
+       "insurer": "Ageas Seguros",
+       "product": "Ritmo Vida Família",
+       "segment": "general",
+       "note": "Premium recalculated yearly by age",
+       "source": "Ageas",
+       "url": "https://www.ageas.pt/particulares/produtos/vida/ritmo-vida-familia/",
+       "min_age": 18,
+       "max_age": 66,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "ageas_viva_plus",
+       "insurer": "Ageas Seguros",
+       "product": "Viva Plus (Vida Top)",
+       "segment": "general",
+       "note": "Includes critical illness",
+       "source": "Ageas",
+       "url": "https://www.ageas.pt/particulares/produtos/vida/viva-plus/",
+       "min_age": 18,
+       "max_age": 64,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "fidelidade_geracoes",
+       "insurer": "Fidelidade (via CGD)",
+       "product": "Vida Risco Gerações Mais",
+       "segment": "general",
+       "note": "Not usable as mortgage security; check age limit with insurer",
+       "source": "CGD",
+       "url": "https://www.cgd.pt/particulares/seguros/pages/seguro-vida-risco-geracoes.aspx",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
       {
        "id": "gamalife_vida",
        "insurer": "GamaLife (Novo Banco dos Açores)",
@@ -826,7 +989,7 @@
        "insurer": "Fidelidade (via CGD)",
        "product": "Proteção Vital 65+",
        "segment": "senior",
-       "note": "Designed for residents aged 65+",
+       "note": "Funeral cover for residents aged 65+, not a death benefit for the family",
        "source": "CGD",
        "url": "https://www.cgd.pt/particulares/seguros/pages/protecao-vital65.aspx",
        "min_age": 65,
@@ -849,9 +1012,87 @@
      "Has a mortgage: banks normally require multirriscos habitação"
     ],
     "products": {
-     "has_catalog": false,
-     "best": null,
-     "eligible": [],
+     "has_catalog": true,
+     "best": {
+      "id": "ageas_casa",
+      "insurer": "Ageas Seguros",
+      "product": "Casa Segura",
+      "segment": "general",
+      "note": "Owners and tenants; 28 base covers",
+      "source": "Ageas",
+      "url": "https://www.ageas.pt/particulares/produtos/casa/",
+      "min_age": null,
+      "max_age": null,
+      "price": null,
+      "price_approx": false
+     },
+     "eligible": [
+      {
+       "id": "ageas_casa",
+       "insurer": "Ageas Seguros",
+       "product": "Casa Segura",
+       "segment": "general",
+       "note": "Owners and tenants; 28 base covers",
+       "source": "Ageas",
+       "url": "https://www.ageas.pt/particulares/produtos/casa/",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "allianz_casa",
+       "insurer": "Allianz",
+       "product": "Allianz Casa",
+       "segment": "general",
+       "note": "Building, contents or both",
+       "source": "Allianz product sheet",
+       "url": "https://www.allianz.pt/content/dam/onemarketing/iberolatam/allianz-pt/seguros-/casa/docs/DISPS_Casa_PT.pdf",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "fidelidade_casa",
+       "insurer": "Fidelidade (via CGD)",
+       "product": "Fidelidade Casa",
+       "segment": "general",
+       "note": "Owners and tenants; Casa 1 plan only without a mortgage",
+       "source": "CGD",
+       "url": "https://www.cgd.pt/Particulares/Seguros/Pages/Fidelidade-Casa.aspx",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "generali_multirrisco",
+       "insurer": "Generali Seguros (via CTT)",
+       "product": "Multirrisco Casa",
+       "segment": "general",
+       "note": "Check that the product is still sold",
+       "source": "Product sheet, 2022",
+       "url": "https://www.ctt.pt/application/themes/pdfs/particulares/dinheiro-e-seguros/ipc-dds-multirrisco-casa.pdf",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "mapfre_casa",
+       "insurer": "MAPFRE",
+       "product": "MAPFRE Casa",
+       "segment": "general",
+       "note": "Building and/or contents; main home, second home or long-term let",
+       "source": "MAPFRE product sheet",
+       "url": "https://mapfre.pt/media/DIPS_340_MAPFRE_CASA_01102024.pdf",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      }
+     ],
      "excluded": []
     }
    }
@@ -903,9 +1144,87 @@
      "Owns their home without home insurance on file"
     ],
     "products": {
-     "has_catalog": false,
-     "best": null,
-     "eligible": [],
+     "has_catalog": true,
+     "best": {
+      "id": "ageas_casa",
+      "insurer": "Ageas Seguros",
+      "product": "Casa Segura",
+      "segment": "general",
+      "note": "Owners and tenants; 28 base covers",
+      "source": "Ageas",
+      "url": "https://www.ageas.pt/particulares/produtos/casa/",
+      "min_age": null,
+      "max_age": null,
+      "price": null,
+      "price_approx": false
+     },
+     "eligible": [
+      {
+       "id": "ageas_casa",
+       "insurer": "Ageas Seguros",
+       "product": "Casa Segura",
+       "segment": "general",
+       "note": "Owners and tenants; 28 base covers",
+       "source": "Ageas",
+       "url": "https://www.ageas.pt/particulares/produtos/casa/",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "allianz_casa",
+       "insurer": "Allianz",
+       "product": "Allianz Casa",
+       "segment": "general",
+       "note": "Building, contents or both",
+       "source": "Allianz product sheet",
+       "url": "https://www.allianz.pt/content/dam/onemarketing/iberolatam/allianz-pt/seguros-/casa/docs/DISPS_Casa_PT.pdf",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "fidelidade_casa",
+       "insurer": "Fidelidade (via CGD)",
+       "product": "Fidelidade Casa",
+       "segment": "general",
+       "note": "Owners and tenants; Casa 1 plan only without a mortgage",
+       "source": "CGD",
+       "url": "https://www.cgd.pt/Particulares/Seguros/Pages/Fidelidade-Casa.aspx",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "generali_multirrisco",
+       "insurer": "Generali Seguros (via CTT)",
+       "product": "Multirrisco Casa",
+       "segment": "general",
+       "note": "Check that the product is still sold",
+       "source": "Product sheet, 2022",
+       "url": "https://www.ctt.pt/application/themes/pdfs/particulares/dinheiro-e-seguros/ipc-dds-multirrisco-casa.pdf",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "mapfre_casa",
+       "insurer": "MAPFRE",
+       "product": "MAPFRE Casa",
+       "segment": "general",
+       "note": "Building and/or contents; main home, second home or long-term let",
+       "source": "MAPFRE product sheet",
+       "url": "https://mapfre.pt/media/DIPS_340_MAPFRE_CASA_01102024.pdf",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      }
+     ],
      "excluded": []
     }
    },
@@ -924,19 +1243,58 @@
     "products": {
      "has_catalog": true,
      "best": {
-      "id": "gamalife_vida",
-      "insurer": "GamaLife (Novo Banco dos Açores)",
-      "product": "Vida Segura",
+      "id": "ageas_ritmo",
+      "insurer": "Ageas Seguros",
+      "product": "Ritmo Vida Família",
       "segment": "general",
-      "note": "Disability/critical illness add-ons only up to 60",
-      "source": "Product terms",
-      "url": "https://www.novobancodosacores.pt/content/dam/NBA/pdfs/seguros/seguros-vida/condicoes-gerais-vida-segura-nbac.pdf.coredownload.inline.pdf",
+      "note": "Premium recalculated yearly by age",
+      "source": "Ageas",
+      "url": "https://www.ageas.pt/particulares/produtos/vida/ritmo-vida-familia/",
       "min_age": 18,
-      "max_age": 64,
+      "max_age": 66,
       "price": null,
       "price_approx": false
      },
      "eligible": [
+      {
+       "id": "ageas_ritmo",
+       "insurer": "Ageas Seguros",
+       "product": "Ritmo Vida Família",
+       "segment": "general",
+       "note": "Premium recalculated yearly by age",
+       "source": "Ageas",
+       "url": "https://www.ageas.pt/particulares/produtos/vida/ritmo-vida-familia/",
+       "min_age": 18,
+       "max_age": 66,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "ageas_viva_plus",
+       "insurer": "Ageas Seguros",
+       "product": "Viva Plus (Vida Top)",
+       "segment": "general",
+       "note": "Includes critical illness",
+       "source": "Ageas",
+       "url": "https://www.ageas.pt/particulares/produtos/vida/viva-plus/",
+       "min_age": 18,
+       "max_age": 64,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "fidelidade_geracoes",
+       "insurer": "Fidelidade (via CGD)",
+       "product": "Vida Risco Gerações Mais",
+       "segment": "general",
+       "note": "Not usable as mortgage security; check age limit with insurer",
+       "source": "CGD",
+       "url": "https://www.cgd.pt/particulares/seguros/pages/seguro-vida-risco-geracoes.aspx",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
       {
        "id": "gamalife_vida",
        "insurer": "GamaLife (Novo Banco dos Açores)",
@@ -970,7 +1328,7 @@
        "insurer": "Fidelidade (via CGD)",
        "product": "Proteção Vital 65+",
        "segment": "senior",
-       "note": "Designed for residents aged 65+",
+       "note": "Funeral cover for residents aged 65+, not a death benefit for the family",
        "source": "CGD",
        "url": "https://www.cgd.pt/particulares/seguros/pages/protecao-vital65.aspx",
        "min_age": 65,
@@ -1021,19 +1379,58 @@
     "products": {
      "has_catalog": true,
      "best": {
-      "id": "gamalife_vida",
-      "insurer": "GamaLife (Novo Banco dos Açores)",
-      "product": "Vida Segura",
+      "id": "ageas_ritmo",
+      "insurer": "Ageas Seguros",
+      "product": "Ritmo Vida Família",
       "segment": "general",
-      "note": "Disability/critical illness add-ons only up to 60",
-      "source": "Product terms",
-      "url": "https://www.novobancodosacores.pt/content/dam/NBA/pdfs/seguros/seguros-vida/condicoes-gerais-vida-segura-nbac.pdf.coredownload.inline.pdf",
+      "note": "Premium recalculated yearly by age",
+      "source": "Ageas",
+      "url": "https://www.ageas.pt/particulares/produtos/vida/ritmo-vida-familia/",
       "min_age": 18,
-      "max_age": 64,
+      "max_age": 66,
       "price": null,
       "price_approx": false
      },
      "eligible": [
+      {
+       "id": "ageas_ritmo",
+       "insurer": "Ageas Seguros",
+       "product": "Ritmo Vida Família",
+       "segment": "general",
+       "note": "Premium recalculated yearly by age",
+       "source": "Ageas",
+       "url": "https://www.ageas.pt/particulares/produtos/vida/ritmo-vida-familia/",
+       "min_age": 18,
+       "max_age": 66,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "ageas_viva_plus",
+       "insurer": "Ageas Seguros",
+       "product": "Viva Plus (Vida Top)",
+       "segment": "general",
+       "note": "Includes critical illness",
+       "source": "Ageas",
+       "url": "https://www.ageas.pt/particulares/produtos/vida/viva-plus/",
+       "min_age": 18,
+       "max_age": 64,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "fidelidade_geracoes",
+       "insurer": "Fidelidade (via CGD)",
+       "product": "Vida Risco Gerações Mais",
+       "segment": "general",
+       "note": "Not usable as mortgage security; check age limit with insurer",
+       "source": "CGD",
+       "url": "https://www.cgd.pt/particulares/seguros/pages/seguro-vida-risco-geracoes.aspx",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
       {
        "id": "gamalife_vida",
        "insurer": "GamaLife (Novo Banco dos Açores)",
@@ -1067,7 +1464,7 @@
        "insurer": "Fidelidade (via CGD)",
        "product": "Proteção Vital 65+",
        "segment": "senior",
-       "note": "Designed for residents aged 65+",
+       "note": "Funeral cover for residents aged 65+, not a death benefit for the family",
        "source": "CGD",
        "url": "https://www.cgd.pt/particulares/seguros/pages/protecao-vital65.aspx",
        "min_age": 65,
@@ -1090,9 +1487,87 @@
      "Has a mortgage: banks normally require multirriscos habitação"
     ],
     "products": {
-     "has_catalog": false,
-     "best": null,
-     "eligible": [],
+     "has_catalog": true,
+     "best": {
+      "id": "ageas_casa",
+      "insurer": "Ageas Seguros",
+      "product": "Casa Segura",
+      "segment": "general",
+      "note": "Owners and tenants; 28 base covers",
+      "source": "Ageas",
+      "url": "https://www.ageas.pt/particulares/produtos/casa/",
+      "min_age": null,
+      "max_age": null,
+      "price": null,
+      "price_approx": false
+     },
+     "eligible": [
+      {
+       "id": "ageas_casa",
+       "insurer": "Ageas Seguros",
+       "product": "Casa Segura",
+       "segment": "general",
+       "note": "Owners and tenants; 28 base covers",
+       "source": "Ageas",
+       "url": "https://www.ageas.pt/particulares/produtos/casa/",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "allianz_casa",
+       "insurer": "Allianz",
+       "product": "Allianz Casa",
+       "segment": "general",
+       "note": "Building, contents or both",
+       "source": "Allianz product sheet",
+       "url": "https://www.allianz.pt/content/dam/onemarketing/iberolatam/allianz-pt/seguros-/casa/docs/DISPS_Casa_PT.pdf",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "fidelidade_casa",
+       "insurer": "Fidelidade (via CGD)",
+       "product": "Fidelidade Casa",
+       "segment": "general",
+       "note": "Owners and tenants; Casa 1 plan only without a mortgage",
+       "source": "CGD",
+       "url": "https://www.cgd.pt/Particulares/Seguros/Pages/Fidelidade-Casa.aspx",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "generali_multirrisco",
+       "insurer": "Generali Seguros (via CTT)",
+       "product": "Multirrisco Casa",
+       "segment": "general",
+       "note": "Check that the product is still sold",
+       "source": "Product sheet, 2022",
+       "url": "https://www.ctt.pt/application/themes/pdfs/particulares/dinheiro-e-seguros/ipc-dds-multirrisco-casa.pdf",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "mapfre_casa",
+       "insurer": "MAPFRE",
+       "product": "MAPFRE Casa",
+       "segment": "general",
+       "note": "Building and/or contents; main home, second home or long-term let",
+       "source": "MAPFRE product sheet",
+       "url": "https://mapfre.pt/media/DIPS_340_MAPFRE_CASA_01102024.pdf",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      }
+     ],
      "excluded": []
     }
    }
@@ -1134,9 +1609,61 @@
      "Self-employed: acidentes de trabalho cover is mandatory for trabalhadores independentes"
     ],
     "products": {
-     "has_catalog": false,
-     "best": null,
-     "eligible": [],
+     "has_catalog": true,
+     "best": {
+      "id": "fidelidade_at",
+      "insurer": "Fidelidade (via CGD)",
+      "product": "Acidentes de Trabalho – Trabalhadores Independentes",
+      "segment": "general",
+      "note": "Self-employed",
+      "source": "CGD",
+      "url": "https://www.cgd.pt/Empresas/Seguros/Pages/Seguro-de-acidentes-de-trabalho-Trabalhadores-Independentes.aspx",
+      "min_age": null,
+      "max_age": null,
+      "price": null,
+      "price_approx": false
+     },
+     "eligible": [
+      {
+       "id": "fidelidade_at",
+       "insurer": "Fidelidade (via CGD)",
+       "product": "Acidentes de Trabalho – Trabalhadores Independentes",
+       "segment": "general",
+       "note": "Self-employed",
+       "source": "CGD",
+       "url": "https://www.cgd.pt/Empresas/Seguros/Pages/Seguro-de-acidentes-de-trabalho-Trabalhadores-Independentes.aspx",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "mapfre_at",
+       "insurer": "MAPFRE",
+       "product": "Acidentes de Trabalho – Trabalhadores Independentes",
+       "segment": "general",
+       "note": "Self-employed",
+       "source": "MAPFRE",
+       "url": "https://www.mapfre.pt/empresas/trabalhadores-independentes/",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "ocidental_at",
+       "insurer": "Ocidental (Ageas group)",
+       "product": "Acidentes de Trabalho – Trabalhador Independente",
+       "segment": "general",
+       "note": "Self-employed; premium depends on activity and income",
+       "source": "Ocidental",
+       "url": "https://www.ocidental.pt/seguros/particulares/responsabilidades/acidentes-de-trabalho/",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      }
+     ],
      "excluded": []
     }
    },
@@ -1153,9 +1680,87 @@
      "Owns their home without home insurance on file"
     ],
     "products": {
-     "has_catalog": false,
-     "best": null,
-     "eligible": [],
+     "has_catalog": true,
+     "best": {
+      "id": "ageas_casa",
+      "insurer": "Ageas Seguros",
+      "product": "Casa Segura",
+      "segment": "general",
+      "note": "Owners and tenants; 28 base covers",
+      "source": "Ageas",
+      "url": "https://www.ageas.pt/particulares/produtos/casa/",
+      "min_age": null,
+      "max_age": null,
+      "price": null,
+      "price_approx": false
+     },
+     "eligible": [
+      {
+       "id": "ageas_casa",
+       "insurer": "Ageas Seguros",
+       "product": "Casa Segura",
+       "segment": "general",
+       "note": "Owners and tenants; 28 base covers",
+       "source": "Ageas",
+       "url": "https://www.ageas.pt/particulares/produtos/casa/",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "allianz_casa",
+       "insurer": "Allianz",
+       "product": "Allianz Casa",
+       "segment": "general",
+       "note": "Building, contents or both",
+       "source": "Allianz product sheet",
+       "url": "https://www.allianz.pt/content/dam/onemarketing/iberolatam/allianz-pt/seguros-/casa/docs/DISPS_Casa_PT.pdf",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "fidelidade_casa",
+       "insurer": "Fidelidade (via CGD)",
+       "product": "Fidelidade Casa",
+       "segment": "general",
+       "note": "Owners and tenants; Casa 1 plan only without a mortgage",
+       "source": "CGD",
+       "url": "https://www.cgd.pt/Particulares/Seguros/Pages/Fidelidade-Casa.aspx",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "generali_multirrisco",
+       "insurer": "Generali Seguros (via CTT)",
+       "product": "Multirrisco Casa",
+       "segment": "general",
+       "note": "Check that the product is still sold",
+       "source": "Product sheet, 2022",
+       "url": "https://www.ctt.pt/application/themes/pdfs/particulares/dinheiro-e-seguros/ipc-dds-multirrisco-casa.pdf",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "mapfre_casa",
+       "insurer": "MAPFRE",
+       "product": "MAPFRE Casa",
+       "segment": "general",
+       "note": "Building and/or contents; main home, second home or long-term let",
+       "source": "MAPFRE product sheet",
+       "url": "https://mapfre.pt/media/DIPS_340_MAPFRE_CASA_01102024.pdf",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      }
+     ],
      "excluded": []
     }
    }
@@ -1786,9 +2391,87 @@
     ],
     "rules": [],
     "products": {
-     "has_catalog": false,
-     "best": null,
-     "eligible": [],
+     "has_catalog": true,
+     "best": {
+      "id": "ageas_casa",
+      "insurer": "Ageas Seguros",
+      "product": "Casa Segura",
+      "segment": "general",
+      "note": "Owners and tenants; 28 base covers",
+      "source": "Ageas",
+      "url": "https://www.ageas.pt/particulares/produtos/casa/",
+      "min_age": null,
+      "max_age": null,
+      "price": null,
+      "price_approx": false
+     },
+     "eligible": [
+      {
+       "id": "ageas_casa",
+       "insurer": "Ageas Seguros",
+       "product": "Casa Segura",
+       "segment": "general",
+       "note": "Owners and tenants; 28 base covers",
+       "source": "Ageas",
+       "url": "https://www.ageas.pt/particulares/produtos/casa/",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "allianz_casa",
+       "insurer": "Allianz",
+       "product": "Allianz Casa",
+       "segment": "general",
+       "note": "Building, contents or both",
+       "source": "Allianz product sheet",
+       "url": "https://www.allianz.pt/content/dam/onemarketing/iberolatam/allianz-pt/seguros-/casa/docs/DISPS_Casa_PT.pdf",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "fidelidade_casa",
+       "insurer": "Fidelidade (via CGD)",
+       "product": "Fidelidade Casa",
+       "segment": "general",
+       "note": "Owners and tenants; Casa 1 plan only without a mortgage",
+       "source": "CGD",
+       "url": "https://www.cgd.pt/Particulares/Seguros/Pages/Fidelidade-Casa.aspx",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "generali_multirrisco",
+       "insurer": "Generali Seguros (via CTT)",
+       "product": "Multirrisco Casa",
+       "segment": "general",
+       "note": "Check that the product is still sold",
+       "source": "Product sheet, 2022",
+       "url": "https://www.ctt.pt/application/themes/pdfs/particulares/dinheiro-e-seguros/ipc-dds-multirrisco-casa.pdf",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "mapfre_casa",
+       "insurer": "MAPFRE",
+       "product": "MAPFRE Casa",
+       "segment": "general",
+       "note": "Building and/or contents; main home, second home or long-term let",
+       "source": "MAPFRE product sheet",
+       "url": "https://mapfre.pt/media/DIPS_340_MAPFRE_CASA_01102024.pdf",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      }
+     ],
      "excluded": []
     }
    }
@@ -1835,9 +2518,87 @@
      "Owns their home without home insurance on file"
     ],
     "products": {
-     "has_catalog": false,
-     "best": null,
-     "eligible": [],
+     "has_catalog": true,
+     "best": {
+      "id": "ageas_casa",
+      "insurer": "Ageas Seguros",
+      "product": "Casa Segura",
+      "segment": "general",
+      "note": "Owners and tenants; 28 base covers",
+      "source": "Ageas",
+      "url": "https://www.ageas.pt/particulares/produtos/casa/",
+      "min_age": null,
+      "max_age": null,
+      "price": null,
+      "price_approx": false
+     },
+     "eligible": [
+      {
+       "id": "ageas_casa",
+       "insurer": "Ageas Seguros",
+       "product": "Casa Segura",
+       "segment": "general",
+       "note": "Owners and tenants; 28 base covers",
+       "source": "Ageas",
+       "url": "https://www.ageas.pt/particulares/produtos/casa/",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "allianz_casa",
+       "insurer": "Allianz",
+       "product": "Allianz Casa",
+       "segment": "general",
+       "note": "Building, contents or both",
+       "source": "Allianz product sheet",
+       "url": "https://www.allianz.pt/content/dam/onemarketing/iberolatam/allianz-pt/seguros-/casa/docs/DISPS_Casa_PT.pdf",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "fidelidade_casa",
+       "insurer": "Fidelidade (via CGD)",
+       "product": "Fidelidade Casa",
+       "segment": "general",
+       "note": "Owners and tenants; Casa 1 plan only without a mortgage",
+       "source": "CGD",
+       "url": "https://www.cgd.pt/Particulares/Seguros/Pages/Fidelidade-Casa.aspx",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "generali_multirrisco",
+       "insurer": "Generali Seguros (via CTT)",
+       "product": "Multirrisco Casa",
+       "segment": "general",
+       "note": "Check that the product is still sold",
+       "source": "Product sheet, 2022",
+       "url": "https://www.ctt.pt/application/themes/pdfs/particulares/dinheiro-e-seguros/ipc-dds-multirrisco-casa.pdf",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "mapfre_casa",
+       "insurer": "MAPFRE",
+       "product": "MAPFRE Casa",
+       "segment": "general",
+       "note": "Building and/or contents; main home, second home or long-term let",
+       "source": "MAPFRE product sheet",
+       "url": "https://mapfre.pt/media/DIPS_340_MAPFRE_CASA_01102024.pdf",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      }
+     ],
      "excluded": []
     }
    }
@@ -1845,6 +2606,273 @@
   "n_products": 2,
   "premium_total": 541.88,
   "potential": 177.0
+ },
+ {
+  "id": 2983,
+  "name": "Patrícia Martins",
+  "age": 78,
+  "tenure": 35,
+  "educ": 1,
+  "salary": 3419.0,
+  "area": 2,
+  "children": 0,
+  "has_mortgage": false,
+  "self_employed": false,
+  "owns_home": false,
+  "products": [
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "premium": 936.3
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "premium": 195.48
+   }
+  ],
+  "recommendations": [
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "ml_prob": 0.881,
+    "rule_boost": 0.0,
+    "score": 0.881,
+    "fit": 5,
+    "expected_premium": 194.0,
+    "drivers": [
+     {
+      "feature": "age",
+      "label": "Age 78",
+      "contribution": 0.719
+     },
+     {
+      "feature": "children",
+      "label": "No children",
+      "contribution": 0.544
+     },
+     {
+      "feature": "own_Life",
+      "label": "Already has Life (Vida)",
+      "contribution": 0.337
+     },
+     {
+      "feature": "own_Household",
+      "label": "Already has Household (Multirriscos Habitação)",
+      "contribution": 0.271
+     }
+    ],
+    "rules": [],
+    "products": {
+     "has_catalog": true,
+     "best": {
+      "id": "tranq_55",
+      "insurer": "Generali Tranquilidade",
+      "product": "Tranquilidade Saúde +55 Valor Mais",
+      "segment": "senior",
+      "note": null,
+      "source": "DECO Proteste",
+      "url": "https://www.deco.proteste.pt/saude/seguro-saude/noticias/seguros-saude-seniores-caros-muito-restritos",
+      "min_age": 55,
+      "max_age": null,
+      "price": 480,
+      "price_approx": true
+     },
+     "eligible": [
+      {
+       "id": "tranq_55",
+       "insurer": "Generali Tranquilidade",
+       "product": "Tranquilidade Saúde +55 Valor Mais",
+       "segment": "senior",
+       "note": null,
+       "source": "DECO Proteste",
+       "url": "https://www.deco.proteste.pt/saude/seguro-saude/noticias/seguros-saude-seniores-caros-muito-restritos",
+       "min_age": 55,
+       "max_age": null,
+       "price": 480,
+       "price_approx": true
+      },
+      {
+       "id": "planicare_50",
+       "insurer": "Planicare",
+       "product": "Planicare Easy 50+",
+       "segment": "senior",
+       "note": null,
+       "source": "DECO Proteste",
+       "url": "https://www.deco.proteste.pt/saude/seguro-saude/noticias/seguros-saude-seniores-caros-muito-restritos",
+       "min_age": 50,
+       "max_age": null,
+       "price": 577,
+       "price_approx": true
+      },
+      {
+       "id": "acp_idade",
+       "insurer": "ACP",
+       "product": "ACP \"A Idade Não Conta\"",
+       "segment": "senior",
+       "note": "No joining-age limit",
+       "source": "e-konomista",
+       "url": "https://www.e-konomista.pt/idade-limite-para-seguro-saude/",
+       "min_age": 18,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "mgen_essencial",
+       "insurer": "MGEN",
+       "product": "MGEN Essencial",
+       "segment": "general",
+       "note": "Whole household must be included",
+       "source": "DECO Proteste",
+       "url": "https://www.deco.proteste.pt/saude/seguro-saude/noticias/seguros-saude-seniores-caros-muito-restritos",
+       "min_age": 18,
+       "max_age": null,
+       "price": 1736,
+       "price_approx": true
+      },
+      {
+       "id": "mgen_ideal",
+       "insurer": "MGEN",
+       "product": "MGEN Ideal",
+       "segment": "general",
+       "note": "Whole household must be included",
+       "source": "DECO Proteste",
+       "url": "https://www.deco.proteste.pt/saude/seguro-saude/noticias/seguros-saude-seniores-caros-muito-restritos",
+       "min_age": 18,
+       "max_age": null,
+       "price": 2917,
+       "price_approx": true
+      }
+     ],
+     "excluded": [
+      {
+       "id": "medis_vintage",
+       "insurer": "Médis (Ageas)",
+       "product": "Médis Saúde Vintage",
+       "segment": "senior",
+       "note": "Fixed price, no medical questionnaire",
+       "source": "DECO Proteste",
+       "url": "https://www.deco.proteste.pt/saude/seguro-saude/noticias/seguros-saude-seniores-caros-muito-restritos",
+       "min_age": 55,
+       "max_age": 75,
+       "reason": "Joining only up to age 75; client is 78"
+      },
+      {
+       "id": "medis_vintage_plus",
+       "insurer": "Médis (Ageas)",
+       "product": "Médis Saúde Vintage Plus",
+       "segment": "senior",
+       "note": null,
+       "source": "DECO Proteste",
+       "url": "https://www.deco.proteste.pt/saude/seguro-saude/noticias/seguros-saude-seniores-caros-muito-restritos",
+       "min_age": 55,
+       "max_age": 75,
+       "reason": "Joining only up to age 75; client is 78"
+      },
+      {
+       "id": "multicare60_1",
+       "insurer": "Multicare (Fidelidade)",
+       "product": "Multicare 60+ · Multicare 1",
+       "segment": "senior",
+       "note": "Out-of-network use allowed",
+       "source": "DECO Proteste",
+       "url": "https://www.deco.proteste.pt/saude/seguro-saude/noticias/seguros-saude-seniores-caros-muito-restritos",
+       "min_age": 61,
+       "max_age": 70,
+       "reason": "Joining only up to age 70; client is 78"
+      },
+      {
+       "id": "multicare60_2",
+       "insurer": "Multicare (Fidelidade)",
+       "product": "Multicare 60+ · Multicare 2",
+       "segment": "senior",
+       "note": null,
+       "source": "DECO Proteste",
+       "url": "https://www.deco.proteste.pt/saude/seguro-saude/noticias/seguros-saude-seniores-caros-muito-restritos",
+       "min_age": 61,
+       "max_age": 70,
+       "reason": "Joining only up to age 70; client is 78"
+      },
+      {
+       "id": "una_base",
+       "insurer": "UNA Seguros",
+       "product": "UNA Saúde Sénior Ativo · Plano Base",
+       "segment": "senior",
+       "note": null,
+       "source": "DECO Proteste",
+       "url": "https://www.deco.proteste.pt/saude/seguro-saude/noticias/seguros-saude-seniores-caros-muito-restritos",
+       "min_age": 55,
+       "max_age": 74,
+       "reason": "Joining only up to age 74; client is 78"
+      },
+      {
+       "id": "una_1",
+       "insurer": "UNA Seguros",
+       "product": "UNA Saúde Sénior Ativo · Plano 1",
+       "segment": "senior",
+       "note": null,
+       "source": "DECO Proteste",
+       "url": "https://www.deco.proteste.pt/saude/seguro-saude/noticias/seguros-saude-seniores-caros-muito-restritos",
+       "min_age": 55,
+       "max_age": 74,
+       "reason": "Joining only up to age 74; client is 78"
+      },
+      {
+       "id": "mudum_senior",
+       "insurer": "Mudum",
+       "product": "Mudum Fórmula Sénior",
+       "segment": "senior",
+       "note": null,
+       "source": "DECO Proteste",
+       "url": "https://www.deco.proteste.pt/saude/seguro-saude/noticias/seguros-saude-seniores-caros-muito-restritos",
+       "min_age": 55,
+       "max_age": 75,
+       "reason": "Joining only up to age 75; client is 78"
+      },
+      {
+       "id": "asisa_plus",
+       "insurer": "ASISA",
+       "product": "ASISA Plus",
+       "segment": "general",
+       "note": null,
+       "source": "DECO Proteste",
+       "url": "https://www.deco.proteste.pt/saude/seguro-saude/noticias/seguros-saude-seniores-caros-muito-restritos",
+       "min_age": 18,
+       "max_age": 69,
+       "reason": "Joining only up to age 69; client is 78"
+      },
+      {
+       "id": "medis_opcao3",
+       "insurer": "Médis (Ageas)",
+       "product": "Médis Opção 3",
+       "segment": "general",
+       "note": null,
+       "source": "DECO Proteste",
+       "url": "https://www.deco.proteste.pt/saude/seguro-saude/noticias/seguros-saude-seniores-caros-muito-restritos",
+       "min_age": 18,
+       "max_age": 70,
+       "reason": "Joining only up to age 70; client is 78"
+      },
+      {
+       "id": "montepio_vital",
+       "insurer": "Lusitania (Montepio, AdvanceCare network)",
+       "product": "Seguro Montepio Saúde Vital",
+       "segment": "general",
+       "note": "Only for Montepio Saúde members",
+       "source": "Montepio",
+       "url": "https://www.montepio.org/seguro-montepio-saude/",
+       "min_age": 18,
+       "max_age": 65,
+       "reason": "Joining only up to age 65; client is 78"
+      }
+     ]
+    }
+   }
+  ],
+  "n_products": 2,
+  "premium_total": 1131.78,
+  "potential": 171.0
  },
  {
   "id": 5861,
@@ -1879,9 +2907,61 @@
      "Self-employed: acidentes de trabalho cover is mandatory for trabalhadores independentes"
     ],
     "products": {
-     "has_catalog": false,
-     "best": null,
-     "eligible": [],
+     "has_catalog": true,
+     "best": {
+      "id": "fidelidade_at",
+      "insurer": "Fidelidade (via CGD)",
+      "product": "Acidentes de Trabalho – Trabalhadores Independentes",
+      "segment": "general",
+      "note": "Self-employed",
+      "source": "CGD",
+      "url": "https://www.cgd.pt/Empresas/Seguros/Pages/Seguro-de-acidentes-de-trabalho-Trabalhadores-Independentes.aspx",
+      "min_age": null,
+      "max_age": null,
+      "price": null,
+      "price_approx": false
+     },
+     "eligible": [
+      {
+       "id": "fidelidade_at",
+       "insurer": "Fidelidade (via CGD)",
+       "product": "Acidentes de Trabalho – Trabalhadores Independentes",
+       "segment": "general",
+       "note": "Self-employed",
+       "source": "CGD",
+       "url": "https://www.cgd.pt/Empresas/Seguros/Pages/Seguro-de-acidentes-de-trabalho-Trabalhadores-Independentes.aspx",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "mapfre_at",
+       "insurer": "MAPFRE",
+       "product": "Acidentes de Trabalho – Trabalhadores Independentes",
+       "segment": "general",
+       "note": "Self-employed",
+       "source": "MAPFRE",
+       "url": "https://www.mapfre.pt/empresas/trabalhadores-independentes/",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "ocidental_at",
+       "insurer": "Ocidental (Ageas group)",
+       "product": "Acidentes de Trabalho – Trabalhador Independente",
+       "segment": "general",
+       "note": "Self-employed; premium depends on activity and income",
+       "source": "Ocidental",
+       "url": "https://www.ocidental.pt/seguros/particulares/responsabilidades/acidentes-de-trabalho/",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      }
+     ],
      "excluded": []
     }
    },
@@ -1898,9 +2978,87 @@
      "Owns their home without home insurance on file"
     ],
     "products": {
-     "has_catalog": false,
-     "best": null,
-     "eligible": [],
+     "has_catalog": true,
+     "best": {
+      "id": "ageas_casa",
+      "insurer": "Ageas Seguros",
+      "product": "Casa Segura",
+      "segment": "general",
+      "note": "Owners and tenants; 28 base covers",
+      "source": "Ageas",
+      "url": "https://www.ageas.pt/particulares/produtos/casa/",
+      "min_age": null,
+      "max_age": null,
+      "price": null,
+      "price_approx": false
+     },
+     "eligible": [
+      {
+       "id": "ageas_casa",
+       "insurer": "Ageas Seguros",
+       "product": "Casa Segura",
+       "segment": "general",
+       "note": "Owners and tenants; 28 base covers",
+       "source": "Ageas",
+       "url": "https://www.ageas.pt/particulares/produtos/casa/",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "allianz_casa",
+       "insurer": "Allianz",
+       "product": "Allianz Casa",
+       "segment": "general",
+       "note": "Building, contents or both",
+       "source": "Allianz product sheet",
+       "url": "https://www.allianz.pt/content/dam/onemarketing/iberolatam/allianz-pt/seguros-/casa/docs/DISPS_Casa_PT.pdf",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "fidelidade_casa",
+       "insurer": "Fidelidade (via CGD)",
+       "product": "Fidelidade Casa",
+       "segment": "general",
+       "note": "Owners and tenants; Casa 1 plan only without a mortgage",
+       "source": "CGD",
+       "url": "https://www.cgd.pt/Particulares/Seguros/Pages/Fidelidade-Casa.aspx",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "generali_multirrisco",
+       "insurer": "Generali Seguros (via CTT)",
+       "product": "Multirrisco Casa",
+       "segment": "general",
+       "note": "Check that the product is still sold",
+       "source": "Product sheet, 2022",
+       "url": "https://www.ctt.pt/application/themes/pdfs/particulares/dinheiro-e-seguros/ipc-dds-multirrisco-casa.pdf",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "mapfre_casa",
+       "insurer": "MAPFRE",
+       "product": "MAPFRE Casa",
+       "segment": "general",
+       "note": "Building and/or contents; main home, second home or long-term let",
+       "source": "MAPFRE product sheet",
+       "url": "https://mapfre.pt/media/DIPS_340_MAPFRE_CASA_01102024.pdf",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      }
+     ],
      "excluded": []
     }
    }
@@ -1947,9 +3105,87 @@
      "Owns their home without home insurance on file"
     ],
     "products": {
-     "has_catalog": false,
-     "best": null,
-     "eligible": [],
+     "has_catalog": true,
+     "best": {
+      "id": "ageas_casa",
+      "insurer": "Ageas Seguros",
+      "product": "Casa Segura",
+      "segment": "general",
+      "note": "Owners and tenants; 28 base covers",
+      "source": "Ageas",
+      "url": "https://www.ageas.pt/particulares/produtos/casa/",
+      "min_age": null,
+      "max_age": null,
+      "price": null,
+      "price_approx": false
+     },
+     "eligible": [
+      {
+       "id": "ageas_casa",
+       "insurer": "Ageas Seguros",
+       "product": "Casa Segura",
+       "segment": "general",
+       "note": "Owners and tenants; 28 base covers",
+       "source": "Ageas",
+       "url": "https://www.ageas.pt/particulares/produtos/casa/",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "allianz_casa",
+       "insurer": "Allianz",
+       "product": "Allianz Casa",
+       "segment": "general",
+       "note": "Building, contents or both",
+       "source": "Allianz product sheet",
+       "url": "https://www.allianz.pt/content/dam/onemarketing/iberolatam/allianz-pt/seguros-/casa/docs/DISPS_Casa_PT.pdf",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "fidelidade_casa",
+       "insurer": "Fidelidade (via CGD)",
+       "product": "Fidelidade Casa",
+       "segment": "general",
+       "note": "Owners and tenants; Casa 1 plan only without a mortgage",
+       "source": "CGD",
+       "url": "https://www.cgd.pt/Particulares/Seguros/Pages/Fidelidade-Casa.aspx",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "generali_multirrisco",
+       "insurer": "Generali Seguros (via CTT)",
+       "product": "Multirrisco Casa",
+       "segment": "general",
+       "note": "Check that the product is still sold",
+       "source": "Product sheet, 2022",
+       "url": "https://www.ctt.pt/application/themes/pdfs/particulares/dinheiro-e-seguros/ipc-dds-multirrisco-casa.pdf",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "mapfre_casa",
+       "insurer": "MAPFRE",
+       "product": "MAPFRE Casa",
+       "segment": "general",
+       "note": "Building and/or contents; main home, second home or long-term let",
+       "source": "MAPFRE product sheet",
+       "url": "https://mapfre.pt/media/DIPS_340_MAPFRE_CASA_01102024.pdf",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      }
+     ],
      "excluded": []
     }
    }
@@ -1996,9 +3232,87 @@
      "Owns their home without home insurance on file"
     ],
     "products": {
-     "has_catalog": false,
-     "best": null,
-     "eligible": [],
+     "has_catalog": true,
+     "best": {
+      "id": "ageas_casa",
+      "insurer": "Ageas Seguros",
+      "product": "Casa Segura",
+      "segment": "general",
+      "note": "Owners and tenants; 28 base covers",
+      "source": "Ageas",
+      "url": "https://www.ageas.pt/particulares/produtos/casa/",
+      "min_age": null,
+      "max_age": null,
+      "price": null,
+      "price_approx": false
+     },
+     "eligible": [
+      {
+       "id": "ageas_casa",
+       "insurer": "Ageas Seguros",
+       "product": "Casa Segura",
+       "segment": "general",
+       "note": "Owners and tenants; 28 base covers",
+       "source": "Ageas",
+       "url": "https://www.ageas.pt/particulares/produtos/casa/",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "allianz_casa",
+       "insurer": "Allianz",
+       "product": "Allianz Casa",
+       "segment": "general",
+       "note": "Building, contents or both",
+       "source": "Allianz product sheet",
+       "url": "https://www.allianz.pt/content/dam/onemarketing/iberolatam/allianz-pt/seguros-/casa/docs/DISPS_Casa_PT.pdf",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "fidelidade_casa",
+       "insurer": "Fidelidade (via CGD)",
+       "product": "Fidelidade Casa",
+       "segment": "general",
+       "note": "Owners and tenants; Casa 1 plan only without a mortgage",
+       "source": "CGD",
+       "url": "https://www.cgd.pt/Particulares/Seguros/Pages/Fidelidade-Casa.aspx",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "generali_multirrisco",
+       "insurer": "Generali Seguros (via CTT)",
+       "product": "Multirrisco Casa",
+       "segment": "general",
+       "note": "Check that the product is still sold",
+       "source": "Product sheet, 2022",
+       "url": "https://www.ctt.pt/application/themes/pdfs/particulares/dinheiro-e-seguros/ipc-dds-multirrisco-casa.pdf",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "mapfre_casa",
+       "insurer": "MAPFRE",
+       "product": "MAPFRE Casa",
+       "segment": "general",
+       "note": "Building and/or contents; main home, second home or long-term let",
+       "source": "MAPFRE product sheet",
+       "url": "https://mapfre.pt/media/DIPS_340_MAPFRE_CASA_01102024.pdf",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      }
+     ],
      "excluded": []
     }
    }
@@ -2040,9 +3354,87 @@
      "Owns their home without home insurance on file"
     ],
     "products": {
-     "has_catalog": false,
-     "best": null,
-     "eligible": [],
+     "has_catalog": true,
+     "best": {
+      "id": "ageas_casa",
+      "insurer": "Ageas Seguros",
+      "product": "Casa Segura",
+      "segment": "general",
+      "note": "Owners and tenants; 28 base covers",
+      "source": "Ageas",
+      "url": "https://www.ageas.pt/particulares/produtos/casa/",
+      "min_age": null,
+      "max_age": null,
+      "price": null,
+      "price_approx": false
+     },
+     "eligible": [
+      {
+       "id": "ageas_casa",
+       "insurer": "Ageas Seguros",
+       "product": "Casa Segura",
+       "segment": "general",
+       "note": "Owners and tenants; 28 base covers",
+       "source": "Ageas",
+       "url": "https://www.ageas.pt/particulares/produtos/casa/",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "allianz_casa",
+       "insurer": "Allianz",
+       "product": "Allianz Casa",
+       "segment": "general",
+       "note": "Building, contents or both",
+       "source": "Allianz product sheet",
+       "url": "https://www.allianz.pt/content/dam/onemarketing/iberolatam/allianz-pt/seguros-/casa/docs/DISPS_Casa_PT.pdf",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "fidelidade_casa",
+       "insurer": "Fidelidade (via CGD)",
+       "product": "Fidelidade Casa",
+       "segment": "general",
+       "note": "Owners and tenants; Casa 1 plan only without a mortgage",
+       "source": "CGD",
+       "url": "https://www.cgd.pt/Particulares/Seguros/Pages/Fidelidade-Casa.aspx",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "generali_multirrisco",
+       "insurer": "Generali Seguros (via CTT)",
+       "product": "Multirrisco Casa",
+       "segment": "general",
+       "note": "Check that the product is still sold",
+       "source": "Product sheet, 2022",
+       "url": "https://www.ctt.pt/application/themes/pdfs/particulares/dinheiro-e-seguros/ipc-dds-multirrisco-casa.pdf",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "mapfre_casa",
+       "insurer": "MAPFRE",
+       "product": "MAPFRE Casa",
+       "segment": "general",
+       "note": "Building and/or contents; main home, second home or long-term let",
+       "source": "MAPFRE product sheet",
+       "url": "https://mapfre.pt/media/DIPS_340_MAPFRE_CASA_01102024.pdf",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      }
+     ],
      "excluded": []
     }
    }
@@ -2084,9 +3476,87 @@
      "Owns their home without home insurance on file"
     ],
     "products": {
-     "has_catalog": false,
-     "best": null,
-     "eligible": [],
+     "has_catalog": true,
+     "best": {
+      "id": "ageas_casa",
+      "insurer": "Ageas Seguros",
+      "product": "Casa Segura",
+      "segment": "general",
+      "note": "Owners and tenants; 28 base covers",
+      "source": "Ageas",
+      "url": "https://www.ageas.pt/particulares/produtos/casa/",
+      "min_age": null,
+      "max_age": null,
+      "price": null,
+      "price_approx": false
+     },
+     "eligible": [
+      {
+       "id": "ageas_casa",
+       "insurer": "Ageas Seguros",
+       "product": "Casa Segura",
+       "segment": "general",
+       "note": "Owners and tenants; 28 base covers",
+       "source": "Ageas",
+       "url": "https://www.ageas.pt/particulares/produtos/casa/",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "allianz_casa",
+       "insurer": "Allianz",
+       "product": "Allianz Casa",
+       "segment": "general",
+       "note": "Building, contents or both",
+       "source": "Allianz product sheet",
+       "url": "https://www.allianz.pt/content/dam/onemarketing/iberolatam/allianz-pt/seguros-/casa/docs/DISPS_Casa_PT.pdf",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "fidelidade_casa",
+       "insurer": "Fidelidade (via CGD)",
+       "product": "Fidelidade Casa",
+       "segment": "general",
+       "note": "Owners and tenants; Casa 1 plan only without a mortgage",
+       "source": "CGD",
+       "url": "https://www.cgd.pt/Particulares/Seguros/Pages/Fidelidade-Casa.aspx",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "generali_multirrisco",
+       "insurer": "Generali Seguros (via CTT)",
+       "product": "Multirrisco Casa",
+       "segment": "general",
+       "note": "Check that the product is still sold",
+       "source": "Product sheet, 2022",
+       "url": "https://www.ctt.pt/application/themes/pdfs/particulares/dinheiro-e-seguros/ipc-dds-multirrisco-casa.pdf",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "mapfre_casa",
+       "insurer": "MAPFRE",
+       "product": "MAPFRE Casa",
+       "segment": "general",
+       "note": "Building and/or contents; main home, second home or long-term let",
+       "source": "MAPFRE product sheet",
+       "url": "https://mapfre.pt/media/DIPS_340_MAPFRE_CASA_01102024.pdf",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      }
+     ],
      "excluded": []
     }
    }
@@ -2162,19 +3632,58 @@
     "products": {
      "has_catalog": true,
      "best": {
-      "id": "gamalife_vida",
-      "insurer": "GamaLife (Novo Banco dos Açores)",
-      "product": "Vida Segura",
+      "id": "ageas_ritmo",
+      "insurer": "Ageas Seguros",
+      "product": "Ritmo Vida Família",
       "segment": "general",
-      "note": "Disability/critical illness add-ons only up to 60",
-      "source": "Product terms",
-      "url": "https://www.novobancodosacores.pt/content/dam/NBA/pdfs/seguros/seguros-vida/condicoes-gerais-vida-segura-nbac.pdf.coredownload.inline.pdf",
+      "note": "Premium recalculated yearly by age",
+      "source": "Ageas",
+      "url": "https://www.ageas.pt/particulares/produtos/vida/ritmo-vida-familia/",
       "min_age": 18,
-      "max_age": 64,
+      "max_age": 66,
       "price": null,
       "price_approx": false
      },
      "eligible": [
+      {
+       "id": "ageas_ritmo",
+       "insurer": "Ageas Seguros",
+       "product": "Ritmo Vida Família",
+       "segment": "general",
+       "note": "Premium recalculated yearly by age",
+       "source": "Ageas",
+       "url": "https://www.ageas.pt/particulares/produtos/vida/ritmo-vida-familia/",
+       "min_age": 18,
+       "max_age": 66,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "ageas_viva_plus",
+       "insurer": "Ageas Seguros",
+       "product": "Viva Plus (Vida Top)",
+       "segment": "general",
+       "note": "Includes critical illness",
+       "source": "Ageas",
+       "url": "https://www.ageas.pt/particulares/produtos/vida/viva-plus/",
+       "min_age": 18,
+       "max_age": 64,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "fidelidade_geracoes",
+       "insurer": "Fidelidade (via CGD)",
+       "product": "Vida Risco Gerações Mais",
+       "segment": "general",
+       "note": "Not usable as mortgage security; check age limit with insurer",
+       "source": "CGD",
+       "url": "https://www.cgd.pt/particulares/seguros/pages/seguro-vida-risco-geracoes.aspx",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
       {
        "id": "gamalife_vida",
        "insurer": "GamaLife (Novo Banco dos Açores)",
@@ -2208,7 +3717,7 @@
        "insurer": "Fidelidade (via CGD)",
        "product": "Proteção Vital 65+",
        "segment": "senior",
-       "note": "Designed for residents aged 65+",
+       "note": "Funeral cover for residents aged 65+, not a death benefit for the family",
        "source": "CGD",
        "url": "https://www.cgd.pt/particulares/seguros/pages/protecao-vital65.aspx",
        "min_age": 65,
@@ -2295,19 +3804,58 @@
     "products": {
      "has_catalog": true,
      "best": {
-      "id": "gamalife_vida",
-      "insurer": "GamaLife (Novo Banco dos Açores)",
-      "product": "Vida Segura",
+      "id": "ageas_ritmo",
+      "insurer": "Ageas Seguros",
+      "product": "Ritmo Vida Família",
       "segment": "general",
-      "note": "Disability/critical illness add-ons only up to 60",
-      "source": "Product terms",
-      "url": "https://www.novobancodosacores.pt/content/dam/NBA/pdfs/seguros/seguros-vida/condicoes-gerais-vida-segura-nbac.pdf.coredownload.inline.pdf",
+      "note": "Premium recalculated yearly by age",
+      "source": "Ageas",
+      "url": "https://www.ageas.pt/particulares/produtos/vida/ritmo-vida-familia/",
       "min_age": 18,
-      "max_age": 64,
+      "max_age": 66,
       "price": null,
       "price_approx": false
      },
      "eligible": [
+      {
+       "id": "ageas_ritmo",
+       "insurer": "Ageas Seguros",
+       "product": "Ritmo Vida Família",
+       "segment": "general",
+       "note": "Premium recalculated yearly by age",
+       "source": "Ageas",
+       "url": "https://www.ageas.pt/particulares/produtos/vida/ritmo-vida-familia/",
+       "min_age": 18,
+       "max_age": 66,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "ageas_viva_plus",
+       "insurer": "Ageas Seguros",
+       "product": "Viva Plus (Vida Top)",
+       "segment": "general",
+       "note": "Includes critical illness",
+       "source": "Ageas",
+       "url": "https://www.ageas.pt/particulares/produtos/vida/viva-plus/",
+       "min_age": 18,
+       "max_age": 64,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "fidelidade_geracoes",
+       "insurer": "Fidelidade (via CGD)",
+       "product": "Vida Risco Gerações Mais",
+       "segment": "general",
+       "note": "Not usable as mortgage security; check age limit with insurer",
+       "source": "CGD",
+       "url": "https://www.cgd.pt/particulares/seguros/pages/seguro-vida-risco-geracoes.aspx",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
       {
        "id": "gamalife_vida",
        "insurer": "GamaLife (Novo Banco dos Açores)",
@@ -2341,7 +3889,7 @@
        "insurer": "Fidelidade (via CGD)",
        "product": "Proteção Vital 65+",
        "segment": "senior",
-       "note": "Designed for residents aged 65+",
+       "note": "Funeral cover for residents aged 65+, not a death benefit for the family",
        "source": "CGD",
        "url": "https://www.cgd.pt/particulares/seguros/pages/protecao-vital65.aspx",
        "min_age": 65,
@@ -2425,9 +3973,61 @@
      "Self-employed: acidentes de trabalho cover is mandatory for trabalhadores independentes"
     ],
     "products": {
-     "has_catalog": false,
-     "best": null,
-     "eligible": [],
+     "has_catalog": true,
+     "best": {
+      "id": "fidelidade_at",
+      "insurer": "Fidelidade (via CGD)",
+      "product": "Acidentes de Trabalho – Trabalhadores Independentes",
+      "segment": "general",
+      "note": "Self-employed",
+      "source": "CGD",
+      "url": "https://www.cgd.pt/Empresas/Seguros/Pages/Seguro-de-acidentes-de-trabalho-Trabalhadores-Independentes.aspx",
+      "min_age": null,
+      "max_age": null,
+      "price": null,
+      "price_approx": false
+     },
+     "eligible": [
+      {
+       "id": "fidelidade_at",
+       "insurer": "Fidelidade (via CGD)",
+       "product": "Acidentes de Trabalho – Trabalhadores Independentes",
+       "segment": "general",
+       "note": "Self-employed",
+       "source": "CGD",
+       "url": "https://www.cgd.pt/Empresas/Seguros/Pages/Seguro-de-acidentes-de-trabalho-Trabalhadores-Independentes.aspx",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "mapfre_at",
+       "insurer": "MAPFRE",
+       "product": "Acidentes de Trabalho – Trabalhadores Independentes",
+       "segment": "general",
+       "note": "Self-employed",
+       "source": "MAPFRE",
+       "url": "https://www.mapfre.pt/empresas/trabalhadores-independentes/",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "ocidental_at",
+       "insurer": "Ocidental (Ageas group)",
+       "product": "Acidentes de Trabalho – Trabalhador Independente",
+       "segment": "general",
+       "note": "Self-employed; premium depends on activity and income",
+       "source": "Ocidental",
+       "url": "https://www.ocidental.pt/seguros/particulares/responsabilidades/acidentes-de-trabalho/",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      }
+     ],
      "excluded": []
     }
    }
@@ -2503,19 +4103,58 @@
     "products": {
      "has_catalog": true,
      "best": {
-      "id": "gamalife_vida",
-      "insurer": "GamaLife (Novo Banco dos Açores)",
-      "product": "Vida Segura",
+      "id": "ageas_ritmo",
+      "insurer": "Ageas Seguros",
+      "product": "Ritmo Vida Família",
       "segment": "general",
-      "note": "Disability/critical illness add-ons only up to 60",
-      "source": "Product terms",
-      "url": "https://www.novobancodosacores.pt/content/dam/NBA/pdfs/seguros/seguros-vida/condicoes-gerais-vida-segura-nbac.pdf.coredownload.inline.pdf",
+      "note": "Premium recalculated yearly by age",
+      "source": "Ageas",
+      "url": "https://www.ageas.pt/particulares/produtos/vida/ritmo-vida-familia/",
       "min_age": 18,
-      "max_age": 64,
+      "max_age": 66,
       "price": null,
       "price_approx": false
      },
      "eligible": [
+      {
+       "id": "ageas_ritmo",
+       "insurer": "Ageas Seguros",
+       "product": "Ritmo Vida Família",
+       "segment": "general",
+       "note": "Premium recalculated yearly by age",
+       "source": "Ageas",
+       "url": "https://www.ageas.pt/particulares/produtos/vida/ritmo-vida-familia/",
+       "min_age": 18,
+       "max_age": 66,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "ageas_viva_plus",
+       "insurer": "Ageas Seguros",
+       "product": "Viva Plus (Vida Top)",
+       "segment": "general",
+       "note": "Includes critical illness",
+       "source": "Ageas",
+       "url": "https://www.ageas.pt/particulares/produtos/vida/viva-plus/",
+       "min_age": 18,
+       "max_age": 64,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "fidelidade_geracoes",
+       "insurer": "Fidelidade (via CGD)",
+       "product": "Vida Risco Gerações Mais",
+       "segment": "general",
+       "note": "Not usable as mortgage security; check age limit with insurer",
+       "source": "CGD",
+       "url": "https://www.cgd.pt/particulares/seguros/pages/seguro-vida-risco-geracoes.aspx",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
       {
        "id": "gamalife_vida",
        "insurer": "GamaLife (Novo Banco dos Açores)",
@@ -2549,7 +4188,7 @@
        "insurer": "Fidelidade (via CGD)",
        "product": "Proteção Vital 65+",
        "segment": "senior",
-       "note": "Designed for residents aged 65+",
+       "note": "Funeral cover for residents aged 65+, not a death benefit for the family",
        "source": "CGD",
        "url": "https://www.cgd.pt/particulares/seguros/pages/protecao-vital65.aspx",
        "min_age": 65,
@@ -2635,19 +4274,58 @@
     "products": {
      "has_catalog": true,
      "best": {
-      "id": "gamalife_vida",
-      "insurer": "GamaLife (Novo Banco dos Açores)",
-      "product": "Vida Segura",
+      "id": "ageas_ritmo",
+      "insurer": "Ageas Seguros",
+      "product": "Ritmo Vida Família",
       "segment": "general",
-      "note": "Disability/critical illness add-ons only up to 60",
-      "source": "Product terms",
-      "url": "https://www.novobancodosacores.pt/content/dam/NBA/pdfs/seguros/seguros-vida/condicoes-gerais-vida-segura-nbac.pdf.coredownload.inline.pdf",
+      "note": "Premium recalculated yearly by age",
+      "source": "Ageas",
+      "url": "https://www.ageas.pt/particulares/produtos/vida/ritmo-vida-familia/",
       "min_age": 18,
-      "max_age": 64,
+      "max_age": 66,
       "price": null,
       "price_approx": false
      },
      "eligible": [
+      {
+       "id": "ageas_ritmo",
+       "insurer": "Ageas Seguros",
+       "product": "Ritmo Vida Família",
+       "segment": "general",
+       "note": "Premium recalculated yearly by age",
+       "source": "Ageas",
+       "url": "https://www.ageas.pt/particulares/produtos/vida/ritmo-vida-familia/",
+       "min_age": 18,
+       "max_age": 66,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "ageas_viva_plus",
+       "insurer": "Ageas Seguros",
+       "product": "Viva Plus (Vida Top)",
+       "segment": "general",
+       "note": "Includes critical illness",
+       "source": "Ageas",
+       "url": "https://www.ageas.pt/particulares/produtos/vida/viva-plus/",
+       "min_age": 18,
+       "max_age": 64,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "fidelidade_geracoes",
+       "insurer": "Fidelidade (via CGD)",
+       "product": "Vida Risco Gerações Mais",
+       "segment": "general",
+       "note": "Not usable as mortgage security; check age limit with insurer",
+       "source": "CGD",
+       "url": "https://www.cgd.pt/particulares/seguros/pages/seguro-vida-risco-geracoes.aspx",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
       {
        "id": "gamalife_vida",
        "insurer": "GamaLife (Novo Banco dos Açores)",
@@ -2681,7 +4359,7 @@
        "insurer": "Fidelidade (via CGD)",
        "product": "Proteção Vital 65+",
        "segment": "senior",
-       "note": "Designed for residents aged 65+",
+       "note": "Funeral cover for residents aged 65+, not a death benefit for the family",
        "source": "CGD",
        "url": "https://www.cgd.pt/particulares/seguros/pages/protecao-vital65.aspx",
        "min_age": 65,
@@ -2767,19 +4445,58 @@
     "products": {
      "has_catalog": true,
      "best": {
-      "id": "gamalife_vida",
-      "insurer": "GamaLife (Novo Banco dos Açores)",
-      "product": "Vida Segura",
+      "id": "ageas_ritmo",
+      "insurer": "Ageas Seguros",
+      "product": "Ritmo Vida Família",
       "segment": "general",
-      "note": "Disability/critical illness add-ons only up to 60",
-      "source": "Product terms",
-      "url": "https://www.novobancodosacores.pt/content/dam/NBA/pdfs/seguros/seguros-vida/condicoes-gerais-vida-segura-nbac.pdf.coredownload.inline.pdf",
+      "note": "Premium recalculated yearly by age",
+      "source": "Ageas",
+      "url": "https://www.ageas.pt/particulares/produtos/vida/ritmo-vida-familia/",
       "min_age": 18,
-      "max_age": 64,
+      "max_age": 66,
       "price": null,
       "price_approx": false
      },
      "eligible": [
+      {
+       "id": "ageas_ritmo",
+       "insurer": "Ageas Seguros",
+       "product": "Ritmo Vida Família",
+       "segment": "general",
+       "note": "Premium recalculated yearly by age",
+       "source": "Ageas",
+       "url": "https://www.ageas.pt/particulares/produtos/vida/ritmo-vida-familia/",
+       "min_age": 18,
+       "max_age": 66,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "ageas_viva_plus",
+       "insurer": "Ageas Seguros",
+       "product": "Viva Plus (Vida Top)",
+       "segment": "general",
+       "note": "Includes critical illness",
+       "source": "Ageas",
+       "url": "https://www.ageas.pt/particulares/produtos/vida/viva-plus/",
+       "min_age": 18,
+       "max_age": 64,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "fidelidade_geracoes",
+       "insurer": "Fidelidade (via CGD)",
+       "product": "Vida Risco Gerações Mais",
+       "segment": "general",
+       "note": "Not usable as mortgage security; check age limit with insurer",
+       "source": "CGD",
+       "url": "https://www.cgd.pt/particulares/seguros/pages/seguro-vida-risco-geracoes.aspx",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
       {
        "id": "gamalife_vida",
        "insurer": "GamaLife (Novo Banco dos Açores)",
@@ -2813,7 +4530,7 @@
        "insurer": "Fidelidade (via CGD)",
        "product": "Proteção Vital 65+",
        "segment": "senior",
-       "note": "Designed for residents aged 65+",
+       "note": "Funeral cover for residents aged 65+, not a death benefit for the family",
        "source": "CGD",
        "url": "https://www.cgd.pt/particulares/seguros/pages/protecao-vital65.aspx",
        "min_age": 65,
@@ -2866,9 +4583,61 @@
      "Self-employed: acidentes de trabalho cover is mandatory for trabalhadores independentes"
     ],
     "products": {
-     "has_catalog": false,
-     "best": null,
-     "eligible": [],
+     "has_catalog": true,
+     "best": {
+      "id": "fidelidade_at",
+      "insurer": "Fidelidade (via CGD)",
+      "product": "Acidentes de Trabalho – Trabalhadores Independentes",
+      "segment": "general",
+      "note": "Self-employed",
+      "source": "CGD",
+      "url": "https://www.cgd.pt/Empresas/Seguros/Pages/Seguro-de-acidentes-de-trabalho-Trabalhadores-Independentes.aspx",
+      "min_age": null,
+      "max_age": null,
+      "price": null,
+      "price_approx": false
+     },
+     "eligible": [
+      {
+       "id": "fidelidade_at",
+       "insurer": "Fidelidade (via CGD)",
+       "product": "Acidentes de Trabalho – Trabalhadores Independentes",
+       "segment": "general",
+       "note": "Self-employed",
+       "source": "CGD",
+       "url": "https://www.cgd.pt/Empresas/Seguros/Pages/Seguro-de-acidentes-de-trabalho-Trabalhadores-Independentes.aspx",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "mapfre_at",
+       "insurer": "MAPFRE",
+       "product": "Acidentes de Trabalho – Trabalhadores Independentes",
+       "segment": "general",
+       "note": "Self-employed",
+       "source": "MAPFRE",
+       "url": "https://www.mapfre.pt/empresas/trabalhadores-independentes/",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "ocidental_at",
+       "insurer": "Ocidental (Ageas group)",
+       "product": "Acidentes de Trabalho – Trabalhador Independente",
+       "segment": "general",
+       "note": "Self-employed; premium depends on activity and income",
+       "source": "Ocidental",
+       "url": "https://www.ocidental.pt/seguros/particulares/responsabilidades/acidentes-de-trabalho/",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      }
+     ],
      "excluded": []
     }
    }
@@ -2876,240 +4645,6 @@
   "n_products": 2,
   "premium_total": 551.77,
   "potential": 39.0
- },
- {
-  "id": 5441,
-  "name": "Miguel Santos",
-  "age": 63,
-  "tenure": 25,
-  "educ": 2,
-  "salary": 3021.0,
-  "area": 1,
-  "children": 1,
-  "has_mortgage": false,
-  "self_employed": false,
-  "owns_home": true,
-  "products": [
-   {
-    "lob": "Motor",
-    "label": "Motor",
-    "premium": 297.28
-   },
-   {
-    "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
-    "premium": 248.95
-   },
-   {
-    "lob": "Health",
-    "label": "Health (Saúde)",
-    "premium": 145.14
-   },
-   {
-    "lob": "Life",
-    "label": "Life (Vida)",
-    "premium": 34.23
-   }
-  ],
-  "recommendations": [
-   {
-    "lob": "Work",
-    "label": "Work Compensation (Acidentes de Trabalho)",
-    "ml_prob": 0.646,
-    "rule_boost": 0.0,
-    "score": 0.646,
-    "fit": 3,
-    "expected_premium": 60.0,
-    "drivers": [
-     {
-      "feature": "own_Life",
-      "label": "Already has Life (Vida)",
-      "contribution": 0.433
-     },
-     {
-      "feature": "own_Household",
-      "label": "Already has Household (Multirriscos Habitação)",
-      "contribution": 0.302
-     },
-     {
-      "feature": "educ",
-      "label": "Education: High school",
-      "contribution": 0.271
-     },
-     {
-      "feature": "own_Health",
-      "label": "Already has Health (Saúde)",
-      "contribution": 0.19
-     }
-    ],
-    "rules": [],
-    "products": {
-     "has_catalog": false,
-     "best": null,
-     "eligible": [],
-     "excluded": []
-    }
-   }
-  ],
-  "n_products": 4,
-  "premium_total": 725.6,
-  "potential": 39.0
- },
- {
-  "id": 9516,
-  "name": "Catarina Lopes",
-  "age": 77,
-  "tenure": 30,
-  "educ": 3,
-  "salary": 4449.0,
-  "area": 4,
-  "children": 0,
-  "has_mortgage": false,
-  "self_employed": false,
-  "owns_home": true,
-  "products": [
-   {
-    "lob": "Motor",
-    "label": "Motor",
-    "premium": 211.15
-   },
-   {
-    "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
-    "premium": 416.2
-   },
-   {
-    "lob": "Health",
-    "label": "Health (Saúde)",
-    "premium": 182.48
-   },
-   {
-    "lob": "Life",
-    "label": "Life (Vida)",
-    "premium": 69.68
-   }
-  ],
-  "recommendations": [
-   {
-    "lob": "Work",
-    "label": "Work Compensation (Acidentes de Trabalho)",
-    "ml_prob": 0.633,
-    "rule_boost": 0.0,
-    "score": 0.633,
-    "fit": 3,
-    "expected_premium": 60.0,
-    "drivers": [
-     {
-      "feature": "own_Life",
-      "label": "Already has Life (Vida)",
-      "contribution": 0.433
-     },
-     {
-      "feature": "own_Household",
-      "label": "Already has Household (Multirriscos Habitação)",
-      "contribution": 0.302
-     },
-     {
-      "feature": "age",
-      "label": "Age 77",
-      "contribution": 0.204
-     },
-     {
-      "feature": "own_Health",
-      "label": "Already has Health (Saúde)",
-      "contribution": 0.19
-     }
-    ],
-    "rules": [],
-    "products": {
-     "has_catalog": false,
-     "best": null,
-     "eligible": [],
-     "excluded": []
-    }
-   }
-  ],
-  "n_products": 4,
-  "premium_total": 879.51,
-  "potential": 38.0
- },
- {
-  "id": 4271,
-  "name": "Gonçalo Mendes",
-  "age": 55,
-  "tenure": 22,
-  "educ": 2,
-  "salary": 3408.0,
-  "area": 3,
-  "children": 1,
-  "has_mortgage": false,
-  "self_employed": false,
-  "owns_home": true,
-  "products": [
-   {
-    "lob": "Motor",
-    "label": "Motor",
-    "premium": 239.6
-   },
-   {
-    "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
-    "premium": 300.6
-   },
-   {
-    "lob": "Health",
-    "label": "Health (Saúde)",
-    "premium": 247.49
-   },
-   {
-    "lob": "Life",
-    "label": "Life (Vida)",
-    "premium": 39.34
-   }
-  ],
-  "recommendations": [
-   {
-    "lob": "Work",
-    "label": "Work Compensation (Acidentes de Trabalho)",
-    "ml_prob": 0.604,
-    "rule_boost": 0.0,
-    "score": 0.604,
-    "fit": 3,
-    "expected_premium": 60.0,
-    "drivers": [
-     {
-      "feature": "own_Life",
-      "label": "Already has Life (Vida)",
-      "contribution": 0.433
-     },
-     {
-      "feature": "own_Household",
-      "label": "Already has Household (Multirriscos Habitação)",
-      "contribution": 0.302
-     },
-     {
-      "feature": "educ",
-      "label": "Education: High school",
-      "contribution": 0.271
-     },
-     {
-      "feature": "own_Health",
-      "label": "Already has Health (Saúde)",
-      "contribution": 0.19
-     }
-    ],
-    "rules": [],
-    "products": {
-     "has_catalog": false,
-     "best": null,
-     "eligible": [],
-     "excluded": []
-    }
-   }
-  ],
-  "n_products": 4,
-  "premium_total": 827.03,
-  "potential": 36.0
  },
  {
   "id": 4636,
@@ -3156,19 +4691,58 @@
     "products": {
      "has_catalog": true,
      "best": {
-      "id": "gamalife_vida",
-      "insurer": "GamaLife (Novo Banco dos Açores)",
-      "product": "Vida Segura",
+      "id": "ageas_ritmo",
+      "insurer": "Ageas Seguros",
+      "product": "Ritmo Vida Família",
       "segment": "general",
-      "note": "Disability/critical illness add-ons only up to 60",
-      "source": "Product terms",
-      "url": "https://www.novobancodosacores.pt/content/dam/NBA/pdfs/seguros/seguros-vida/condicoes-gerais-vida-segura-nbac.pdf.coredownload.inline.pdf",
+      "note": "Premium recalculated yearly by age",
+      "source": "Ageas",
+      "url": "https://www.ageas.pt/particulares/produtos/vida/ritmo-vida-familia/",
       "min_age": 18,
-      "max_age": 64,
+      "max_age": 66,
       "price": null,
       "price_approx": false
      },
      "eligible": [
+      {
+       "id": "ageas_ritmo",
+       "insurer": "Ageas Seguros",
+       "product": "Ritmo Vida Família",
+       "segment": "general",
+       "note": "Premium recalculated yearly by age",
+       "source": "Ageas",
+       "url": "https://www.ageas.pt/particulares/produtos/vida/ritmo-vida-familia/",
+       "min_age": 18,
+       "max_age": 66,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "ageas_viva_plus",
+       "insurer": "Ageas Seguros",
+       "product": "Viva Plus (Vida Top)",
+       "segment": "general",
+       "note": "Includes critical illness",
+       "source": "Ageas",
+       "url": "https://www.ageas.pt/particulares/produtos/vida/viva-plus/",
+       "min_age": 18,
+       "max_age": 64,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "fidelidade_geracoes",
+       "insurer": "Fidelidade (via CGD)",
+       "product": "Vida Risco Gerações Mais",
+       "segment": "general",
+       "note": "Not usable as mortgage security; check age limit with insurer",
+       "source": "CGD",
+       "url": "https://www.cgd.pt/particulares/seguros/pages/seguro-vida-risco-geracoes.aspx",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
       {
        "id": "gamalife_vida",
        "insurer": "GamaLife (Novo Banco dos Açores)",
@@ -3202,7 +4776,7 @@
        "insurer": "Fidelidade (via CGD)",
        "product": "Proteção Vital 65+",
        "segment": "senior",
-       "note": "Designed for residents aged 65+",
+       "note": "Funeral cover for residents aged 65+, not a death benefit for the family",
        "source": "CGD",
        "url": "https://www.cgd.pt/particulares/seguros/pages/protecao-vital65.aspx",
        "min_age": 65,
@@ -3215,84 +4789,6 @@
   ],
   "n_products": 3,
   "premium_total": 758.24,
-  "potential": 34.0
- },
- {
-  "id": 4664,
-  "name": "Helena Silva",
-  "age": 67,
-  "tenure": 40,
-  "educ": 3,
-  "salary": 3423.0,
-  "area": 2,
-  "children": 0,
-  "has_mortgage": false,
-  "self_employed": false,
-  "owns_home": true,
-  "products": [
-   {
-    "lob": "Motor",
-    "label": "Motor",
-    "premium": 303.39
-   },
-   {
-    "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
-    "premium": 172.25
-   },
-   {
-    "lob": "Health",
-    "label": "Health (Saúde)",
-    "premium": 183.48
-   },
-   {
-    "lob": "Life",
-    "label": "Life (Vida)",
-    "premium": 43.23
-   }
-  ],
-  "recommendations": [
-   {
-    "lob": "Work",
-    "label": "Work Compensation (Acidentes de Trabalho)",
-    "ml_prob": 0.56,
-    "rule_boost": 0.0,
-    "score": 0.56,
-    "fit": 3,
-    "expected_premium": 60.0,
-    "drivers": [
-     {
-      "feature": "own_Life",
-      "label": "Already has Life (Vida)",
-      "contribution": 0.433
-     },
-     {
-      "feature": "own_Household",
-      "label": "Already has Household (Multirriscos Habitação)",
-      "contribution": 0.302
-     },
-     {
-      "feature": "own_Health",
-      "label": "Already has Health (Saúde)",
-      "contribution": 0.19
-     },
-     {
-      "feature": "children",
-      "label": "No children",
-      "contribution": 0.111
-     }
-    ],
-    "rules": [],
-    "products": {
-     "has_catalog": false,
-     "best": null,
-     "eligible": [],
-     "excluded": []
-    }
-   }
-  ],
-  "n_products": 4,
-  "premium_total": 702.35,
   "potential": 34.0
  },
  {
@@ -3340,19 +4836,58 @@
     "products": {
      "has_catalog": true,
      "best": {
-      "id": "gamalife_vida",
-      "insurer": "GamaLife (Novo Banco dos Açores)",
-      "product": "Vida Segura",
+      "id": "ageas_ritmo",
+      "insurer": "Ageas Seguros",
+      "product": "Ritmo Vida Família",
       "segment": "general",
-      "note": "Disability/critical illness add-ons only up to 60",
-      "source": "Product terms",
-      "url": "https://www.novobancodosacores.pt/content/dam/NBA/pdfs/seguros/seguros-vida/condicoes-gerais-vida-segura-nbac.pdf.coredownload.inline.pdf",
+      "note": "Premium recalculated yearly by age",
+      "source": "Ageas",
+      "url": "https://www.ageas.pt/particulares/produtos/vida/ritmo-vida-familia/",
       "min_age": 18,
-      "max_age": 64,
+      "max_age": 66,
       "price": null,
       "price_approx": false
      },
      "eligible": [
+      {
+       "id": "ageas_ritmo",
+       "insurer": "Ageas Seguros",
+       "product": "Ritmo Vida Família",
+       "segment": "general",
+       "note": "Premium recalculated yearly by age",
+       "source": "Ageas",
+       "url": "https://www.ageas.pt/particulares/produtos/vida/ritmo-vida-familia/",
+       "min_age": 18,
+       "max_age": 66,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "ageas_viva_plus",
+       "insurer": "Ageas Seguros",
+       "product": "Viva Plus (Vida Top)",
+       "segment": "general",
+       "note": "Includes critical illness",
+       "source": "Ageas",
+       "url": "https://www.ageas.pt/particulares/produtos/vida/viva-plus/",
+       "min_age": 18,
+       "max_age": 64,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "fidelidade_geracoes",
+       "insurer": "Fidelidade (via CGD)",
+       "product": "Vida Risco Gerações Mais",
+       "segment": "general",
+       "note": "Not usable as mortgage security; check age limit with insurer",
+       "source": "CGD",
+       "url": "https://www.cgd.pt/particulares/seguros/pages/seguro-vida-risco-geracoes.aspx",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
       {
        "id": "gamalife_vida",
        "insurer": "GamaLife (Novo Banco dos Açores)",
@@ -3386,7 +4921,7 @@
        "insurer": "Fidelidade (via CGD)",
        "product": "Proteção Vital 65+",
        "segment": "senior",
-       "note": "Designed for residents aged 65+",
+       "note": "Funeral cover for residents aged 65+, not a death benefit for the family",
        "source": "CGD",
        "url": "https://www.cgd.pt/particulares/seguros/pages/protecao-vital65.aspx",
        "min_age": 65,
@@ -3441,19 +4976,58 @@
     "products": {
      "has_catalog": true,
      "best": {
-      "id": "gamalife_vida",
-      "insurer": "GamaLife (Novo Banco dos Açores)",
-      "product": "Vida Segura",
+      "id": "ageas_ritmo",
+      "insurer": "Ageas Seguros",
+      "product": "Ritmo Vida Família",
       "segment": "general",
-      "note": "Disability/critical illness add-ons only up to 60",
-      "source": "Product terms",
-      "url": "https://www.novobancodosacores.pt/content/dam/NBA/pdfs/seguros/seguros-vida/condicoes-gerais-vida-segura-nbac.pdf.coredownload.inline.pdf",
+      "note": "Premium recalculated yearly by age",
+      "source": "Ageas",
+      "url": "https://www.ageas.pt/particulares/produtos/vida/ritmo-vida-familia/",
       "min_age": 18,
-      "max_age": 64,
+      "max_age": 66,
       "price": null,
       "price_approx": false
      },
      "eligible": [
+      {
+       "id": "ageas_ritmo",
+       "insurer": "Ageas Seguros",
+       "product": "Ritmo Vida Família",
+       "segment": "general",
+       "note": "Premium recalculated yearly by age",
+       "source": "Ageas",
+       "url": "https://www.ageas.pt/particulares/produtos/vida/ritmo-vida-familia/",
+       "min_age": 18,
+       "max_age": 66,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "ageas_viva_plus",
+       "insurer": "Ageas Seguros",
+       "product": "Viva Plus (Vida Top)",
+       "segment": "general",
+       "note": "Includes critical illness",
+       "source": "Ageas",
+       "url": "https://www.ageas.pt/particulares/produtos/vida/viva-plus/",
+       "min_age": 18,
+       "max_age": 64,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "fidelidade_geracoes",
+       "insurer": "Fidelidade (via CGD)",
+       "product": "Vida Risco Gerações Mais",
+       "segment": "general",
+       "note": "Not usable as mortgage security; check age limit with insurer",
+       "source": "CGD",
+       "url": "https://www.cgd.pt/particulares/seguros/pages/seguro-vida-risco-geracoes.aspx",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
       {
        "id": "gamalife_vida",
        "insurer": "GamaLife (Novo Banco dos Açores)",
@@ -3487,7 +5061,7 @@
        "insurer": "Fidelidade (via CGD)",
        "product": "Proteção Vital 65+",
        "segment": "senior",
-       "note": "Designed for residents aged 65+",
+       "note": "Funeral cover for residents aged 65+, not a death benefit for the family",
        "source": "CGD",
        "url": "https://www.cgd.pt/particulares/seguros/pages/protecao-vital65.aspx",
        "min_age": 65,
@@ -3501,84 +5075,6 @@
   "n_products": 2,
   "premium_total": 606.88,
   "potential": 32.0
- },
- {
-  "id": 9599,
-  "name": "Leonor Ferreira",
-  "age": 46,
-  "tenure": 21,
-  "educ": 3,
-  "salary": 2456.0,
-  "area": 4,
-  "children": 0,
-  "has_mortgage": true,
-  "self_employed": false,
-  "owns_home": true,
-  "products": [
-   {
-    "lob": "Motor",
-    "label": "Motor",
-    "premium": 360.18
-   },
-   {
-    "lob": "Household",
-    "label": "Household (Multirriscos Habitação)",
-    "premium": 215.6
-   },
-   {
-    "lob": "Health",
-    "label": "Health (Saúde)",
-    "premium": 129.47
-   },
-   {
-    "lob": "Life",
-    "label": "Life (Vida)",
-    "premium": 30.45
-   }
-  ],
-  "recommendations": [
-   {
-    "lob": "Work",
-    "label": "Work Compensation (Acidentes de Trabalho)",
-    "ml_prob": 0.518,
-    "rule_boost": 0.0,
-    "score": 0.518,
-    "fit": 3,
-    "expected_premium": 60.0,
-    "drivers": [
-     {
-      "feature": "own_Life",
-      "label": "Already has Life (Vida)",
-      "contribution": 0.433
-     },
-     {
-      "feature": "own_Household",
-      "label": "Already has Household (Multirriscos Habitação)",
-      "contribution": 0.302
-     },
-     {
-      "feature": "own_Health",
-      "label": "Already has Health (Saúde)",
-      "contribution": 0.19
-     },
-     {
-      "feature": "children",
-      "label": "No children",
-      "contribution": 0.111
-     }
-    ],
-    "rules": [],
-    "products": {
-     "has_catalog": false,
-     "best": null,
-     "eligible": [],
-     "excluded": []
-    }
-   }
-  ],
-  "n_products": 4,
-  "premium_total": 735.7,
-  "potential": 31.0
  },
  {
   "id": 4182,
@@ -3620,19 +5116,58 @@
     "products": {
      "has_catalog": true,
      "best": {
-      "id": "gamalife_vida",
-      "insurer": "GamaLife (Novo Banco dos Açores)",
-      "product": "Vida Segura",
+      "id": "ageas_ritmo",
+      "insurer": "Ageas Seguros",
+      "product": "Ritmo Vida Família",
       "segment": "general",
-      "note": "Disability/critical illness add-ons only up to 60",
-      "source": "Product terms",
-      "url": "https://www.novobancodosacores.pt/content/dam/NBA/pdfs/seguros/seguros-vida/condicoes-gerais-vida-segura-nbac.pdf.coredownload.inline.pdf",
+      "note": "Premium recalculated yearly by age",
+      "source": "Ageas",
+      "url": "https://www.ageas.pt/particulares/produtos/vida/ritmo-vida-familia/",
       "min_age": 18,
-      "max_age": 64,
+      "max_age": 66,
       "price": null,
       "price_approx": false
      },
      "eligible": [
+      {
+       "id": "ageas_ritmo",
+       "insurer": "Ageas Seguros",
+       "product": "Ritmo Vida Família",
+       "segment": "general",
+       "note": "Premium recalculated yearly by age",
+       "source": "Ageas",
+       "url": "https://www.ageas.pt/particulares/produtos/vida/ritmo-vida-familia/",
+       "min_age": 18,
+       "max_age": 66,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "ageas_viva_plus",
+       "insurer": "Ageas Seguros",
+       "product": "Viva Plus (Vida Top)",
+       "segment": "general",
+       "note": "Includes critical illness",
+       "source": "Ageas",
+       "url": "https://www.ageas.pt/particulares/produtos/vida/viva-plus/",
+       "min_age": 18,
+       "max_age": 64,
+       "price": null,
+       "price_approx": false
+      },
+      {
+       "id": "fidelidade_geracoes",
+       "insurer": "Fidelidade (via CGD)",
+       "product": "Vida Risco Gerações Mais",
+       "segment": "general",
+       "note": "Not usable as mortgage security; check age limit with insurer",
+       "source": "CGD",
+       "url": "https://www.cgd.pt/particulares/seguros/pages/seguro-vida-risco-geracoes.aspx",
+       "min_age": null,
+       "max_age": null,
+       "price": null,
+       "price_approx": false
+      },
       {
        "id": "gamalife_vida",
        "insurer": "GamaLife (Novo Banco dos Açores)",
@@ -3666,7 +5201,7 @@
        "insurer": "Fidelidade (via CGD)",
        "product": "Proteção Vital 65+",
        "segment": "senior",
-       "note": "Designed for residents aged 65+",
+       "note": "Funeral cover for residents aged 65+, not a death benefit for the family",
        "source": "CGD",
        "url": "https://www.cgd.pt/particulares/seguros/pages/protecao-vital65.aspx",
        "min_age": 65,
@@ -3680,6 +5215,45 @@
   "n_products": 2,
   "premium_total": 646.12,
   "potential": 31.0
+ },
+ {
+  "id": 9599,
+  "name": "Leonor Ferreira",
+  "age": 46,
+  "tenure": 21,
+  "educ": 3,
+  "salary": 2456.0,
+  "area": 4,
+  "children": 0,
+  "has_mortgage": true,
+  "self_employed": false,
+  "owns_home": true,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 360.18
+   },
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "premium": 215.6
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "premium": 129.47
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "premium": 30.45
+   }
+  ],
+  "recommendations": [],
+  "n_products": 4,
+  "premium_total": 735.7,
+  "potential": 0
  },
  {
   "id": 4139,
@@ -4007,6 +5581,45 @@
   "potential": 0
  },
  {
+  "id": 4664,
+  "name": "Helena Silva",
+  "age": 67,
+  "tenure": 40,
+  "educ": 3,
+  "salary": 3423.0,
+  "area": 2,
+  "children": 0,
+  "has_mortgage": false,
+  "self_employed": false,
+  "owns_home": true,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 303.39
+   },
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "premium": 172.25
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "premium": 183.48
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "premium": 43.23
+   }
+  ],
+  "recommendations": [],
+  "n_products": 4,
+  "premium_total": 702.35,
+  "potential": 0
+ },
+ {
   "id": 4879,
   "name": "João Teixeira",
   "age": 51,
@@ -4096,6 +5709,45 @@
   "recommendations": [],
   "n_products": 4,
   "premium_total": 662.33,
+  "potential": 0
+ },
+ {
+  "id": 9516,
+  "name": "Catarina Lopes",
+  "age": 77,
+  "tenure": 30,
+  "educ": 3,
+  "salary": 4449.0,
+  "area": 4,
+  "children": 0,
+  "has_mortgage": false,
+  "self_employed": false,
+  "owns_home": true,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 211.15
+   },
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "premium": 416.2
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "premium": 182.48
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "premium": 69.68
+   }
+  ],
+  "recommendations": [],
+  "n_products": 4,
+  "premium_total": 879.51,
   "potential": 0
  },
  {
@@ -4242,6 +5894,45 @@
   "recommendations": [],
   "n_products": 4,
   "premium_total": 594.67,
+  "potential": 0
+ },
+ {
+  "id": 5441,
+  "name": "Miguel Santos",
+  "age": 63,
+  "tenure": 25,
+  "educ": 2,
+  "salary": 3021.0,
+  "area": 1,
+  "children": 1,
+  "has_mortgage": false,
+  "self_employed": false,
+  "owns_home": true,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 297.28
+   },
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "premium": 248.95
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "premium": 145.14
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "premium": 34.23
+   }
+  ],
+  "recommendations": [],
+  "n_products": 4,
+  "premium_total": 725.6,
   "potential": 0
  },
  {
@@ -4446,6 +6137,45 @@
   "recommendations": [],
   "n_products": 1,
   "premium_total": 470.31,
+  "potential": 0
+ },
+ {
+  "id": 4271,
+  "name": "Gonçalo Mendes",
+  "age": 55,
+  "tenure": 22,
+  "educ": 2,
+  "salary": 3408.0,
+  "area": 3,
+  "children": 1,
+  "has_mortgage": false,
+  "self_employed": false,
+  "owns_home": true,
+  "products": [
+   {
+    "lob": "Motor",
+    "label": "Motor",
+    "premium": 239.6
+   },
+   {
+    "lob": "Household",
+    "label": "Household (Multirriscos Habitação)",
+    "premium": 300.6
+   },
+   {
+    "lob": "Health",
+    "label": "Health (Saúde)",
+    "premium": 247.49
+   },
+   {
+    "lob": "Life",
+    "label": "Life (Vida)",
+    "premium": 39.34
+   }
+  ],
+  "recommendations": [],
+  "n_products": 4,
+  "premium_total": 827.03,
   "potential": 0
  },
  {

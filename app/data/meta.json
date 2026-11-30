@@ -177,8 +177,8 @@
  "book": {
   "n_clients": 60,
   "products_per_client": 2.8,
-  "expected_products_per_client_after": 3.29,
+  "expected_products_per_client_after": 3.23,
   "premium_volume": 39875.0,
-  "expected_uplift": 4292.0
+  "expected_uplift": 4062.0
  }
 }

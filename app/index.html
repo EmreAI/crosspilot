@@ -99,7 +99,7 @@ function render() {
       <td><b>${c.name}</b></td><td>${c.age}</td><td>Region ${c.area}</td>
       <td>${c.products.map(p => `<span class="chip">${p.lob}</span>`).join("")}</td>
       <td class="right">${c.n_products}</td>
-      <td>${c.recommendations.map(r => `<div><span class="chip rec">${r.lob}</span>${r.products.best ? ` <span class="small muted">${r.products.best.insurer}</span>` : ""}</div>`).join("") || '<span class="muted">—</span>'}</td>
+      <td>${c.recommendations.map(r => `<div><span class="chip rec">${r.lob}</span>${r.products.best ? ` <span class="small muted">${r.products.best.insurer}${r.products.eligible.length > 1 ? ` +${r.products.eligible.length - 1}` : ""}</span>` : ""}</div>`).join("") || '<span class="muted">—</span>'}</td>
       <td class="right">${c.recommendations.length ? eur(c.potential) : '<span class="muted">—</span>'}</td>
     </tr>`;
   }).join("");

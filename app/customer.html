@@ -21,13 +21,13 @@ async function load() {
   render();
 }
 
-const ageLimit = p => p.max_age == null ? `from ${p.min_age}, no upper joining limit` : `joining ${p.min_age}–${p.max_age}`;
+const ageLimit = p => p.min_age == null && p.max_age == null ? "" : p.max_age == null ? `from ${p.min_age}, no upper joining limit` : `joining ${p.min_age}–${p.max_age}`;
 const priceTxt = p => p.price == null ? "price on request" : `${p.price_approx ? "≈ " : ""}${eur(p.price)} / yr`;
 
 function productRow(p) {
   return `<div class="prow">
     <div><b>${p.insurer}</b><br>${p.product}<br>
-      <span class="small muted">${ageLimit(p)}${p.note ? " · " + p.note : ""} · <a href="${p.url}" target="_blank" rel="noopener">${p.source}</a></span></div>
+      <span class="small muted">${[ageLimit(p), p.note, `<a href="${p.url}" target="_blank" rel="noopener">${p.source}</a>`].filter(Boolean).join(" · ")}</span></div>
     <div class="price">${priceTxt(p)}</div>
   </div>`;
 }

@@ -5,7 +5,7 @@ Ranking among eligible products:
   1. senior-specific products first for clients 55+ (built for them, usually
      cheaper, no medical questionnaire); general products first below 55
   2. cheaper indicative premium at the client's age first
-  3. products without a published price last
+  3. products without a published price last, alphabetically by insurer
 """
 from __future__ import annotations
 
@@ -52,6 +52,7 @@ def match(client: dict, lob: str, catalog: list[dict]) -> dict:
         0 if (x["segment"] == "senior") == senior else 1,
         x["price"] is None,
         x["price"] or 0,
+        x["insurer"],
     ))
     return {
         "has_catalog": any(p["lob"] == lob for p in catalog),

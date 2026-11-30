@@ -14,7 +14,7 @@ from src.backtest import run_all
 from src.data import LOB_LABEL, LOBS, load
 from src.model import CrossSellModel
 from src.products import load_catalog, match
-from src.rules import apply_rules, suggest_level
+from src.rules import applicable, apply_rules, suggest_level
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "app" / "data"
@@ -69,7 +69,7 @@ def main() -> None:
         ]
         recs = []
         for l in LOBS:
-            if row[f"own_{l}"] == 1:
+            if row[f"own_{l}"] == 1 or not applicable(c, l):
                 continue
             p = float(probs.loc[i, l])
             boost, rule_texts = apply_rules(c, l)
