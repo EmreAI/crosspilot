@@ -4,3 +4,4 @@ __pycache__/
 data/feedback.jsonl
 *.sas7bdat
 data/raw/
+.archify/
