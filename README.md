@@ -65,8 +65,9 @@ Learning curve: hit@1 vs. number of training clients.
 
 The results are in the dashboard under `http://localhost:8000/#model` (hidden from brokers).
 
-What this does **not** show: real conversion. The UI has no accept/reject buttons; the
-`/api/feedback` endpoint and its log (`data/feedback.jsonl`) are still there for a pilot.
+What this does **not** show: real conversion. "I will try" unfolds three short talking points
+for the client (`app/points.js`, hand-written, untested on real calls) and logs the result: worked, didn't work or
+new appointment (`/api/feedback`, `data/feedback.jsonl`).
 
 ## Structure
 

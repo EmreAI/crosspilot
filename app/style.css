@@ -55,3 +55,14 @@ details summary { cursor: pointer; }
 .hbar span { position: absolute; left: 0; top: 0; bottom: 0; background: var(--accent); border-radius: 4px; }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 @media (max-width: 900px) { .kpis { grid-template-columns: repeat(2, 1fr); } .grid2 { grid-template-columns: 1fr; } .bars .row { grid-template-columns: 1fr; } }
+/* talking points + result */
+.try { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; }
+.try-head { display: flex; align-items: center; gap: 10px; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.points { list-style: none; margin: 10px 0 12px; padding: 0; }
+.points li { display: grid; grid-template-columns: 100px 1fr; gap: 10px; padding: 5px 0; }
+.points b { color: var(--muted); font-size: 12px; font-weight: 600; line-height: 19px; }
+.results { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.results input { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-radius: 8px; }
+.results .on { font-weight: 600; border-color: currentColor; } .on.appointment, .status.appointment { color: var(--accent); }
+.on.won, .status.won { color: var(--pos); } .on.lost, .status.lost { color: var(--muted); } .err { color: var(--neg); margin-top: 6px; }
