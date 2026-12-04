@@ -2,7 +2,7 @@
 
 Recommends the next insurance policy for each client of a Portuguese insurance broker, explains why, and names the insurer that offers it. Built to sit inside FRANK's broker dashboard as an iframe.
 
-**Live demo:** <https://crosspilot-demo-brown.vercel.app/> · **Pitch video (2 min):** <https://emreayalp.com/projects/frank-crosspilot/> · **Backtest tab:** <https://crosspilot-demo-brown.vercel.app/#model>
+**Live demo:** <https://crosspilot-demo-brown.vercel.app/> · **Pitch video (2 min):** <https://emreayalp.com/projects/frank/> · **Backtest tab:** <https://crosspilot-demo-brown.vercel.app/#model>
 
 ![The broker dashboard: 60 clients sorted by yearly upsell potential, with the policies each client is missing](docs/screenshots/dashboard.png)
 
