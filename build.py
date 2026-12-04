@@ -42,6 +42,10 @@ def main() -> None:
     df, meta = load()
     print(f"Data: {meta['source']}  ({meta['n_customers']} customers)")
     print("Ownership rate per LOB:", meta["ownership_rate"])
+    if meta["synthetic"]:
+        print("NOTE: no A2Z file found, so the committed exports in app/data/ and data/model.json\n"
+              "      are being replaced with synthetic numbers. The UI will show a warning banner.\n"
+              "      Restore the real-data exports with: git restore app/data data/model.json")
 
     res = run_all(df)
     train, test = res.pop("train"), res.pop("test")

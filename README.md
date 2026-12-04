@@ -1,96 +1,152 @@
-# Crosspilot for insurance brokers (hackathon demo)
+# Crosspilot
 
-Recommends the next policy for each client of an insurance broker (Portuguese
-market), explains why, and shows which insurer offers it. Clients get as many
-suggestions as make sense: several, one or none.
+Recommends the next insurance policy for each client of a Portuguese insurance broker, explains why, and names the insurer that offers it. Built to sit inside FRANK's broker dashboard as an iframe.
 
-**Why it matters:** 50 policies on 5 clients are worth more than 50 policies on
-50 clients. Every additional policy deepens the relationship and makes the
-client less likely to leave (lock-in). Brokers usually don't know *which*
-client to approach with *which* product.
+**Live demo:** <https://crosspilot-demo-brown.vercel.app/> · **Pitch video (2 min):** <https://emreayalp.com/projects/frank-crosspilot/> · **Backtest tab:** <https://crosspilot-demo-brown.vercel.app/#model>
 
-## Run
+![The broker dashboard: 60 clients sorted by yearly upsell potential, with the policies each client is missing](docs/screenshots/dashboard.png)
+
+## What it does
+
+A broker's goal is to sell as many policies as possible, and the next sale is usually already in the client list. Crosspilot reads a client's profile (age, income, region, children) and the policies they already hold, then ranks what is missing. For every suggestion the broker sees:
+
+- a 1-5 fit (never the raw probability: the model predicts P(holds), not P(buys)),
+- the reasons, with model drivers and Portuguese broker rules shown separately,
+- a concrete product the client can actually join: filtered by joining-age limits, ranked for the client's age and by price, with the insurer's logo and a link to the source,
+- the hard facts that still need checking, such as a medical questionnaire or a price quote.
+
+Clients get as many suggestions as make sense: several, one, or none. The broker can accept, mark it sold or not sold, or set a reminder, and each decision is appended to `data/feedback.jsonl` as the training signal for a next model version.
+
+![Clicking a client opens the widget in a panel: current cover, fit per missing policy, eligible products per insurer, and one button to log the outcome](docs/screenshots/embed.png)
+
+## Why cross-selling
+
+50 policies on 5 clients are worth more than 50 policies on 50 clients. Each extra policy deepens the relationship and makes the client less likely to leave. Brokers usually do not know which client to approach with which product, and FRANK's upselling view is static. Crosspilot turns it into an ordered list of calls to make.
+
+## How it works
+
+```
+ client data                 per-LOB model
+ (age, income, region,   ┌──────────────────┐
+  children, portfolio)──►│ logistic         │──► P(holds each LOB)
+                         │ regression × 5   │
+ broker rules            └──────────────────┘
+ (mortgage, self-        ┌──────────────────┐
+  employed, home owner)─►│ rule boost       │──► score = 1 − (1−p)(1−rule)
+  not in training data   └──────────────────┘
+                                                        │
+ product catalogue                                     ▼
+ (joining-age limits,  ┌──────────────────┐   filter out products the
+  indicative prices)──►│ match + rank     │──► client can't join, then
+                       └──────────────────┘   rank by age and price
+                                                        │
+                                                        ▼
+                                              broker sees 1-5 fit,
+                                              reasons, product, price
+```
+
+- One plain-numpy logistic regression per line of business (Motor, Household, Health, Life, Work), fitted with IRLS/Newton steps. No sklearn.
+- A line is only suggested if its score is at least 0.5, the profile speaks for it (net push of all drivers above an average client) or a broker rule applies, and a catalogue product accepts the client.
+- Explanations are standardized weight × feature value: the feature's push on the log-odds relative to an average client.
+- Broker rules for Portugal (mortgage → life and home cover, self-employed → work accident, children → life, home owner → household) are shown separately from the model score.
+- `CustMonVal` and `ClaimsRate` are never features; both are derived from the premiums, so they would leak the answer.
+- Motor is never suggested, and Work only to the self-employed, because employees are covered through their employer.
+
+`data/products_pt.json` holds 29 products (15 health, 6 life, 5 household, 3 work accident) with joining-age limits, indicative annual prices at 60 and 70 where the source publishes them, and a source link for each. In production this would be the broker's own partner catalogue; the prices here are indicative and checked against the linked source before quoting.
+
+## Backtest
+
+A hide-one backtest: for every held-out client, one policy they really hold is hidden, and the model must rank it first among all policies the client (apparently) does not hold. Motor is excluded because the app never suggests it. Hit@1 = the hidden policy is the top recommendation.
+
+| Model | Hit@1 | Hit@2 |
+| --- | --- | --- |
+| Random guess | 38.7 % | 77.4 % |
+| Best-seller rule (most popular product) | 63.8 % | 92.9 % |
+| ML on demographics only | 64.3 % | 92.5 % |
+| ML on demographics + current portfolio | **65.4 %** | **93.0 %** |
+
+7,563 clients for training, 1,597 test cases. The full model beats the best-seller rule by 1.6 points and demographics alone by 1.1 points.
+
+Learning curve (Hit@1 against training size): the full model first beats the best-seller rule somewhere between 250 and 500 clients (62.8 % at 250, 64.5 % at 500), then levels off around 65 % at 1,000 clients. More rows alone do not raise it. That is the argument for FRANK: one agency's book is small; its network's is not.
+
+`pitch_numbers.py` prints the numbers used in the pitch that are not in the UI: the same backtest over 20 random splits, the lift (share of real holders among the highest-scoring 20 % of clients; for Life, 81 % vs 45 % overall, a 1.8× lift), and the demo book's premium and score-weighted potential. It needs the real dataset.
+
+**These are not conversion rates.** The backtest measures whether the model can find a policy the client actually holds, not whether a suggestion leads to a sale.
+
+![The model tab, hidden from brokers: backtest against the best-seller rule, learning curve, and the strongest signals per product](docs/screenshots/model.png)
+
+## Tech stack
+
+Python 3 (standard library + `pandas` + `numpy`) and vanilla JavaScript and CSS (look based on [Sailboat UI](https://sailboatui.com), MIT). No sklearn, no frontend build step, no framework. The demo server is `http.server` from the standard library.
+
+## Run locally
 
 ```bash
-python3 build.py     # train + backtest + export app/data/*.json  (~5 s)
-python3 server.py    # http://localhost:8000
+pip install -r requirements.txt   # once: pandas + numpy
+python3 build.py    # train + backtest + export app/data/*.json (about 2 s)
+python3 server.py   # http://localhost:8000
 ```
-Only needs `pandas` and `numpy`. The model is plain-numpy logistic regression.
 
-## Data
+Two commands after the dependencies are installed. The committed exports mean `python3 server.py` alone also runs, using the A2Z-derived data from the hackathon run.
 
-`a2z_insurance.sas7bdat` (repo root or `data/raw/`): A2Z Insurance, about 10k
-customers of a Portuguese insurer (2016), used in NOVA IMS teaching. Profile:
-age, tenure, education, salary, region, children. Annual premiums in five lines:
-Motor, Household, Health, Life, Work Compensation.
-Without the file, `build.py` falls back to **synthetic** data and the UI shows a warning banner.
+- <http://localhost:8000/> — the broker dashboard (client table, filters, sort, calendar).
+- <http://localhost:8000/customer.html?id=4836> — the client widget on its own, embeddable as an iframe.
+- <http://localhost:8000/#model> — the backtest and model tab (hidden from brokers in the UI).
 
-**Ownership definition:** in A2Z almost every customer has a premium > 0 in
-every line, often only a few euros. A policy counts as *held* above a
-realistic minimum annual premium: Motor €150, Household €100, Health €120,
-Life €30, Work €30 (`src/data.py: MIN_PREMIUM`).
+To put the widget inside another dashboard, point an iframe at it:
 
-Not used as features: `CustMonVal`, `ClaimsRate`. Both are derived from the
-premiums, so they would leak the answer.
-
-## Model
-
-* One logistic regression per product line: `P(holds X | profile, other policies held)`.
-* Explanations = standardized weight × feature value = push on the log-odds vs. an average client.
-* Broker rules for Portugal (mortgage → Vida/Multirriscos, self-employed → Acidentes de Trabalho, …),
-  shown separately from the ML score: `score = 1 − (1 − p_ml)(1 − rule_boost)`.
-
-* A line is only suggested if its score is at least 0.5, **and** the profile speaks for it (net push of
-  all drivers above the average client) or a broker rule applies, **and** a catalogue product accepts the
-  client (if the line has a catalogue). The broker sees a 1-5 fit (3: ≥0.5, 4: ≥0.65, 5: ≥0.8), never the
-  probability, because the score is P(holds), not P(buys). Check: `python3 -m src.rules`.
-
-## Product matching
-
-`data/products_pt.json` is a hand-curated catalogue of Portuguese products with joining-age
-limits and indicative premiums (sources: DECO Proteste comparison of senior health
-insurance, insurer/bank product sheets; every entry links its source). For each
-recommendation `src/products.py` excludes products the client is too old/young for
-(with the reason) and ranks the rest: senior products first for 55+, then cheapest.
-Motor is never suggested, and Work only to the self-employed (employees are insured through their
-employer): `src/rules.py: applicable`. Products without a price are listed alphabetically by insurer. In production this is the
-broker's own partner catalogue. Prices are indicative. Check them before quoting.
-
-## UI and profile edits
-
-Crosspilot uses the look of [Sailboat UI](https://sailboatui.com) (MIT) as plain CSS, without Tailwind or Alpine.
-Insurers unfold into hard facts (`app/checks.js`): met, not met, open. Logos in `app/logos` belong to the insurers.
-Profiles can be edited. Some demo CRM fields are deliberately unknown and highlighted when an answer could improve a
-recommendation. `src/recommend.py` recalculates after every edit (edits: `data/profiles.jsonl`). The committed
-`data/model.json` was recovered from the exported explanations (within 0.1 percentage points); `build.py` writes exact values.
-
-## Evaluation (hide-one backtest)
-
-25 % of clients are held out. For each of them one held policy is hidden, and the
-model must rank it among all products the client (apparently) doesn't hold. Motor is left
-out, because the app never suggests it (it stays visible as part of the portfolio).
-Hit@1 / Hit@2 are reported against these baselines: random and "most popular product".
-Clients holding all 4 other lines are excluded (after hiding one, only one candidate would be left).
-Learning curve: hit@1 vs. number of training clients.
-
-The results are in the dashboard under `http://localhost:8000/#model` (hidden from brokers).
-
-What this does **not** show: real conversion. "I will try" unfolds three short talking points
-for the client (`app/points.js`, hand-written, untested on real calls) and logs the result: worked, didn't work or
-new reminder (callback or contract end), plus a note (`/api/feedback`, `data/feedback.jsonl`).
-
-## Structure
-
+```html
+<iframe src="https://crosspilot-demo-brown.vercel.app/customer.html?id=4836"
+        width="640" height="900" title="Crosspilot recommendations"></iframe>
 ```
-build.py            train, backtest, export JSON for the UI
-server.py           stdlib web server + /api/feedback
-pitch_numbers.py    prints pitch numbers that are not in the UI (lift, 20 splits, value per policy count)
-src/data.py         A2Z loader, cleaning, ownership definition, synthetic fallback
-src/model.py        numpy logistic regression, explanations
-src/rules.py        Portuguese broker rules
-src/backtest.py     hide-one evaluation + learning curve
-app/index.html      broker dashboard (client table; model performance tab with #model)
-app/calendar.js     month view of the reminders ("Calendar" tab)
-src/recommend.py    recommendations for one client (build and server)
-app/customer.html   client widget (embeddable as iframe): suggestions, insurers, why
+
+Without `a2z_insurance.sas7bdat` in `data/raw/` (or the repo root), `build.py` falls back to synthetic data with the same schema and the UI shows a yellow "Synthetic data" banner. The synthetic numbers are for development only. Running `build.py` without the real file replaces the committed exports in `app/data/` and `data/model.json`; `git restore app/data data/model.json` brings them back.
+
+## Tests
+
+```bash
+python3 -m src.rules    # broker rules, applicability and the 1-5 fit logic; prints ok
 ```
+
+That is the only test suite right now. There is no automated test for the model, the backtest or the server.
+
+## Data and licence
+
+The model is trained on the A2Z Insurance dataset: about 10,000 customers of a Portuguese insurer (2016), used in NOVA IMS teaching. **The dataset is not in this repository.** The team could not confirm that it may be redistributed, so it is gitignored (`*.sas7bdat`, `data/raw/`).
+
+- The committed `app/data/meta.json`, `app/data/clients.json` and `data/model.json` were produced from the A2Z dataset during the hackathon, and the backtest numbers above come from that run.
+- To reproduce them, place `a2z_insurance.sas7bdat` in `data/raw/` and rerun `build.py`.
+- The demo client names and the CRM fields (mortgage, self-employment, home ownership) are fictional. The profiles come from the held-out test set; the CRM fields are generated because the dataset has none, and are labelled as demo data in `build.py`.
+
+Check the dataset's terms before publishing anything derived from it.
+
+## Deploy
+
+The live demo is a static copy of `app/` plus a serverless function that recalculates recommendations after a profile edit. The setup is in `deploy/vercel/`:
+
+```bash
+bash deploy/vercel/build.sh            # assembles deploy/vercel/crosspilot-demo/
+cd deploy/vercel/crosspilot-demo && npx vercel deploy --prod
+```
+
+`shim.js` keeps feedback and profile edits in the browser's localStorage, because serverless functions cannot hold the file state the local server keeps.
+
+## Project status
+
+Working demo, built in about two hours on the last evening of the FRANK insurance hackathon (Lisbon, 30 Nov 2026). Honest limits:
+
+- The backtest shows the model can find held policies, not that it converts them. A pilot with real broker decisions is the next test.
+- The catalogue has no Motor products (Motor is never suggested). Health and Life are the most detailed; Household and Work have a few products each.
+- The "I will try" talking points are hand-written drafts, untested on real calls.
+- Feedback is logged locally (`data/feedback.jsonl`); there is no training loop on it yet.
+- Profile edits are stored in JSON lines; there is no authentication, so run it locally or behind the host's access control.
+
+## Team
+
+Built at the FRANK insurance hackathon (Lisbon, 30 Nov 2026) by Félix Lick, Emre Ayalp and Karl Frederik Feldmann. This tool was built by Félix and Emre after the team pivoted from the claims-intake app (see the case study, part 2).
+
+**My part (Emre):** the broker dashboard and the client widget: the redesign with filters, sorting, insurer facts and editable profiles, the talking points, the result buttons ("worked / didn't work / reminder"), the reminder calendar, and the insurer fact checks. Félix built the model, the backtest, the data loading and synthetic fallback, the product catalogue and matching, and the broker rules.
+
+## License
+
+MIT, see `LICENSE`. Copyright Félix Lick, Emre Ayalp and Karl Frederik Feldmann.
